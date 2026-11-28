@@ -1,6 +1,7 @@
 import { createClient } from "@/api/main/client";
 import { getCookie } from "@/lib/cookies";
 import { ACCESS_TOKEN } from "@/constants/cookies";
+import { env } from "@/lib/env";
 
 const getToken = () => {
   const token = getCookie(ACCESS_TOKEN);
@@ -15,7 +16,7 @@ const getToken = () => {
 
 export const createApiClient = () => {
   const client = createClient({
-    baseUrl: process.env.NEXT_PUBLIC_API_URL,
+    baseUrl: env.NEXT_PUBLIC_API_URL,
   });
 
   client.interceptors.request.use((request) => {
