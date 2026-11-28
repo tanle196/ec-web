@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { HeroBannerCarousel } from "@/components/banners/hero-banner-carousel";
 import { Container } from "@/components/commons/container";
 
 /* ── Temporary placeholder images (Figma assets, 7-day URLs) ────── */
@@ -195,7 +196,7 @@ export function HeroWidgets() {
     <section aria-label="Featured products">
       <Container className="py-6">
         <div className="flex flex-col gap-6 lg:flex-row">
-          <HeroSlide />
+          <HeroBannerCarousel fallback={<HeroSlide />} />
           <div className="flex shrink-0 flex-col gap-6 lg:w-[424px]">
             <DarkWidget />
             <LightWidget />

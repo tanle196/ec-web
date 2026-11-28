@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BannerPopup } from "@/components/banners/banner-popup";
 import { HeroWidgets } from "./_sections/hero-widgets";
 import { FeaturesBar } from "./_sections/features-bar";
 import { BestDeals } from "./_sections/best-deals";
@@ -27,6 +28,7 @@ export default function HomePage() {
       <MiniLists />
       <LatestNews />
       <NewsletterSection />
+      <BannerPopup />
     </div>
   );
 }
