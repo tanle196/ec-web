@@ -1,7 +1,15 @@
 import { defineConfig } from "@hey-api/openapi-ts";
+import { loadEnvConfig } from "@next/env";
+
+// Load .env* files the same way Next.js does
+loadEnvConfig(process.cwd());
+
+const apiUrl = (
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"
+).replace(/\/+$/, "");
 
 export default defineConfig({
-  input: "http://localhost:8000/docs-json",
+  input: process.env.OPENAPI_URL ?? `${apiUrl}/docs-json`,
   output: {
     path: "./src/api/main",
   },
