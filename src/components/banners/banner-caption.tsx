@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { bannerDiscountCode, bannerText } from "@/lib/banner";
 import type { Banner } from "@/queries/banners";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 type BannerCaptionProps = {
   banner: Banner;
@@ -15,6 +16,7 @@ export function BannerCaption({
   size = "sm",
   className,
 }: BannerCaptionProps) {
+  const t = useTranslations("banner");
   const subtitle = bannerText(banner.subtitle);
   const code = bannerDiscountCode(banner);
   const hasLink = !!bannerText(banner.linkValue);
@@ -47,7 +49,7 @@ export function BannerCaption({
       )}
       {code && (
         <span className="w-fit rounded-sm bg-warning-300 px-3 py-1.5 font-mono text-body-sm font-semibold text-gray-900">
-          Code: {code}
+          {t("code", { code })}
         </span>
       )}
       {hasLink && (
@@ -59,7 +61,7 @@ export function BannerCaption({
               : "h-12 gap-2 px-6 text-body-sm tracking-[0.168px]",
           )}
         >
-          Shop Now
+          {t("shopNow")}
           <ArrowRight
             size={size === "lg" ? 22 : 18}
             strokeWidth={2}

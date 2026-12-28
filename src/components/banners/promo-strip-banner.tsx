@@ -5,9 +5,11 @@ import { Container } from "@/components/commons/container";
 import { bannerDiscountCode, bannerText } from "@/lib/banner";
 import type { Banner } from "@/queries/banners";
 import { BannerLink } from "./banner-link";
+import { useTranslations } from "next-intl";
 
 /** Slim text strip for the first active `promo_strip` banner. */
 export function PromoStripBanner({ banner }: { banner: Banner }) {
+  const t = useTranslations("banner");
   const subtitle = bannerText(banner.subtitle);
   const code = bannerDiscountCode(banner);
 
@@ -34,7 +36,7 @@ export function PromoStripBanner({ banner }: { banner: Banner }) {
         )}
         {bannerText(banner.linkValue) && (
           <span className="flex h-12 flex-none items-center gap-2 rounded-sm bg-warning-500 px-5 text-body-sm font-bold tracking-[0.168px] text-gray-900 uppercase transition-colors group-hover:bg-warning-400 sm:px-6">
-            <span className="hidden sm:inline">Shop now</span>
+            <span className="hidden sm:inline">{t("shopNow")}</span>
             <ArrowRight size={18} />
           </span>
         )}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { Badge } from "./badge";
 import { Price } from "./price";
 import { Stars } from "./stars";
@@ -33,6 +34,7 @@ export function ProductCard({
   className?: string;
 }) {
   const [saved, setSaved] = useState(false);
+  const t = useTranslations("productCard");
 
   return (
     <Link
@@ -41,9 +43,11 @@ export function ProductCard({
     >
       {/* Badges top-left */}
       <div className="absolute top-4 left-4 z-10 flex gap-1.5">
-        {product.badge === "new" && <Badge kind="new">NEW</Badge>}
-        {product.badge === "sale" && <Badge kind="sale">SALE</Badge>}
-        {product.badge === "gold" && <Badge kind="gold">★ Bestseller</Badge>}
+        {product.badge === "new" && <Badge kind="new">{t("new")}</Badge>}
+        {product.badge === "sale" && <Badge kind="sale">{t("sale")}</Badge>}
+        {product.badge === "gold" && (
+          <Badge kind="gold">★ {t("bestseller")}</Badge>
+        )}
         {product.badge === "discount" && product.discount != null && (
           <Badge kind="discount">−{product.discount}%</Badge>
         )}
@@ -52,7 +56,7 @@ export function ProductCard({
       {/* Save button top-right */}
       <button
         className="absolute top-4 right-4 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-background/92 transition-colors duration-150 hover:bg-muted"
-        aria-label={saved ? "Đã lưu" : "Lưu"}
+        aria-label={saved ? t("saved") : t("save")}
         onClick={(e) => {
           e.preventDefault();
           setSaved((s) => !s);

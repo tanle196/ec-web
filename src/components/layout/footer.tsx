@@ -1,5 +1,6 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/commons/container";
+import { useTranslations } from "next-intl";
 
 /* ── Social icons ────────────────────────────────────────────────── */
 
@@ -165,43 +166,43 @@ function AmexIcon() {
 
 const FOOTER_LINKS = [
   {
-    title: "My Account",
+    title: "myAccount",
     links: [
-      { label: "My Profile", href: "/account" },
-      { label: "Login / Register", href: "/login" },
-      { label: "Wishlist", href: "/wishlist" },
-      { label: "My Orders", href: "/account/orders" },
-      { label: "Returns", href: "/account/returns" },
+      { label: "myProfile", href: "/account" },
+      { label: "loginRegister", href: "/login" },
+      { label: "wishlist", href: "/wishlist" },
+      { label: "myOrders", href: "/account/orders" },
+      { label: "returns", href: "/account/returns" },
     ],
   },
   {
-    title: "Helps",
+    title: "helps",
     links: [
-      { label: "Customer Support", href: "/support" },
-      { label: "FAQs", href: "/help" },
-      { label: "Terms & Conditions", href: "/terms" },
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Track Order", href: "/track-order" },
+      { label: "customerSupport", href: "/support" },
+      { label: "faqs", href: "/help" },
+      { label: "terms", href: "/terms" },
+      { label: "privacy", href: "/privacy" },
+      { label: "trackOrder", href: "/track-order" },
     ],
   },
   {
-    title: "Proxy",
+    title: "company",
     links: [
-      { label: "About Us", href: "/about" },
-      { label: "Careers", href: "/careers" },
-      { label: "Contact Us", href: "/contact" },
-      { label: "Latest News", href: "/blog" },
-      { label: "Affiliate Program", href: "/affiliate" },
+      { label: "aboutUs", href: "/about" },
+      { label: "careers", href: "/careers" },
+      { label: "contactUs", href: "/contact" },
+      { label: "latestNews", href: "/blog" },
+      { label: "affiliate", href: "/affiliate" },
     ],
   },
   {
-    title: "Categories",
+    title: "categories",
     links: [
-      { label: "Phones & Tablets", href: "/categories/phones" },
-      { label: "Computers & Laptops", href: "/categories/laptops" },
-      { label: "Audio", href: "/categories/audio" },
-      { label: "TV & Home Theater", href: "/categories/tv" },
-      { label: "Cameras", href: "/categories/cameras" },
+      { label: "phones", href: "/categories/phones" },
+      { label: "laptops", href: "/categories/laptops" },
+      { label: "audio", href: "/categories/audio" },
+      { label: "tv", href: "/categories/tv" },
+      { label: "cameras", href: "/categories/cameras" },
     ],
   },
 ] as const;
@@ -217,6 +218,7 @@ const SOCIAL = [
 /* ── Footer ──────────────────────────────────────────────────────── */
 
 export function Footer() {
+  const t = useTranslations("footer");
   return (
     <footer>
       {/* Main body */}
@@ -239,8 +241,7 @@ export function Footer() {
               </div>
 
               <p className="max-w-60 text-body-sm leading-relaxed text-gray-400">
-                Best information about the company goes here but now lorem ipsum
-                is &nbsp; at the moment.
+                {t("about")}
               </p>
 
               {/* Social icons */}
@@ -262,7 +263,7 @@ export function Footer() {
             {FOOTER_LINKS.map(({ title, links }) => (
               <div key={title}>
                 <h3 className="mb-5 text-body-sm font-semibold tracking-widest text-white uppercase">
-                  {title}
+                  {t(`columns.${title}`)}
                 </h3>
                 <ul className="m-0 flex list-none flex-col gap-3 p-0">
                   {links.map(({ label, href }) => (
@@ -271,7 +272,7 @@ export function Footer() {
                         href={href}
                         className="text-body-sm text-gray-400 no-underline transition-colors hover:text-white"
                       >
-                        {label}
+                        {t(`links.${label}`)}
                       </Link>
                     </li>
                   ))}
@@ -286,11 +287,11 @@ export function Footer() {
           <Container className="py-5">
             <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
               <p className="text-center text-body-sm text-gray-500 sm:text-left">
-                © {new Date().getFullYear()} Clicon. All rights reserved.
+                {t("copyright", { year: new Date().getFullYear() })}
               </p>
               <div
                 className="flex items-center gap-2"
-                aria-label="Accepted payment methods"
+                aria-label={t("paymentMethods")}
               >
                 <VisaIcon />
                 <MastercardIcon />

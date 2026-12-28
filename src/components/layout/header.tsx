@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import {
   Search,
   Heart,
@@ -14,6 +14,8 @@ import { PromoBanner } from "./promo-banner";
 import { CategoryMenu } from "./category-menu";
 import { CartBadge } from "./cart-badge";
 import { Container } from "../commons/container";
+import { useLocale, useTranslations } from "next-intl";
+import { LocaleSwitcher } from "./locale-switcher";
 
 /* ── Brand social icons ──────────────────────────────────────────── */
 
@@ -104,11 +106,12 @@ function InstagramIcon() {
 /* ── Clicon Logo ─────────────────────────────────────────────────── */
 
 function ClIconLogo() {
+  const t = useTranslations("header");
   return (
     <Link
       href="/"
       className="flex flex-none items-center gap-2 no-underline"
-      aria-label="Clicon home"
+      aria-label={t("homeAria")}
     >
       <span
         className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-white"
@@ -126,6 +129,8 @@ function ClIconLogo() {
 /* ── Header ──────────────────────────────────────────────────────── */
 
 export function Header() {
+  const t = useTranslations("header");
+  const locale = useLocale();
   return (
     <header>
       <PromoBanner />
@@ -137,13 +142,15 @@ export function Header() {
           <Container>
             <div className="flex h-11 items-center justify-between gap-4">
               <p className="hidden text-body-sm whitespace-nowrap text-white lg:block">
-                Welcome to Clicon online eCommerce store.
+                {t("welcome")}
               </p>
 
               <div className="ml-auto flex items-center gap-5">
                 {/* Social links */}
                 <div className="hidden items-center gap-3 lg:flex">
-                  <span className="text-body-sm text-white">Follow us:</span>
+                  <span className="text-body-sm text-white">
+                    {t("followUs")}
+                  </span>
                   <div className="flex items-center gap-3 text-white/80">
                     <a
                       href="#"
@@ -195,10 +202,7 @@ export function Header() {
                   aria-hidden
                 />
 
-                <button className="flex items-center gap-1.5 text-body-sm text-white transition-colors hover:text-white/80">
-                  Eng{" "}
-                  <ChevronDown size={12} className="opacity-50" aria-hidden />
-                </button>
+                <LocaleSwitcher />
                 <button className="flex items-center gap-1.5 text-body-sm text-white transition-colors hover:text-white/80">
                   USD{" "}
                   <ChevronDown size={12} className="opacity-50" aria-hidden />
@@ -214,7 +218,7 @@ export function Header() {
             <ClIconLogo />
 
             <form
-              action="/search"
+              action={`/${locale}/search`}
               method="GET"
               className="flex flex-1 items-center gap-4 rounded-sm bg-white px-5 py-3.5 shadow-[0_8px_16px_rgba(0,0,0,0.08)]"
               role="search"
@@ -222,13 +226,13 @@ export function Header() {
               <input
                 type="search"
                 name="q"
-                placeholder="Search for anything..."
+                placeholder={t("searchPlaceholder")}
                 className="flex-1 border-0 bg-transparent text-body-sm text-gray-900 outline-none placeholder:text-gray-500"
-                aria-label="Search products"
+                aria-label={t("searchAria")}
               />
               <button
                 type="submit"
-                aria-label="Submit search"
+                aria-label={t("submitSearch")}
                 className="flex-none text-gray-500 transition-colors hover:text-gray-700"
               >
                 <Search size={20} />
@@ -237,10 +241,10 @@ export function Header() {
 
             <div className="flex flex-none items-center gap-5">
               <CartBadge />
-              <Link href="/wishlist" aria-label="Wishlist">
+              <Link href="/wishlist" aria-label={t("wishlist")}>
                 <Heart size={30} className="text-white" strokeWidth={1.5} />
               </Link>
-              <Link href="/account" aria-label="My account">
+              <Link href="/account" aria-label={t("myAccount")}>
                 <User size={30} className="text-white" strokeWidth={1.5} />
               </Link>
             </div>
@@ -257,33 +261,35 @@ export function Header() {
 
               <nav
                 className="hidden items-center gap-6 lg:flex"
-                aria-label="Quick links"
+                aria-label={t("quickLinks")}
               >
                 <Link
                   href="/track-order"
                   className="flex items-center gap-1.5 text-body-sm text-gray-600 no-underline transition-colors hover:text-gray-900"
                 >
-                  <MapPin size={22} strokeWidth={1.5} aria-hidden /> Track Order
+                  <MapPin size={22} strokeWidth={1.5} aria-hidden />{" "}
+                  {t("trackOrder")}
                 </Link>
                 <Link
                   href="/compare"
                   className="flex items-center gap-1.5 text-body-sm text-gray-600 no-underline transition-colors hover:text-gray-900"
                 >
                   <ArrowLeftRight size={22} strokeWidth={1.5} aria-hidden />{" "}
-                  Compare
+                  {t("compare")}
                 </Link>
                 <Link
                   href="/support"
                   className="flex items-center gap-1.5 text-body-sm text-gray-600 no-underline transition-colors hover:text-gray-900"
                 >
                   <Headphones size={22} strokeWidth={1.5} aria-hidden />{" "}
-                  Customer Support
+                  {t("customerSupport")}
                 </Link>
                 <Link
                   href="/help"
                   className="flex items-center gap-1.5 text-body-sm text-gray-600 no-underline transition-colors hover:text-gray-900"
                 >
-                  <Info size={22} strokeWidth={1.5} aria-hidden /> Need Help
+                  <Info size={22} strokeWidth={1.5} aria-hidden />{" "}
+                  {t("needHelp")}
                 </Link>
               </nav>
             </div>

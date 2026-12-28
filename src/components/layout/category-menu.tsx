@@ -2,16 +2,14 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import { useFormatPrice } from "@/hooks/use-formatters";
 import { useCategoryTree } from "@/queries/categories";
 import { useProducts } from "@/queries/products";
 import type { CategoryTreeNodeDto } from "@/api/main/types.gen";
-
-function formatPrice(n: number) {
-  return "$" + n.toLocaleString("en-US");
-}
 
 function SubMenu({
   cat,
@@ -20,6 +18,8 @@ function SubMenu({
   cat: CategoryTreeNodeDto;
   onNavigate: () => void;
 }) {
+  const t = useTranslations("categoryMenu");
+  const formatPrice = useFormatPrice();
   const { data, isLoading } = useProducts({
     category_id: cat.id,
     isFeatured: true,
@@ -49,7 +49,7 @@ function SubMenu({
       {/* Featured products */}
       <div className="flex w-78 shrink-0 flex-col gap-4">
         <h3 className="text-body-md font-semibold tracking-wide text-gray-900 uppercase">
-          Featured Products
+          {t("featuredProducts")}
         </h3>
         <div className="flex flex-col gap-3">
           {isLoading
@@ -91,7 +91,9 @@ function SubMenu({
                 </Link>
               ))}
           {!isLoading && products.length === 0 && (
-            <p className="text-body-sm text-gray-400">No featured products.</p>
+            <p className="text-body-sm text-gray-400">
+              {t("noFeaturedProducts")}
+            </p>
           )}
         </div>
       </div>
@@ -110,29 +112,28 @@ function SubMenu({
           <div className="flex flex-col items-center gap-4">
             <div className="flex flex-col gap-2">
               <p className="text-[28px] leading-8 font-semibold text-gray-900">
-                21% Discount
+                {t("promoDiscount", { percent: 21 })}
               </p>
               <p className="w-62 text-body-md text-gray-700">
-                Escape the noise, It&apos;s time to hear the magic with Xiaomi
-                Earbuds.
+                {t("promoText")}
               </p>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-body-sm text-gray-700">
-                Starting price:
+                {t("startingPrice")}
               </span>
               <span className="rounded-sm bg-white px-3 py-1.5 text-body-md font-semibold text-gray-900">
-                $99 USD
+                {formatPrice(99)}
               </span>
             </div>
           </div>
         </div>
         <Link
-          href={`/category/${cat.slug}`}
+          href={`/categories/${cat.slug}`}
           onClick={onNavigate}
           className="flex w-62 items-center justify-center gap-2 rounded-sm bg-primary-500 py-3 text-body-sm font-bold tracking-wide text-white uppercase transition-colors hover:bg-primary-600"
         >
-          Shop now
+          {t("shopNow")}
           <ChevronRight size={16} aria-hidden />
         </Link>
       </div>
@@ -144,6 +145,7 @@ export function CategoryMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeCat, setActiveCat] = useState<CategoryTreeNodeDto | null>(null);
   const { data: tree, isLoading } = useCategoryTree();
+  const t = useTranslations("categoryMenu");
 
   const categories = tree ?? [];
 
@@ -166,7 +168,7 @@ export function CategoryMenu() {
         aria-haspopup="true"
         aria-expanded={isOpen}
       >
-        All Category
+        {t("allCategory")}
         <ChevronDown
           size={16}
           aria-hidden

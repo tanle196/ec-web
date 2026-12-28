@@ -1,0 +1,961 @@
+{
+  "metadata": {
+    "title": "Clicon - Cửa hàng điện tử trực tuyến",
+    "description": "Mua điện thoại, laptop, thiết bị âm thanh, TV và nhiều hơn nữa tại Clicon."
+  },
+  "localeSwitcher": {
+    "label": "Đổi ngôn ngữ",
+    "short": {
+      "vi": "VI",
+      "en": "EN"
+    },
+    "name": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    }
+  },
+  "header": {
+    "homeAria": "Trang chủ Clicon",
+    "welcome": "Chào mừng bạn đến với cửa hàng trực tuyến Clicon.",
+    "followUs": "Theo dõi:",
+    "searchPlaceholder": "Tìm kiếm sản phẩm...",
+    "searchAria": "Tìm kiếm sản phẩm",
+    "submitSearch": "Tìm kiếm",
+    "wishlist": "Yêu thích",
+    "myAccount": "Tài khoản của tôi",
+    "quickLinks": "Liên kết nhanh",
+    "trackOrder": "Theo dõi đơn hàng",
+    "compare": "So sánh",
+    "customerSupport": "Hỗ trợ khách hàng",
+    "needHelp": "Trợ giúp",
+    "login": "Đăng nhập",
+    "account": "Tài khoản",
+    "logout": "Đăng xuất",
+    "cartAria": "Giỏ hàng, {count} sản phẩm"
+  },
+  "promoBanner": {
+    "close": "Đóng khuyến mãi",
+    "black": "Black",
+    "friday": "Friday",
+    "upTo": "Giảm đến",
+    "off": "",
+    "shopNow": "Mua ngay"
+  },
+  "footer": {
+    "about": "Clicon mang đến cho bạn điện thoại, laptop và đồ điện tử mới nhất cùng dịch vụ giao hàng nhanh, uy tín.",
+    "copyright": "© {year} Clicon. Bảo lưu mọi quyền.",
+    "paymentMethods": "Phương thức thanh toán được chấp nhận",
+    "columns": {
+      "myAccount": "Tài khoản",
+      "helps": "Trợ giúp",
+      "company": "Công ty",
+      "categories": "Danh mục"
+    },
+    "links": {
+      "myProfile": "Hồ sơ của tôi",
+      "loginRegister": "Đăng nhập / Đăng ký",
+      "wishlist": "Yêu thích",
+      "myOrders": "Đơn hàng của tôi",
+      "returns": "Đổi trả",
+      "customerSupport": "Hỗ trợ khách hàng",
+      "faqs": "Câu hỏi thường gặp",
+      "terms": "Điều khoản & Điều kiện",
+      "privacy": "Chính sách bảo mật",
+      "trackOrder": "Theo dõi đơn hàng",
+      "aboutUs": "Về chúng tôi",
+      "careers": "Tuyển dụng",
+      "contactUs": "Liên hệ",
+      "latestNews": "Tin tức mới nhất",
+      "affiliate": "Chương trình liên kết",
+      "phones": "Điện thoại & Máy tính bảng",
+      "laptops": "Máy tính & Laptop",
+      "audio": "Âm thanh",
+      "tv": "TV & Rạp hát tại gia",
+      "cameras": "Máy ảnh"
+    }
+  },
+  "categoryMenu": {
+    "allCategory": "Tất cả danh mục",
+    "featuredProducts": "Sản phẩm nổi bật",
+    "noFeaturedProducts": "Chưa có sản phẩm nổi bật.",
+    "promoDiscount": "Giảm {percent}%",
+    "promoText": "Tạm biệt tiếng ồn, đã đến lúc tận hưởng âm thanh kỳ diệu cùng tai nghe Xiaomi.",
+    "startingPrice": "Giá chỉ từ:",
+    "shopNow": "Mua ngay"
+  },
+  "newsletter": {
+    "emailLabel": "Địa chỉ email",
+    "emailPlaceholder": "Nhập địa chỉ email của bạn",
+    "subscribe": "Đăng ký",
+    "title": "Đăng ký nhận bản tin",
+    "description": "Nhận ưu đãi mới nhất, hàng mới về và tin công nghệ ngay trong hộp thư của bạn."
+  },
+  "accountNav": {
+    "dashboard": "Tổng quan",
+    "orderHistory": "Lịch sử đơn hàng",
+    "address": "Địa chỉ",
+    "paymentMethod": "Thanh toán",
+    "browsingHistory": "Lịch sử xem",
+    "settings": "Cài đặt",
+    "logout": "Đăng xuất"
+  },
+  "orderStatus": {
+    "completed": "HOÀN THÀNH",
+    "canceled": "ĐÃ HỦY",
+    "inProgress": "ĐANG XỬ LÝ"
+  },
+  "payment": {
+    "method": {
+      "cod": "Thanh toán khi nhận hàng",
+      "vnpay": "VNPay",
+      "momo": "MoMo",
+      "zalopay": "ZaloPay",
+      "stripe": "Stripe",
+      "bank_transfer": "Chuyển khoản ngân hàng"
+    },
+    "option": {
+      "cod": {
+        "label": "Thanh toán khi nhận hàng (COD)",
+        "description": "Trả tiền mặt khi nhận hàng"
+      },
+      "vnpay": {
+        "label": "VNPay",
+        "description": "Thanh toán qua ví VNPay, thẻ ATM hoặc Visa/Master"
+      },
+      "momo": {
+        "label": "MoMo",
+        "description": "Thanh toán qua ví MoMo"
+      },
+      "zalopay": {
+        "label": "ZaloPay",
+        "description": "Thanh toán qua ví ZaloPay"
+      },
+      "stripe": {
+        "label": "Thẻ tín dụng / ghi nợ",
+        "description": "Thanh toán an toàn qua Stripe"
+      },
+      "bank_transfer": {
+        "label": "Chuyển khoản ngân hàng",
+        "description": "Chuyển khoản trực tiếp vào tài khoản của chúng tôi"
+      }
+    },
+    "status": {
+      "completed": "Đã thanh toán",
+      "pending": "Chờ thanh toán",
+      "failed": "Thanh toán thất bại",
+      "refunded": "Đã hoàn tiền",
+      "partially_refunded": "Hoàn tiền một phần"
+    }
+  },
+  "refundStatus": {
+    "pending": "Đang xem xét",
+    "approved": "Đã duyệt",
+    "rejected": "Đã từ chối"
+  },
+  "common": {
+    "genericError": "Đã có lỗi xảy ra. Vui lòng thử lại.",
+    "home": "Trang chủ",
+    "loading": "Đang tải..."
+  },
+  "productCard": {
+    "new": "MỚI",
+    "sale": "GIẢM GIÁ",
+    "bestseller": "Bán chạy",
+    "save": "Lưu",
+    "saved": "Đã lưu"
+  },
+  "banner": {
+    "code": "Mã: {code}",
+    "shopNow": "Mua ngay",
+    "slides": "Trình chiếu",
+    "slide": "Trang {index}"
+  },
+  "addressForm": {
+    "addTitle": "Thêm địa chỉ",
+    "editTitle": "Sửa địa chỉ",
+    "fullName": "Họ và tên",
+    "phone": "Số điện thoại",
+    "addressLine1": "Địa chỉ",
+    "addressLine2": "Địa chỉ bổ sung (không bắt buộc)",
+    "city": "Quận/Huyện",
+    "province": "Tỉnh/Thành phố",
+    "country": "Quốc gia",
+    "postalCode": "Mã bưu chính",
+    "setDefault": "Đặt làm địa chỉ mặc định",
+    "saving": "Đang lưu...",
+    "save": "Lưu địa chỉ",
+    "errors": {
+      "fullName": "Vui lòng nhập họ và tên",
+      "phone": "Vui lòng nhập số điện thoại",
+      "addressLine1": "Vui lòng nhập địa chỉ",
+      "city": "Vui lòng nhập quận/huyện",
+      "province": "Vui lòng nhập tỉnh/thành phố"
+    }
+  },
+  "orderPayment": {
+    "dialogTitle": "Thanh toán đơn hàng {orderNumber}",
+    "amountDue": "Số tiền cần trả",
+    "redirecting": "Đang chuyển đến cổng thanh toán...",
+    "processing": "Đang xử lý...",
+    "confirm": "Xác nhận thanh toán",
+    "title": "Thanh toán",
+    "loading": "Đang tải trạng thái thanh toán...",
+    "method": "Phương thức:",
+    "amount": "Số tiền:",
+    "paidOn": "Đã thanh toán lúc {date}",
+    "codPending": "Bạn sẽ trả tiền mặt khi nhận hàng.",
+    "awaitingConfirmation": "Chúng tôi đang chờ xác nhận thanh toán của bạn.",
+    "lastFailed": "Lần thanh toán gần nhất thất bại. Vui lòng thử lại.",
+    "notPaid": "Đơn hàng này chưa được thanh toán.",
+    "retry": "Thanh toán lại",
+    "payNow": "Thanh toán ngay"
+  },
+  "orderRefund": {
+    "request": "Yêu cầu hoàn tiền",
+    "dialogTitle": "Yêu cầu hoàn tiền cho đơn {orderNumber}",
+    "selectItems": "Chọn sản phẩm cần hoàn tiền",
+    "reason": "Lý do",
+    "reasonPlaceholder": "Cho chúng tôi biết lý do bạn yêu cầu hoàn tiền",
+    "submitting": "Đang gửi...",
+    "submit": "Gửi yêu cầu",
+    "title": "Hoàn tiền",
+    "itemCount": "{count} sản phẩm",
+    "requestedOn": "Yêu cầu lúc {date}",
+    "errors": {
+      "reason": "Vui lòng cho chúng tôi biết lý do hoàn tiền",
+      "items": "Chọn ít nhất một sản phẩm để hoàn tiền"
+    }
+  },
+  "notFound": {
+    "imageAlt": "Robot bị hỏng",
+    "title": "404, Không tìm thấy trang",
+    "description": "Đã có lỗi xảy ra. Không tìm thấy trang bạn yêu cầu. Có thể liên kết đã hỏng hoặc trang đã bị xóa.",
+    "goHome": "Về trang chủ",
+    "goBack": "Quay lại"
+  },
+  "auth": {
+    "signIn": "Đăng nhập",
+    "signUp": "Đăng ký",
+    "name": "Họ tên",
+    "email": "Địa chỉ email",
+    "password": "Mật khẩu",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "passwordPlaceholder": "Tối thiểu 8 ký tự",
+    "forgotPassword": "Quên mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "showPassword": "Hiện mật khẩu",
+    "loginError": "Email hoặc mật khẩu không đúng. Vui lòng thử lại.",
+    "signingIn": "Đang đăng nhập...",
+    "or": "hoặc",
+    "loginWithGoogle": "Đăng nhập bằng Google",
+    "loginWithApple": "Đăng nhập bằng Apple",
+    "passwordMismatch": "Mật khẩu không khớp.",
+    "agreeTerms": "Tôi đồng ý với <terms>Điều khoản sử dụng</terms> và <privacy>Chính sách bảo mật</privacy> của Clicon.",
+    "registerError": "Đăng ký thất bại. Email này có thể đã được sử dụng.",
+    "signingUp": "Đang đăng ký...",
+    "signUpWithGoogle": "Đăng ký bằng Google",
+    "signUpWithApple": "Đăng ký bằng Apple",
+    "forgotDescription": "Nhập địa chỉ email gắn với tài khoản Clicon của bạn.",
+    "forgotSent": "Nếu tồn tại tài khoản với email <strong>{email}</strong>, chúng tôi đã gửi mã đặt lại mật khẩu đến địa chỉ đó.",
+    "tryDifferentEmail": "Thử email khác",
+    "sendCode": "Gửi mã",
+    "haveAccount": "Đã có tài khoản?",
+    "noAccount": "Chưa có tài khoản?",
+    "contactSupport": "Bạn có thể liên hệ <link>Chăm sóc khách hàng</link> để được hỗ trợ khôi phục tài khoản.",
+    "resetPassword": "Đặt lại mật khẩu",
+    "resetDescription": "Nhập mật khẩu mới cho tài khoản của bạn. Mật khẩu cần tối thiểu 8 ký tự.",
+    "emailVerification": "Xác minh email",
+    "verifyTitle": "Xác minh địa chỉ email",
+    "verifyDescription": "Chúng tôi đã gửi mã xác minh đến email của bạn. Nhập mã bên dưới để xác minh tài khoản.",
+    "verificationCode": "Mã xác minh",
+    "resendCode": "Gửi lại mã",
+    "verifyError": "Mã xác minh không hợp lệ hoặc đã hết hạn. Vui lòng thử lại.",
+    "verifying": "Đang xác minh...",
+    "verifyMe": "Xác minh"
+  },
+  "product": {
+    "metaTitle": "{name} | Clicon",
+    "metaDescription": "Mua {name} chính hãng tại Clicon. Giao hàng nhanh, đổi trả miễn phí.",
+    "breadcrumb": "Sản phẩm"
+  },
+  "category": {
+    "metaTitle": "{name} | Clicon",
+    "eyebrow": "Sản phẩm",
+    "allOf": "Tất cả {name}",
+    "viewAll": "Xem tất cả",
+    "badge": "Danh mục",
+    "shopNow": "Mua ngay"
+  },
+  "home": {
+    "metaTitle": "Clicon — Sàn thương mại điện tử đồ công nghệ",
+    "metaDescription": "Săn ưu đãi đồ điện tử tốt nhất — điện thoại, laptop, âm thanh và nhiều hơn nữa. Giao nhanh, đổi trả miễn phí.",
+    "features": {
+      "fastDelivery": {
+        "title": "Giao hàng nhanh",
+        "subtitle": "Giao trong 24 giờ"
+      },
+      "return": {
+        "title": "Đổi trả 24 giờ",
+        "subtitle": "Cam kết hoàn tiền 100%"
+      },
+      "securePayment": {
+        "title": "Thanh toán an toàn",
+        "subtitle": "Tiền của bạn luôn được bảo vệ"
+      },
+      "support": {
+        "title": "Hỗ trợ 24/7",
+        "subtitle": "Liên hệ/nhắn tin trực tiếp"
+      }
+    },
+    "heroWidgets": {
+      "shopNow": "Mua ngay",
+      "xboxEyebrow": "Nơi tuyệt nhất để chơi game",
+      "xboxText": "Giảm đến 50% cho các tựa game Xbox chọn lọc. Nhận 3 tháng PC Game Pass chỉ với $2 USD.",
+      "priceAria": "Giá: {price}",
+      "slides": "Trình chiếu",
+      "slide": "Trang {index}",
+      "percentOff": "GIẢM {percent}%",
+      "summerSales": "Khuyến mãi hè",
+      "sectionAria": "Sản phẩm nổi bật"
+    },
+    "hero": {
+      "badge": "Mới ra mắt · Tháng 5/2026",
+      "titleLine1": "Ngày mua sắm.",
+      "titleLine2": "Tiết kiệm đến 8 triệu.",
+      "text": "Đổi máy cũ, nhận credit ngay — mua điện thoại mới với giá tốt nhất thị trường. Giao miễn phí, đổi trả miễn phí.",
+      "shopPhones": "Mua điện thoại",
+      "tradeIn": "Ước tính thu đổi",
+      "imageAlt": "Sản phẩm nổi bật"
+    },
+    "news": {
+      "title": "Tin tức mới nhất",
+      "readMore": "Đọc thêm"
+    },
+    "miniLists": {
+      "flashSale": "FLASH SALE HÔM NAY",
+      "bestSellers": "BÁN CHẠY NHẤT",
+      "topRated": "ĐÁNH GIÁ CAO",
+      "newArrival": "HÀNG MỚI VỀ"
+    },
+    "promo": {
+      "introducing": "GIỚI THIỆU",
+      "introducingNew": "GIỚI THIỆU MỚI",
+      "newApple": "Apple mới",
+      "homepodText": "Đầy ắp công nghệ đổi mới, HomePod mini mang đến trải nghiệm bất ngờ.",
+      "xiaomiNote": "*Dữ liệu từ phòng thí nghiệm nội bộ. Đo lường theo tiêu chuẩn ngành.",
+      "shopNow": "Mua ngay"
+    },
+    "shopCategories": {
+      "title": "Mua sắm theo danh mục",
+      "previous": "Trước",
+      "next": "Tiếp",
+      "items": {
+        "computer": "Máy tính & Laptop",
+        "smartphone": "Điện thoại",
+        "headphones": "Tai nghe",
+        "accessories": "Phụ kiện",
+        "camera": "Máy ảnh",
+        "tv": "TV & Gia dụng"
+      }
+    },
+    "featuredProducts": {
+      "featuredEyebrow": "Ưu đãi hôm nay · kết thúc sau 4 giờ",
+      "featuredTitle": "Sản phẩm nổi bật",
+      "viewAll": "Xem tất cả",
+      "noFeatured": "Chưa có sản phẩm nổi bật.",
+      "latestEyebrow": "Mới nhất",
+      "latestTitle": "Sản phẩm mới",
+      "viewMore": "Xem thêm",
+      "noProducts": "Chưa có sản phẩm nào."
+    }
+  },
+  "deals": {
+    "title": "Ưu đãi tốt nhất",
+    "endsIn": "Kết thúc sau",
+    "browseAll": "Xem tất cả sản phẩm",
+    "addToWishlist": "Thêm vào yêu thích",
+    "addToCart": "Thêm vào giỏ",
+    "addToCartLabel": "Thêm vào giỏ",
+    "quickView": "Xem nhanh",
+    "wishlist": "Yêu thích",
+    "xboxDescription": "Các trò chơi phát triển trên bộ công cụ Xbox Series X|S có tốc độ tải và hình ảnh vượt trội.",
+    "badge": {
+      "soldOut": "HẾT HÀNG",
+      "hot": "HOT",
+      "bestDeals": "GIÁ TỐT",
+      "sale": "GIẢM GIÁ",
+      "percentOff": "GIẢM {percent}%"
+    }
+  },
+  "featured": {
+    "title": "Sản phẩm nổi bật",
+    "browseAll": "Xem tất cả sản phẩm",
+    "shopNow": "Mua ngay",
+    "bannerEyebrow": "Máy tính & Phụ kiện",
+    "bannerDiscount": "Giảm {percent}%",
+    "bannerText": "Cho tất cả sản phẩm điện tử",
+    "offerEndsIn": "Ưu đãi kết thúc:",
+    "endsOfChristmas": "HẾT GIÁNG SINH",
+    "tabs": {
+      "all": "Tất cả",
+      "smartPhone": "Điện thoại",
+      "laptop": "Laptop",
+      "headphone": "Tai nghe",
+      "tv": "TV"
+    }
+  },
+  "homeCategories": {
+    "phones": "Điện thoại",
+    "laptop": "Laptop",
+    "audio": "Âm thanh",
+    "home": "Nhà cửa",
+    "fashion": "Thời trang",
+    "grocery": "Thực phẩm",
+    "beauty": "Làm đẹp",
+    "sports": "Thể thao"
+  },
+  "editorial": {
+    "newCollection": "Bộ sưu tập mới",
+    "homeTitle": "Đồ gia dụng thủ công,<br></br>giao nhanh 2 ngày.",
+    "homeText": "Sản phẩm từ các nhà làm thủ công độc lập. Giao tận nhà, đúng hẹn, không nói suông.",
+    "exploreHome": "Khám phá nhà cửa",
+    "todayOnly": "Hôm nay thôi",
+    "audioTitle": "Audio, giảm 20%.",
+    "audioText": "Over-ear, true wireless, loa di động — một ngày, một mức giá. Số lượng có hạn.",
+    "shopNow": "Mua ngay"
+  },
+  "trust": {
+    "freeShipping": {
+      "title": "Miễn phí vận chuyển",
+      "desc": "Đơn từ 500.000₫ trở lên"
+    },
+    "freeReturns": {
+      "title": "Đổi trả miễn phí",
+      "desc": "Trong vòng 30 ngày, không hỏi lý do"
+    },
+    "buyerProtection": {
+      "title": "Bảo vệ người mua",
+      "desc": "Hoàn tiền 100% nếu không hài lòng"
+    },
+    "honestDelivery": {
+      "title": "Thời gian giao thật",
+      "desc": "Không phóng đại, không hứa hão"
+    }
+  },
+  "cart": {
+    "title": "Giỏ hàng",
+    "decrease": "Giảm số lượng",
+    "increase": "Tăng số lượng",
+    "remove": "Xóa sản phẩm",
+    "emptyTitle": "Giỏ hàng của bạn đang trống",
+    "emptyText": "Khám phá sản phẩm và tìm món đồ bạn yêu thích.",
+    "browseProducts": "Xem sản phẩm",
+    "colProducts": "Sản phẩm",
+    "colPrice": "Đơn giá",
+    "colQuantity": "Số lượng",
+    "colSubtotal": "Thành tiền",
+    "returnToShop": "Tiếp tục mua sắm",
+    "updateCart": "Cập nhật giỏ hàng",
+    "cartTotals": "Tổng giỏ hàng",
+    "subtotal": "Tạm tính",
+    "shipping": "Phí vận chuyển",
+    "discount": "Giảm giá",
+    "tax": "Thuế",
+    "total": "Tổng cộng",
+    "free": "Miễn phí",
+    "checkout": "Tiến hành thanh toán",
+    "couponTitle": "Mã giảm giá",
+    "couponPlaceholder": "Nhập mã giảm giá",
+    "applyCoupon": "Áp dụng"
+  },
+  "checkout": {
+    "title": "Thanh toán",
+    "optional": "(Không bắt buộc)",
+    "default": "Mặc định",
+    "phone": "SĐT: {phone}",
+    "change": "Thay đổi",
+    "loadingAddresses": "Đang tải địa chỉ...",
+    "selectAddress": "Chọn địa chỉ giao hàng",
+    "selectAddressTitle": "Chọn địa chỉ giao hàng",
+    "noAddresses": "Bạn chưa thêm địa chỉ nào.",
+    "addAddress": "Thêm địa chỉ",
+    "successTitle": "Đặt hàng thành công",
+    "successText": "Cảm ơn bạn đã mua sắm tại Clicon. Chúng tôi sẽ thông báo ngay khi đơn hàng được giao đi.",
+    "paymentWarning": "Không thể tự động xử lý thanh toán ({error}). Bạn có thể thanh toán lại từ trang đơn hàng.",
+    "goToDashboard": "Về trang tổng quan",
+    "viewOrder": "Xem đơn hàng",
+    "billingInfo": "Thông tin thanh toán",
+    "userName": "Họ tên",
+    "firstName": "Tên",
+    "lastName": "Họ",
+    "company": "Tên công ty",
+    "email": "Email",
+    "phoneNumber": "Số điện thoại",
+    "shippingAddress": "Địa chỉ giao hàng",
+    "paymentOption": "Phương thức thanh toán",
+    "additionalInfo": "Thông tin bổ sung",
+    "orderNotes": "Ghi chú đơn hàng",
+    "notesPlaceholder": "Ghi chú cho đơn hàng, ví dụ: lưu ý khi giao hàng",
+    "orderSummary": "Tóm tắt đơn hàng",
+    "qtyTimes": "{qty} x",
+    "redirecting": "Đang chuyển đến trang thanh toán...",
+    "processing": "Đang xử lý...",
+    "placeOrder": "Đặt hàng",
+    "errors": {
+      "firstName": "Vui lòng nhập tên",
+      "lastName": "Vui lòng nhập họ",
+      "email": "Email không hợp lệ",
+      "phone": "Vui lòng nhập số điện thoại",
+      "address": "Vui lòng chọn địa chỉ giao hàng."
+    }
+  },
+  "checkoutResult": {
+    "successTitle": "Đã nhận thanh toán",
+    "successText": "Chúng tôi đang xác nhận thanh toán của bạn — thường chỉ mất vài giây. Trạng thái đơn hàng sẽ tự động cập nhật khi hoàn tất.",
+    "cancelTitle": "Đã hủy thanh toán",
+    "cancelText": "Bạn chưa bị trừ tiền. Đơn hàng vẫn được lưu — bạn có thể thanh toán lại hoặc chọn phương thức khác bất cứ lúc nào.",
+    "continueShopping": "Tiếp tục mua sắm",
+    "viewOrder": "Xem đơn hàng",
+    "retryPayment": "Thanh toán lại"
+  },
+  "account": {
+    "breadcrumb": "Tài khoản",
+    "hello": "Xin chào, {name}",
+    "there": "bạn",
+    "intro": "Tại trang tổng quan tài khoản, bạn có thể dễ dàng xem các đơn hàng gần đây, quản lý địa chỉ giao hàng và thanh toán, cũng như chỉnh sửa mật khẩu và thông tin tài khoản.",
+    "accountInfo": "Thông tin tài khoản",
+    "billingAddress": "Địa chỉ thanh toán",
+    "avatarAlt": "Ảnh đại diện",
+    "noAddressShort": "Chưa có địa chỉ",
+    "email": "Email:",
+    "phone": "SĐT:",
+    "phoneNumber": "Số điện thoại:",
+    "editAccount": "Sửa tài khoản",
+    "noAddress": "Bạn chưa thêm địa chỉ nào.",
+    "editAddress": "Sửa địa chỉ",
+    "totalOrders": "Tổng đơn hàng",
+    "pendingOrders": "Đơn đang xử lý",
+    "completedOrders": "Đơn đã hoàn thành",
+    "paymentOption": "Thanh toán",
+    "viewAll": "Xem tất cả",
+    "method": "Phương thức",
+    "noPayments": "Chưa có giao dịch thanh toán nào.",
+    "recentOrder": "Đơn hàng gần đây",
+    "colOrderId": "Mã đơn",
+    "colStatus": "Trạng thái",
+    "colDate": "Ngày",
+    "colTotal": "Tổng tiền",
+    "colAction": "Thao tác",
+    "noOrders": "Bạn chưa có đơn hàng nào.",
+    "viewDetails": "Xem chi tiết",
+    "browsingHistory": "Lịch sử xem",
+    "loadingOrders": "Đang tải đơn hàng...",
+    "orderNumber": "Đơn {orderNumber}",
+    "paymentHistory": "Lịch sử thanh toán",
+    "loadingPayments": "Đang tải thanh toán..."
+  },
+  "settings": {
+    "accountInfo": "Thông tin tài khoản",
+    "displayName": "Tên hiển thị",
+    "email": "Email",
+    "roles": "Vai trò",
+    "addresses": "Địa chỉ",
+    "addAddress": "Thêm địa chỉ",
+    "noAddresses": "Bạn chưa thêm địa chỉ nào.",
+    "default": "Mặc định",
+    "phoneNumber": "Số điện thoại: {phone}",
+    "edit": "Sửa",
+    "password": "Mật khẩu",
+    "resetText": "Chúng tôi sẽ gửi liên kết đặt lại mật khẩu tới <strong>{email}</strong>.",
+    "yourEmail": "email của bạn",
+    "sending": "Đang gửi...",
+    "sendResetLink": "Gửi liên kết đặt lại",
+    "resetSent": "Đã gửi liên kết. Vui lòng kiểm tra hộp thư."
+  },
+  "addressPage": {
+    "title": "Địa chỉ của bạn",
+    "add": "Thêm địa chỉ",
+    "options": "Tùy chọn địa chỉ",
+    "setDefault": "Đặt làm mặc định",
+    "delete": "Xóa địa chỉ",
+    "default": "Mặc định",
+    "edit": "Sửa",
+    "colName": "Họ tên",
+    "colAddress": "Địa chỉ",
+    "colPhone": "Điện thoại",
+    "colDefault": "Mặc định",
+    "colAction": "Thao tác",
+    "loading": "Đang tải địa chỉ...",
+    "empty": "Bạn chưa thêm địa chỉ nào."
+  },
+  "orderDetail": {
+    "breadcrumb": "Chi tiết đơn hàng",
+    "title": "CHI TIẾT ĐƠN HÀNG",
+    "loading": "Đang tải đơn hàng...",
+    "notFound": "Không tìm thấy đơn hàng.",
+    "cancelling": "Đang hủy...",
+    "cancel": "Hủy đơn hàng",
+    "productCount": "{count} sản phẩm",
+    "placedOn": "Đặt lúc {date}",
+    "activity": "Hoạt động đơn hàng",
+    "noActivity": "Chưa có hoạt động nào.",
+    "statusChanged": "Trạng thái đơn hàng đã chuyển sang {status}.",
+    "productTable": "Sản phẩm ({count})",
+    "shippingFee": "Phí vận chuyển",
+    "deliveryAddress": "Địa chỉ giao hàng",
+    "phoneNumber": "Số điện thoại: {phone}",
+    "noAddress": "Đơn hàng này chưa có địa chỉ.",
+    "notes": "Ghi chú đơn hàng",
+    "noNotes": "Không có ghi chú cho đơn hàng này.",
+    "steps": {
+      "placed": "Đã đặt hàng",
+      "packaging": "Đang đóng gói",
+      "onTheRoad": "Đang giao",
+      "delivered": "Đã giao"
+    },
+    "statusMessage": {
+      "pending": "Đơn hàng đã được đặt và đang chờ xác nhận.",
+      "confirmed": "Đơn hàng đã được xác nhận.",
+      "processing": "Đơn hàng đang được đóng gói.",
+      "shipped": "Đơn hàng đang trên đường giao.",
+      "delivered": "Đơn hàng đã được giao. Cảm ơn bạn đã mua sắm!",
+      "cancelled": "Đơn hàng đã bị hủy.",
+      "partially_refunded": "Đơn hàng đã được hoàn tiền một phần.",
+      "refunded": "Đơn hàng đã được hoàn tiền."
+    }
+  },
+  "trackOrder": {
+    "title": "Theo dõi đơn hàng",
+    "details": "Chi tiết",
+    "description": "Để theo dõi đơn hàng, vui lòng nhập mã đơn hàng vào ô bên dưới và nhấn nút \"Theo dõi đơn hàng\". Mã này có trên hóa đơn và trong email xác nhận bạn đã nhận được.",
+    "orderId": "Mã đơn hàng",
+    "orderIdPlaceholder": "Mã...",
+    "orderIdHint": "Mã đơn hàng chúng tôi đã gửi tới email của bạn.",
+    "billingEmail": "Email thanh toán",
+    "emailPlaceholder": "Địa chỉ email",
+    "expectedArrival": "Dự kiến giao hàng",
+    "notFound": "Không tìm thấy đơn hàng",
+    "back": "Quay lại theo dõi đơn hàng",
+    "activity": {
+      "delivered": "Đơn hàng đã được giao. Cảm ơn bạn đã mua sắm!",
+      "pickedUp": "Nhân viên giao hàng đã lấy đơn hàng của bạn.",
+      "lastMileHub": "Đơn hàng đã đến kho giao hàng cuối.",
+      "onTheWay": "Đơn hàng đang được chuyển đến kho giao hàng cuối.",
+      "verified": "Đơn hàng đã được xác minh thành công.",
+      "confirmed": "Đơn hàng đã được xác nhận."
+    }
+  },
+  "pdp": {
+    "starRating": "{rating} sao",
+    "userFeedback": "{count} đánh giá",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "added": "Đã thêm!",
+    "adding": "Đang thêm...",
+    "addToCart": "THÊM VÀO GIỎ",
+    "buyNow": "MUA NGAY",
+    "sku": "Mã SP:",
+    "availability": "Tình trạng:",
+    "inStock": "Còn hàng",
+    "brand": "Thương hiệu:",
+    "official": "Chính hãng",
+    "percentOff": "GIẢM {percent}%",
+    "variant": "Phiên bản:",
+    "addToWishlist": "Thêm vào yêu thích",
+    "addToCompare": "Thêm vào so sánh",
+    "share": "Chia sẻ:",
+    "safeCheckout": "Đảm bảo thanh toán an toàn 100%",
+    "description": "Mô tả",
+    "defaultDescription": "{name} — sản phẩm chính hãng. Bảo hành 12 tháng, đóng gói cao cấp và giao hàng trong ngày.",
+    "featuresTitle": "Đặc điểm",
+    "shippingInfo": "Thông tin vận chuyển",
+    "noSpecs": "Chưa có thông số kỹ thuật.",
+    "stock": "Tồn kho: {stock}",
+    "noReviews": "Chưa có đánh giá nào.",
+    "anonymous": "Ẩn danh",
+    "ratings": "{count} lượt đánh giá",
+    "sections": {
+      "related": "SẢN PHẨM LIÊN QUAN",
+      "accessories": "PHỤ KIỆN",
+      "apple": "SẢN PHẨM APPLE",
+      "featured": "SẢN PHẨM NỔI BẬT"
+    },
+    "tabs": {
+      "description": "MÔ TẢ",
+      "additional": "THÔNG TIN THÊM",
+      "specification": "THÔNG SỐ",
+      "reviews": "ĐÁNH GIÁ"
+    },
+    "features": {
+      "warranty": "Bảo hành 1 năm",
+      "freeShipping": "Miễn phí vận chuyển",
+      "moneyBack": "Cam kết hoàn tiền 100%",
+      "support": "Hỗ trợ khách hàng 24/7",
+      "securePayment": "Thanh toán an toàn"
+    },
+    "shipping": {
+      "courier": "Chuyển phát:",
+      "courierValue": "2-4 ngày, miễn phí",
+      "local": "Giao nội địa:",
+      "localValue": "Tối đa một tuần, $19",
+      "ups": "UPS Ground:",
+      "upsValue": "4-6 ngày, $29.00",
+      "global": "Unishop Global Export:",
+      "globalValue": "3-4 ngày, $39"
+    },
+    "info": {
+      "sku": "Mã SP",
+      "status": "Trạng thái",
+      "variants": "Phiên bản",
+      "variantsAvailable": "{count} phiên bản",
+      "none": "Không có",
+      "featured": "Nổi bật",
+      "yes": "Có",
+      "no": "Không"
+    }
+  },
+  "search": {
+    "title": "Tìm kiếm",
+    "metaTitle": "Tìm kiếm | Clicon",
+    "metaTitleQuery": "Tìm kiếm \"{query}\" | Clicon",
+    "metaDescription": "Kết quả tìm kiếm cho \"{query}\" trên Clicon.",
+    "filters": "Bộ lọc",
+    "clearAll": "Xóa tất cả",
+    "productType": "Loại sản phẩm",
+    "featuredProducts": "Sản phẩm nổi bật",
+    "priceRange": "Khoảng giá",
+    "featured": "Nổi bật",
+    "resultsFor": "Kết quả cho <hl>“{query}”</hl>",
+    "allProducts": "Tất cả sản phẩm",
+    "count": "<b>{count}</b> kết quả",
+    "countFor": "<b>{count}</b> kết quả cho <b>“{query}”</b>",
+    "sort": "Sắp xếp",
+    "priceAsc": "Giá: thấp đến cao",
+    "priceDesc": "Giá: cao đến thấp",
+    "noResults": "Không tìm thấy sản phẩm",
+    "noResultsHint": "Thử từ khóa khác hoặc bỏ bớt bộ lọc.",
+    "loadMore": "Xem thêm ({count} sản phẩm)",
+    "presets": {
+      "under500k": "Dưới 500k",
+      "500kTo2m": "500k – 2tr",
+      "2mTo10m": "2 – 10tr",
+      "over10m": "Trên 10tr"
+    }
+  },
+  "wishlist": {
+    "title": "Yêu thích",
+    "adding": "Đang thêm…",
+    "addToCart": "Thêm vào giỏ",
+    "remove": "Xóa khỏi yêu thích",
+    "inStock": "Còn hàng",
+    "outOfStock": "Hết hàng",
+    "emptyTitle": "Danh sách yêu thích trống",
+    "emptyText": "Lưu những sản phẩm bạn thích để xem lại sau.",
+    "browse": "Xem sản phẩm",
+    "colProducts": "Sản phẩm",
+    "colPrice": "Giá",
+    "colStock": "Tình trạng",
+    "colActions": "Thao tác"
+  },
+  "compare": {
+    "title": "So sánh",
+    "inStock": "Còn hàng",
+    "outOfStock": "Hết hàng",
+    "adding": "Đang thêm…",
+    "addToCart": "Thêm vào giỏ",
+    "addProduct": "Thêm sản phẩm",
+    "remove": "Xóa khỏi so sánh",
+    "emptyTitle": "Chưa có sản phẩm để so sánh",
+    "emptyText": "Khám phá sản phẩm và thêm tối đa 3 sản phẩm để so sánh.",
+    "browse": "Xem sản phẩm",
+    "rows": {
+      "feedback": "Đánh giá:",
+      "price": "Giá:",
+      "sold_by": "Người bán:",
+      "brand": "Thương hiệu:",
+      "model": "Mẫu:",
+      "stock": "Tình trạng:",
+      "size": "Kích thước:",
+      "weight": "Trọng lượng:"
+    }
+  },
+  "history": {
+    "turnOff": "Tắt lịch sử xem",
+    "turnOn": "Bật lịch sử xem",
+    "loadMore": "Xem thêm",
+    "badge": {
+      "sale": "giảm giá",
+      "hot": "hot",
+      "new": "mới"
+    }
+  },
+  "about": {
+    "title": "Về chúng tôi",
+    "eyebrow": "CHÚNG TÔI LÀ AI",
+    "heading": "Clicon - cửa hàng đồ điện tử bạn yêu thích.",
+    "intro": "Clicon tập hợp điện thoại, laptop, thiết bị âm thanh và nhà thông minh chính hãng tại một nơi. Chúng tôi làm việc trực tiếp với thương hiệu và nhà phân phối ủy quyền để mọi sản phẩm đều chính hãng, giá hợp lý và được bảo hành thật sự.",
+    "heroAlt": "Đội ngũ làm việc cùng nhau",
+    "teamTitle": "Đội ngũ nòng cốt",
+    "bannerTitle": "Cửa hàng bán lẻ uy tín, đáng tin cậy",
+    "bannerText": "Từ giao hàng nhanh đến đổi trả dễ dàng, chúng tôi chăm chút từng chi tiết để việc mua đồ điện tử trở nên đơn giản và yên tâm.",
+    "watchVideo": "Xem video",
+    "features": {
+      "support": "Chăm sóc khách hàng 24/7.",
+      "employees": "Hơn 600 nhân viên tận tâm.",
+      "branches": "Hơn 50 chi nhánh trên toàn quốc.",
+      "products": "Hơn 1 triệu sản phẩm điện tử."
+    },
+    "roles": {
+      "ceo": "Giám đốc điều hành",
+      "ceoAssistant": "Trợ lý Giám đốc",
+      "headOfDesign": "Trưởng nhóm thiết kế",
+      "uxDesigner": "Nhà thiết kế UX",
+      "productDesigner": "Nhà thiết kế sản phẩm",
+      "headOfDevelopment": "Trưởng nhóm phát triển",
+      "designEngineer": "Kỹ sư thiết kế",
+      "uiDesigner": "Nhà thiết kế UI"
+    }
+  },
+  "faqs": {
+    "breadcrumb": "Câu hỏi thường gặp",
+    "title": "Câu hỏi thường gặp",
+    "askTitle": "Không tìm thấy câu trả lời? Hãy hỏi chúng tôi.",
+    "askText": "Gửi câu hỏi cho chúng tôi, đội ngũ hỗ trợ sẽ phản hồi qua email trong vòng một ngày làm việc.",
+    "email": "Địa chỉ email",
+    "subject": "Tiêu đề",
+    "message": "Nội dung (không bắt buộc)",
+    "send": "Gửi tin nhắn",
+    "items": {
+      "order": {
+        "question": "Làm thế nào để đặt hàng?",
+        "answer": "Thêm sản phẩm vào giỏ, mở giỏ hàng và nhấn \"Tiến hành thanh toán\". Chọn địa chỉ giao hàng, phương thức thanh toán rồi nhấn \"Đặt hàng\".",
+        "bullets": []
+      },
+      "payment": {
+        "question": "Clicon chấp nhận những phương thức thanh toán nào?",
+        "answer": "Chúng tôi hỗ trợ nhiều cách thanh toán để bạn chọn cách thuận tiện nhất:",
+        "bullets": [
+          "Thanh toán khi nhận hàng (COD).",
+          "Ví điện tử VNPay, MoMo và ZaloPay.",
+          "Thẻ tín dụng hoặc ghi nợ qua Stripe.",
+          "Chuyển khoản ngân hàng."
+        ]
+      },
+      "shipping": {
+        "question": "Giao hàng mất bao lâu?",
+        "answer": "Đơn hàng tại các thành phố lớn thường được giao trong 1–2 ngày, khu vực khác từ 3–5 ngày. Bạn có thể theo dõi từng bước tại trang Theo dõi đơn hàng.",
+        "bullets": []
+      },
+      "returns": {
+        "question": "Tôi có thể trả hàng không?",
+        "answer": "Có. Bạn có thể yêu cầu trả hàng hoặc hoàn tiền từ trang chi tiết đơn hàng trong vòng 30 ngày kể từ khi nhận, miễn là sản phẩm còn nguyên trạng.",
+        "bullets": []
+      },
+      "warranty": {
+        "question": "Sản phẩm có được bảo hành không?",
+        "answer": "Tất cả sản phẩm đều chính hãng và được bảo hành bởi nhà sản xuất hoặc người bán, thường là 12 tháng.",
+        "bullets": []
+      }
+    }
+  },
+  "support": {
+    "breadcrumb": "Hỗ trợ khách hàng",
+    "eyebrow": "TRUNG TÂM TRỢ GIÚP",
+    "heroTitle": "Chúng tôi có thể giúp gì cho bạn?",
+    "searchPlaceholder": "Nhập câu hỏi hoặc từ khóa",
+    "search": "Tìm kiếm",
+    "assistTitle": "Hôm nay chúng tôi có thể hỗ trợ bạn điều gì?",
+    "popularTopics": "Chủ đề phổ biến",
+    "contactEyebrow": "LIÊN HỆ",
+    "contactTitle": "Không tìm thấy câu trả lời?<br></br>Liên hệ với chúng tôi",
+    "categories": {
+      "track-order": "Theo dõi đơn hàng",
+      "reset-password": "Đặt lại mật khẩu",
+      "payment-option": "Thanh toán",
+      "my-account": "Tài khoản",
+      "return-items": "Đổi trả hàng",
+      "order": "Đơn hàng",
+      "delivery": "Giao hàng",
+      "shipping-payment": "Vận chuyển & Thanh toán",
+      "shopping-cart": "Giỏ hàng & Ví",
+      "sell-on-clicon": "Bán hàng trên Clicon"
+    },
+    "topics": {
+      "returnItem": "Làm sao để trả hàng?",
+      "returnsPolicy": "Chính sách đổi trả của Clicon là gì?",
+      "refundTime": "Quá trình hoàn tiền mất bao lâu?",
+      "deliveryTimelines": "Thời gian giao hàng là bao lâu?",
+      "campaign": "Chương trình khuyến mãi theo mùa của Clicon là gì?",
+      "voucher": "Ưu đãi voucher & quà tặng trong chương trình là gì?",
+      "cancelOrder": "Cách hủy đơn hàng Clicon.",
+      "community": "Hỏi cộng đồng Thiết bị & Công nghệ",
+      "shopName": "Làm sao để đổi tên cửa hàng?"
+    },
+    "contact": {
+      "hours": "Chúng tôi trực tuyến từ 9:00 đến 17:00 (GMT+7). Hãy trò chuyện với chúng tôi ngay.",
+      "call": {
+        "title": "Gọi cho chúng tôi",
+        "button": "Gọi ngay"
+      },
+      "chat": {
+        "title": "Trò chuyện với chúng tôi",
+        "button": "Liên hệ"
+      },
+      "email": {
+        "title": "Gửi email",
+        "button": "Gửi email"
+      }
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "detail": "Chi tiết bài viết",
+    "category": "Danh mục",
+    "latest": "Bài viết mới",
+    "gallery": "Thư viện ảnh",
+    "popularTag": "Thẻ phổ biến",
+    "searchPlaceholder": "Tìm kiếm...",
+    "sortBy": "Sắp xếp:",
+    "readMore": "Đọc thêm",
+    "previousPage": "Trang trước",
+    "nextPage": "Trang sau",
+    "heroAlt": "Ảnh bài viết",
+    "shareOn": "Chia sẻ lên {network}",
+    "copyLink": "Sao chép liên kết",
+    "tags": "Thẻ:",
+    "share": "Chia sẻ:",
+    "previousPost": "Bài trước",
+    "nextPost": "Bài tiếp theo",
+    "comments": "{count} bình luận",
+    "reply": "Trả lời",
+    "leaveComment": "Để lại bình luận",
+    "emailNotice": "Email của bạn sẽ không được công khai. Các trường bắt buộc được đánh dấu *",
+    "yourName": "Tên của bạn",
+    "email": "Địa chỉ email",
+    "yourMessage": "Nội dung",
+    "messagePlaceholder": "Viết bình luận của bạn...",
+    "submitComment": "Gửi bình luận",
+    "categories": {
+      "all": "Tất cả",
+      "electronics": "Thiết bị điện tử",
+      "computerLaptop": "Máy tính & Laptop",
+      "computerAccessories": "Phụ kiện máy tính",
+      "smartphone": "Điện thoại",
+      "headphone": "Tai nghe",
+      "mobileAccessories": "Phụ kiện điện thoại",
+      "gamingConsole": "Máy chơi game",
+      "camera": "Máy ảnh"
+    },
+    "sort": {
+      "popular": "Phổ biến nhất",
+      "newest": "Mới nhất",
+      "oldest": "Cũ nhất",
+      "comments": "Nhiều bình luận nhất"
+    }
+  },
+  "ui": {
+    "close": "Đóng",
+    "previousSlide": "Slide trước",
+    "nextSlide": "Slide tiếp"
+  }
+}

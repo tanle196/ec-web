@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/carousel";
 import { useBanners } from "@/queries/banners";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 import { BannerCaption } from "./banner-caption";
 import { BannerLink } from "./banner-link";
 import { BannerPicture } from "./banner-picture";
@@ -24,6 +25,7 @@ export function HeroBannerCarousel({
   fallback: React.ReactNode;
 }) {
   const { data: banners, isPending } = useBanners("hero");
+  const t = useTranslations("banner");
   const [api, setApi] = useState<CarouselApi>();
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -80,7 +82,7 @@ export function HeroBannerCarousel({
         <div
           className="absolute right-8 bottom-8 flex items-center gap-2 lg:right-14"
           role="tablist"
-          aria-label="Slides"
+          aria-label={t("slides")}
         >
           {banners.map((banner, i) => (
             <button
@@ -88,7 +90,7 @@ export function HeroBannerCarousel({
               type="button"
               role="tab"
               aria-selected={selected === i}
-              aria-label={`Slide ${i + 1}`}
+              aria-label={t("slide", { index: i + 1 })}
               onClick={() => api?.scrollTo(i)}
               className={cn(
                 "h-2.5 w-2.5 rounded-full transition-colors",
