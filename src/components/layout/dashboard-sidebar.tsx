@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useAuthStore } from "@/stores/auth-store";
 import { removeCookie } from "@/lib/cookies";
 import { ACCESS_TOKEN, REFRESH_TOKEN } from "@/constants/cookies";
@@ -9,7 +9,7 @@ import { ACCESS_TOKEN, REFRESH_TOKEN } from "@/constants/cookies";
 const NAV_ITEMS = [
   {
     href: "/account",
-    label: "Account",
+    label: "dashboard",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
         <rect
@@ -53,7 +53,7 @@ const NAV_ITEMS = [
   },
   {
     href: "/account/orders",
-    label: "Order History",
+    label: "orderHistory",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
         <path
@@ -87,7 +87,7 @@ const NAV_ITEMS = [
   },
   {
     href: "/account/address",
-    label: "Address",
+    label: "address",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
         <path
@@ -108,7 +108,7 @@ const NAV_ITEMS = [
   },
   {
     href: "/account/payment-method",
-    label: "Payment Method",
+    label: "paymentMethod",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
         <rect
@@ -137,7 +137,7 @@ const NAV_ITEMS = [
   },
   {
     href: "/account/history",
-    label: "Browsing History",
+    label: "browsingHistory",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
         <circle cx="10" cy="10" r="7" stroke="currentColor" strokeWidth="1.5" />
@@ -152,7 +152,7 @@ const NAV_ITEMS = [
   },
   {
     href: "/account/settings",
-    label: "Setting",
+    label: "settings",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
         <circle
@@ -173,7 +173,7 @@ const NAV_ITEMS = [
   },
   {
     href: "/logout",
-    label: "Log-out",
+    label: "logout",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
         <path
@@ -192,11 +192,12 @@ const NAV_ITEMS = [
       </svg>
     ),
   },
-];
+] as const;
 
 export function DashboardSidebar() {
   const pathname = usePathname();
   const router = useRouter();
+  const t = useTranslations("accountNav");
   const logout = useAuthStore((s) => s.logout);
 
   const handleLogout = () => {
@@ -219,7 +220,7 @@ export function DashboardSidebar() {
             >
               <span className="flex-none">{item.icon}</span>
               <span className="text-[14px] leading-5 font-normal">
-                {item.label}
+                {t(item.label)}
               </span>
             </button>
           );
@@ -243,7 +244,7 @@ export function DashboardSidebar() {
             <span
               className={`text-[14px] leading-5 ${isActive ? "font-semibold" : "font-normal"}`}
             >
-              {item.label}
+              {t(item.label)}
             </span>
           </Link>
         );

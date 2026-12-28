@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, useRouter } from "@/i18n/navigation";
 import { useAuth } from "@/hooks/use-auth";
 import { removeCookie } from "@/lib/cookies";
 import { ACCESS_TOKEN, REFRESH_TOKEN } from "@/constants/cookies";
@@ -17,6 +17,7 @@ import {
 export function HeaderUserMenu() {
   const { user, isLoggedIn, logout } = useAuth();
   const router = useRouter();
+  const t = useTranslations("header");
 
   function handleLogout() {
     removeCookie(ACCESS_TOKEN);
@@ -45,7 +46,7 @@ export function HeaderUserMenu() {
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
           <circle cx="12" cy="7" r="4" />
         </svg>
-        Đăng nhập
+        {t("login")}
       </Link>
     );
   }
@@ -97,7 +98,7 @@ export function HeaderUserMenu() {
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
               <circle cx="12" cy="7" r="4" />
             </svg>
-            Tài khoản
+            {t("account")}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
@@ -121,7 +122,7 @@ export function HeaderUserMenu() {
             <polyline points="16 17 21 12 16 7" />
             <line x1="21" y1="12" x2="9" y2="12" />
           </svg>
-          Đăng xuất
+          {t("logout")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

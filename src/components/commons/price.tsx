@@ -1,6 +1,4 @@
-function fmt(n: number) {
-  return n.toLocaleString("vi-VN") + "₫";
-}
+import { useFormatPrice } from "@/hooks/use-formatters";
 
 const textSizes = {
   sm: "text-[14px]",
@@ -24,6 +22,7 @@ export function Price({
   was?: number | null;
   size?: "sm" | "md" | "lg" | "xl";
 }) {
+  const fmt = useFormatPrice();
   return (
     <span className="inline-flex items-baseline gap-2">
       <span

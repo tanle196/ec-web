@@ -10,14 +10,15 @@ import {
 } from "@/components/ui/dialog";
 import { useOrderPayments, useCreatePayment } from "@/queries/payments";
 import {
-  PAYMENT_METHOD_LABEL,
-  PAYMENT_METHOD_OPTIONS,
+  PAYMENT_METHODS,
   getPaymentRedirectUrl,
   paymentStatusColor,
-  paymentStatusLabel,
+  usePaymentLabels,
   type PaymentMethod,
 } from "@/lib/payment-status";
-import { formatCurrency, formatDate } from "@/lib/utils";
+import { useFormatters } from "@/hooks/use-formatters";
+import { getErrorMessage } from "@/lib/api/error-message";
+import { useTranslations } from "next-intl";
 import type { OrderResponseDto } from "@/api/main";
 
 const NOT_PAYABLE_STATUSES = new Set([
@@ -25,14 +26,6 @@ const NOT_PAYABLE_STATUSES = new Set([
   "refunded",
   "partially_refunded",
 ]);
-
-function getErrorMessage(err: unknown): string {
-  const body = (err as { error?: { message?: string | string[] } })?.error;
-  const message = body?.message;
-  if (Array.isArray(message)) return message.join(", ");
-  if (typeof message === "string") return message;
-  return "Something went wrong. Please try again.";
-}
 
 function RadioDot({ checked }: { checked: boolean }) {
   return (
@@ -60,6 +53,10 @@ function PayNowDialog({
   const [error, setError] = useState<string | null>(null);
   const [redirecting, setRedirecting] = useState(false);
   const createPayment = useCreatePayment();
+  const t = useTranslations("orderPayment");
+  const tCommon = useTranslations("common");
+  const labels = usePaymentLabels();
+  const { usd: formatCurrency } = useFormatters();
 
   function handleOpenChange(next: boolean) {
     if (createPayment.isPending || redirecting) return;
@@ -81,7 +78,8 @@ function PayNowDialog({
           }
           setOpen(false);
         },
-        onError: (err) => setError(getErrorMessage(err)),
+        onError: (err) =>
+          setError(getErrorMessage(err) ?? tCommon("genericError")),
       },
     );
   }
@@ -98,37 +96,39 @@ function PayNowDialog({
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Pay for Order {order.orderNumber}</DialogTitle>
+          <DialogTitle>
+            {t("dialogTitle", { orderNumber: order.orderNumber })}
+          </DialogTitle>
         </DialogHeader>
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between border-b border-gray-100 pb-4 text-[14px]">
-            <span className="text-gray-600">Amount due</span>
+            <span className="text-gray-600">{t("amountDue")}</span>
             <span className="font-semibold text-gray-900">
               {formatCurrency(order.total)}
             </span>
           </div>
 
           <div className="flex flex-col gap-2">
-            {PAYMENT_METHOD_OPTIONS.map((opt) => (
+            {PAYMENT_METHODS.map((id) => (
               <button
-                key={opt.id}
+                key={id}
                 type="button"
-                onClick={() => setMethod(opt.id)}
+                onClick={() => setMethod(id)}
                 className={`flex w-full cursor-pointer items-start gap-3 rounded-[4px] border px-4 py-3 text-left transition-colors ${
-                  method === opt.id
+                  method === id
                     ? "border-primary-500 bg-primary-50"
                     : "border-gray-100 hover:border-gray-200"
                 }`}
               >
                 <div className="pt-0.5">
-                  <RadioDot checked={method === opt.id} />
+                  <RadioDot checked={method === id} />
                 </div>
                 <div className="flex flex-col gap-0.5">
                   <span className="text-[14px] font-medium text-gray-900">
-                    {opt.label}
+                    {labels.optionLabel(id)}
                   </span>
                   <span className="text-[13px] text-gray-600">
-                    {opt.description}
+                    {labels.optionDescription(id)}
                   </span>
                 </div>
               </button>
@@ -144,10 +144,10 @@ function PayNowDialog({
             className="h-11 cursor-pointer self-start rounded-[2px] bg-primary-500 px-8 text-[14px] font-bold tracking-[0.04em] text-white uppercase transition-colors hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {redirecting
-              ? "Redirecting to payment provider..."
+              ? t("redirecting")
               : createPayment.isPending
-                ? "Processing..."
-                : "Confirm Payment"}
+                ? t("processing")
+                : t("confirm")}
           </button>
         </div>
       </DialogContent>
@@ -157,6 +157,9 @@ function PayNowDialog({
 
 export function OrderPaymentPanel({ order }: { order: OrderResponseDto }) {
   const { data: payments, isPending } = useOrderPayments(order.id);
+  const t = useTranslations("orderPayment");
+  const labels = usePaymentLabels();
+  const { usd: formatCurrency, dateTime: formatDate } = useFormatters();
 
   const latestPayment = useMemo(() => {
     if (!payments?.data.length) return null;
@@ -176,56 +179,48 @@ export function OrderPaymentPanel({ order }: { order: OrderResponseDto }) {
     <div className="flex flex-col gap-4 rounded-[4px] border border-gray-100 bg-white p-6">
       <div className="flex items-center justify-between">
         <p className="text-[14px] font-medium tracking-wide text-gray-900 uppercase">
-          Payment
+          {t("title")}
         </p>
         {latestPayment && (
           <span
             className={`text-[13px] font-semibold ${paymentStatusColor(latestPayment.status)}`}
           >
-            {paymentStatusLabel(latestPayment.status)}
+            {labels.statusLabel(latestPayment.status)}
           </span>
         )}
       </div>
 
-      {isPending && (
-        <p className="text-[14px] text-gray-600">Loading payment status...</p>
-      )}
+      {isPending && <p className="text-[14px] text-gray-600">{t("loading")}</p>}
 
       {!isPending && latestPayment && (
         <div className="flex flex-col gap-1 text-[14px] leading-5 text-gray-700">
           <p>
-            Method:{" "}
+            {t("method")}{" "}
             <span className="font-medium text-gray-900">
-              {PAYMENT_METHOD_LABEL[latestPayment.method]}
+              {labels.methodLabel(latestPayment.method)}
             </span>
           </p>
           <p>
-            Amount:{" "}
+            {t("amount")}{" "}
             <span className="font-medium text-gray-900">
               {formatCurrency(latestPayment.amount)}
             </span>
           </p>
           {latestPayment.status === "completed" && (
             <p className="text-gray-500">
-              Paid on {formatDate(latestPayment.updatedAt)}
+              {t("paidOn", { date: formatDate(latestPayment.updatedAt) })}
             </p>
           )}
           {latestPayment.status === "pending" &&
             latestPayment.method === "cod" && (
-              <p className="text-gray-500">
-                You will pay in cash when your order arrives.
-              </p>
+              <p className="text-gray-500">{t("codPending")}</p>
             )}
           {latestPayment.status === "pending" &&
             latestPayment.method !== "cod" && (
-              <p className="text-gray-500">
-                We are waiting for your payment to be confirmed.
-              </p>
+              <p className="text-gray-500">{t("awaitingConfirmation")}</p>
             )}
           {latestPayment.status === "failed" && (
-            <p className="text-danger-500">
-              Your last payment attempt failed. Please try again.
-            </p>
+            <p className="text-danger-500">{t("lastFailed")}</p>
           )}
         </div>
       )}
@@ -233,17 +228,13 @@ export function OrderPaymentPanel({ order }: { order: OrderResponseDto }) {
       {!isPending &&
         !latestPayment &&
         !NOT_PAYABLE_STATUSES.has(order.status) && (
-          <p className="text-[14px] text-gray-600">
-            This order hasn&apos;t been paid yet.
-          </p>
+          <p className="text-[14px] text-gray-600">{t("notPaid")}</p>
         )}
 
       {!isPending && canPay && (
         <PayNowDialog
           order={order}
-          label={
-            latestPayment?.status === "failed" ? "Retry Payment" : "Pay Now"
-          }
+          label={latestPayment?.status === "failed" ? t("retry") : t("payNow")}
         />
       )}
     </div>

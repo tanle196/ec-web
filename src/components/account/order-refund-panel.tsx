@@ -19,9 +19,11 @@ import {
 } from "@/queries/refunds";
 import {
   refundRequestStatusColor,
-  refundRequestStatusLabel,
+  useRefundRequestStatusLabel,
 } from "@/lib/refund-status";
-import { formatCurrency, formatDate } from "@/lib/utils";
+import { useFormatters } from "@/hooks/use-formatters";
+import { getErrorMessage } from "@/lib/api/error-message";
+import { useTranslations } from "next-intl";
 import type { OrderResponseDto } from "@/api/main";
 
 const REFUNDABLE_PAYMENT_STATUSES = new Set([
@@ -29,27 +31,23 @@ const REFUNDABLE_PAYMENT_STATUSES = new Set([
   "partially_refunded",
 ]);
 
-function getErrorMessage(err: unknown): string {
-  const body = (err as { error?: { message?: string | string[] } })?.error;
-  const message = body?.message;
-  if (Array.isArray(message)) return message.join(", ");
-  if (typeof message === "string") return message;
-  return "Something went wrong. Please try again.";
+type T = ReturnType<typeof useTranslations<"orderRefund">>;
+
+function makeRefundSchema(t: T) {
+  return z
+    .object({
+      items: z.array(
+        z.object({ orderItemId: z.string(), quantity: z.number().min(0) }),
+      ),
+      reason: z.string().min(1, t("errors.reason")),
+    })
+    .refine((data) => data.items.some((i) => i.quantity > 0), {
+      message: t("errors.items"),
+      path: ["items"],
+    });
 }
 
-const refundSchema = z
-  .object({
-    items: z.array(
-      z.object({ orderItemId: z.string(), quantity: z.number().min(0) }),
-    ),
-    reason: z.string().min(1, "Please tell us why you're requesting a refund"),
-  })
-  .refine((data) => data.items.some((i) => i.quantity > 0), {
-    message: "Select at least one item to refund",
-    path: ["items"],
-  });
-
-type RefundFormValues = z.infer<typeof refundSchema>;
+type RefundFormValues = z.infer<ReturnType<typeof makeRefundSchema>>;
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
@@ -105,6 +103,9 @@ function RequestRefundDialog({
   const [open, setOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const createRefundRequest = useCreateRefundRequest();
+  const t = useTranslations("orderRefund");
+  const tCommon = useTranslations("common");
+  const { usd: formatCurrency } = useFormatters();
 
   const {
     register,
@@ -114,7 +115,7 @@ function RequestRefundDialog({
     setValue,
     formState: { errors },
   } = useForm<RefundFormValues>({
-    resolver: zodResolver(refundSchema),
+    resolver: zodResolver(makeRefundSchema(t)),
     defaultValues: defaultRefundValues(order),
   });
 
@@ -137,7 +138,8 @@ function RequestRefundDialog({
       { payment_id: paymentId, items, reason: values.reason.trim() },
       {
         onSuccess: () => handleOpenChange(false),
-        onError: (err) => setError(getErrorMessage(err)),
+        onError: (err) =>
+          setError(getErrorMessage(err) ?? tCommon("genericError")),
       },
     );
   });
@@ -149,19 +151,19 @@ function RequestRefundDialog({
           type="button"
           className="h-11 cursor-pointer self-start rounded-[2px] border border-gray-200 px-6 text-[14px] font-bold tracking-[0.04em] text-gray-900 uppercase transition-colors hover:bg-gray-50"
         >
-          Request Refund
+          {t("request")}
         </button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>
-            Request Refund for Order {order.orderNumber}
+            {t("dialogTitle", { orderNumber: order.orderNumber })}
           </DialogTitle>
         </DialogHeader>
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <p className="text-[13px] font-medium text-gray-700">
-              Select items to refund
+              {t("selectItems")}
             </p>
             <div className="flex max-h-64 flex-col gap-2 overflow-y-auto">
               {order.items.map((item, index) => (
@@ -197,11 +199,11 @@ function RequestRefundDialog({
               htmlFor="refund-reason"
               className="text-[13px] font-medium text-gray-700"
             >
-              Reason
+              {t("reason")}
             </label>
             <Textarea
               id="refund-reason"
-              placeholder="Tell us why you're requesting a refund"
+              placeholder={t("reasonPlaceholder")}
               rows={3}
               {...register("reason")}
             />
@@ -215,7 +217,7 @@ function RequestRefundDialog({
             disabled={createRefundRequest.isPending}
             className="h-11 cursor-pointer self-start rounded-[2px] bg-primary-500 px-8 text-[14px] font-bold tracking-[0.04em] text-white uppercase transition-colors hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {createRefundRequest.isPending ? "Submitting..." : "Submit Request"}
+            {createRefundRequest.isPending ? t("submitting") : t("submit")}
           </button>
         </form>
       </DialogContent>
@@ -226,6 +228,9 @@ function RequestRefundDialog({
 export function OrderRefundPanel({ order }: { order: OrderResponseDto }) {
   const { data: payments } = useOrderPayments(order.id);
   const { data: refundRequests, isPending } = useOrderRefundRequests(order.id);
+  const t = useTranslations("orderRefund");
+  const statusLabel = useRefundRequestStatusLabel();
+  const { usd: formatCurrency, dateTime: formatDate } = useFormatters();
 
   const latestPayment = useMemo(() => {
     if (!payments?.data.length) return null;
@@ -258,7 +263,7 @@ export function OrderRefundPanel({ order }: { order: OrderResponseDto }) {
   return (
     <div className="flex flex-col gap-4 rounded-[4px] border border-gray-100 bg-white p-6">
       <p className="text-[14px] font-medium tracking-wide text-gray-900 uppercase">
-        Refund
+        {t("title")}
       </p>
 
       {requests.length > 0 && (
@@ -271,16 +276,18 @@ export function OrderRefundPanel({ order }: { order: OrderResponseDto }) {
               <div className="flex flex-col gap-1 text-[14px] leading-5">
                 <span className="text-gray-900">
                   {formatCurrency(request.amount)} ·{" "}
-                  {request.items.reduce((s, i) => s + i.quantity, 0)} item(s)
+                  {t("itemCount", {
+                    count: request.items.reduce((s, i) => s + i.quantity, 0),
+                  })}
                 </span>
                 <span className="text-[13px] text-gray-500">
-                  Requested on {formatDate(request.createdAt)}
+                  {t("requestedOn", { date: formatDate(request.createdAt) })}
                 </span>
               </div>
               <span
                 className={`flex-none text-[13px] font-semibold ${refundRequestStatusColor(request.status)}`}
               >
-                {refundRequestStatusLabel(request.status)}
+                {statusLabel(request.status)}
               </span>
             </div>
           ))}

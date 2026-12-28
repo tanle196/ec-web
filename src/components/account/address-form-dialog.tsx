@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogContent,
@@ -31,19 +32,23 @@ function FieldError({ message }: { message?: string }) {
 const inputClass =
   "w-full h-10 border border-gray-200 rounded-[4px] px-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-primary-500 transition-colors bg-white";
 
-const addressSchema = z.object({
-  fullName: z.string().min(1, "Full name is required"),
-  phone: z.string().min(1, "Phone number is required"),
-  addressLine1: z.string().min(1, "Address is required"),
-  addressLine2: z.string(),
-  city: z.string().min(1, "City is required"),
-  province: z.string().min(1, "Province/State is required"),
-  country: z.string(),
-  postalCode: z.string(),
-  isDefault: z.boolean(),
-});
+type T = ReturnType<typeof useTranslations<"addressForm">>;
 
-type AddressFormValues = z.infer<typeof addressSchema>;
+function makeAddressSchema(t: T) {
+  return z.object({
+    fullName: z.string().min(1, t("errors.fullName")),
+    phone: z.string().min(1, t("errors.phone")),
+    addressLine1: z.string().min(1, t("errors.addressLine1")),
+    addressLine2: z.string(),
+    city: z.string().min(1, t("errors.city")),
+    province: z.string().min(1, t("errors.province")),
+    country: z.string(),
+    postalCode: z.string(),
+    isDefault: z.boolean(),
+  });
+}
+
+type AddressFormValues = z.infer<ReturnType<typeof makeAddressSchema>>;
 
 function toFormValues(address?: AddressResponseDto): AddressFormValues {
   return {
@@ -69,6 +74,7 @@ export function AddressFormDialog({
   trigger: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const t = useTranslations("addressForm");
   const createAddress = useCreateAddress();
   const updateAddress = useUpdateAddress();
 
@@ -78,7 +84,7 @@ export function AddressFormDialog({
     reset,
     formState: { errors },
   } = useForm<AddressFormValues>({
-    resolver: zodResolver(addressSchema),
+    resolver: zodResolver(makeAddressSchema(t)),
     defaultValues: toFormValues(address),
   });
 
@@ -115,54 +121,54 @@ export function AddressFormDialog({
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{isEdit ? "Edit Address" : "Add Address"}</DialogTitle>
+          <DialogTitle>{isEdit ? t("editTitle") : t("addTitle")}</DialogTitle>
         </DialogHeader>
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-4">
-            <Field label="Full Name">
+            <Field label={t("fullName")}>
               <input className={inputClass} {...register("fullName")} />
               <FieldError message={errors.fullName?.message} />
             </Field>
-            <Field label="Phone Number">
+            <Field label={t("phone")}>
               <input type="tel" className={inputClass} {...register("phone")} />
               <FieldError message={errors.phone?.message} />
             </Field>
           </div>
-          <Field label="Address Line 1">
+          <Field label={t("addressLine1")}>
             <input className={inputClass} {...register("addressLine1")} />
             <FieldError message={errors.addressLine1?.message} />
           </Field>
-          <Field label="Address Line 2 (Optional)">
+          <Field label={t("addressLine2")}>
             <input className={inputClass} {...register("addressLine2")} />
           </Field>
           <div className="grid grid-cols-2 gap-4">
-            <Field label="City">
+            <Field label={t("city")}>
               <input className={inputClass} {...register("city")} />
               <FieldError message={errors.city?.message} />
             </Field>
-            <Field label="Province/State">
+            <Field label={t("province")}>
               <input className={inputClass} {...register("province")} />
               <FieldError message={errors.province?.message} />
             </Field>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <Field label="Country">
+            <Field label={t("country")}>
               <input className={inputClass} {...register("country")} />
             </Field>
-            <Field label="Zip/Postal Code">
+            <Field label={t("postalCode")}>
               <input className={inputClass} {...register("postalCode")} />
             </Field>
           </div>
           <label className="flex cursor-pointer items-center gap-2 text-[14px] text-gray-700">
             <input type="checkbox" {...register("isDefault")} />
-            Set as default address
+            {t("setDefault")}
           </label>
           <button
             type="submit"
             disabled={isSaving}
             className="h-11 cursor-pointer self-start rounded-[2px] bg-primary-500 px-8 text-[14px] font-bold tracking-[0.04em] text-white uppercase transition-colors hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {isSaving ? "Saving..." : "Save Address"}
+            {isSaving ? t("saving") : t("save")}
           </button>
         </form>
       </DialogContent>

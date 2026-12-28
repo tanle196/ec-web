@@ -1,67 +1,29 @@
+import { useTranslations } from "next-intl";
 import type { PaymentResponseDto } from "@/api/main";
 
 export type PaymentMethod = PaymentResponseDto["method"];
 export type PaymentStatus = PaymentResponseDto["status"];
 
-export const PAYMENT_METHOD_LABEL: Record<PaymentMethod, string> = {
-  cod: "Cash on Delivery",
-  vnpay: "VNPay",
-  momo: "MoMo",
-  zalopay: "ZaloPay",
-  stripe: "Stripe",
-  bank_transfer: "Bank Transfer",
-};
-
-export const PAYMENT_METHOD_OPTIONS: {
-  id: PaymentMethod;
-  label: string;
-  description: string;
-}[] = [
-  {
-    id: "cod",
-    label: "Cash on Delivery",
-    description: "Pay in cash when your order arrives",
-  },
-  {
-    id: "vnpay",
-    label: "VNPay",
-    description: "Pay via VNPay e-wallet, ATM or Visa/Master card",
-  },
-  {
-    id: "momo",
-    label: "MoMo",
-    description: "Pay via MoMo e-wallet",
-  },
-  {
-    id: "zalopay",
-    label: "ZaloPay",
-    description: "Pay via ZaloPay e-wallet",
-  },
-  {
-    id: "stripe",
-    label: "Credit / Debit Card",
-    description: "Pay securely with Stripe",
-  },
-  {
-    id: "bank_transfer",
-    label: "Bank Transfer",
-    description: "Transfer directly to our bank account",
-  },
+export const PAYMENT_METHODS: PaymentMethod[] = [
+  "cod",
+  "vnpay",
+  "momo",
+  "zalopay",
+  "stripe",
+  "bank_transfer",
 ];
 
-export function paymentStatusLabel(status: PaymentStatus) {
-  switch (status) {
-    case "completed":
-      return "Paid";
-    case "pending":
-      return "Awaiting Payment";
-    case "failed":
-      return "Payment Failed";
-    case "refunded":
-      return "Refunded";
-    case "partially_refunded":
-      return "Partially Refunded";
-  }
+/** Translators for payment method names, descriptions and statuses. */
+export function usePaymentLabels() {
+  const t = useTranslations("payment");
+  return {
+    methodLabel: (method: PaymentMethod) => t(`method.${method}`),
+    /** Checkout-facing name (e.g. Stripe is shown as "Credit / Debit Card"). */
+    optionLabel: (method: PaymentMethod) => t(`option.${method}.label`),
+    optionDescription: (method: PaymentMethod) =>
+      t(`option.${method}.description`),
+    statusLabel: (status: PaymentStatus) => t(`status.${status}`),
+  };
 }
 
 export function paymentStatusColor(status: PaymentStatus) {

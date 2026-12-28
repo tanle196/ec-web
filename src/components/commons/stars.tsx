@@ -1,4 +1,7 @@
+import { useFormatters } from "@/hooks/use-formatters";
+
 export function Stars({ rating, count }: { rating: number; count: number }) {
+  const { number } = useFormatters();
   return (
     <span className="inline-flex items-center gap-1.5 text-[13px] text-text-secondary">
       <svg
@@ -14,9 +17,7 @@ export function Stars({ rating, count }: { rating: number; count: number }) {
         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
       </svg>
       <span className="font-semibold text-foreground">{rating}</span>
-      <span className="text-text-tertiary">
-        · {count.toLocaleString("vi-VN")}
-      </span>
+      <span className="text-text-tertiary">· {number(count)}</span>
     </span>
   );
 }

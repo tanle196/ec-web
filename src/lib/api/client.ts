@@ -26,6 +26,12 @@ export const createApiClient = () => {
       request.headers.set("Authorization", `Bearer ${token}`);
     }
 
+    // Lets the API answer error messages and emails in the page's language.
+    // On the server <html lang> isn't available; the API then uses its default.
+    if (typeof document !== "undefined" && document.documentElement.lang) {
+      request.headers.set("Accept-Language", document.documentElement.lang);
+    }
+
     return request;
   });
 

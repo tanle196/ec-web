@@ -1,0 +1,961 @@
+{
+  "metadata": {
+    "title": "Clicon - Online electronics store",
+    "description": "Shop phones, laptops, audio, TVs and more at Clicon."
+  },
+  "localeSwitcher": {
+    "label": "Change language",
+    "short": {
+      "vi": "VI",
+      "en": "EN"
+    },
+    "name": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    }
+  },
+  "header": {
+    "homeAria": "Clicon home",
+    "welcome": "Welcome to Clicon online eCommerce store.",
+    "followUs": "Follow us:",
+    "searchPlaceholder": "Search for anything...",
+    "searchAria": "Search products",
+    "submitSearch": "Submit search",
+    "wishlist": "Wishlist",
+    "myAccount": "My account",
+    "quickLinks": "Quick links",
+    "trackOrder": "Track Order",
+    "compare": "Compare",
+    "customerSupport": "Customer Support",
+    "needHelp": "Need Help",
+    "login": "Sign in",
+    "account": "Account",
+    "logout": "Sign out",
+    "cartAria": "Cart, {count, plural, one {# item} other {# items}}"
+  },
+  "promoBanner": {
+    "close": "Close promotion",
+    "black": "Black",
+    "friday": "Friday",
+    "upTo": "Up to",
+    "off": "OFF",
+    "shopNow": "Shop now"
+  },
+  "footer": {
+    "about": "Clicon brings you the latest phones, laptops and electronics with fast delivery and trusted service.",
+    "copyright": "© {year} Clicon. All rights reserved.",
+    "paymentMethods": "Accepted payment methods",
+    "columns": {
+      "myAccount": "My Account",
+      "helps": "Help",
+      "company": "Company",
+      "categories": "Categories"
+    },
+    "links": {
+      "myProfile": "My Profile",
+      "loginRegister": "Login / Register",
+      "wishlist": "Wishlist",
+      "myOrders": "My Orders",
+      "returns": "Returns",
+      "customerSupport": "Customer Support",
+      "faqs": "FAQs",
+      "terms": "Terms & Conditions",
+      "privacy": "Privacy Policy",
+      "trackOrder": "Track Order",
+      "aboutUs": "About Us",
+      "careers": "Careers",
+      "contactUs": "Contact Us",
+      "latestNews": "Latest News",
+      "affiliate": "Affiliate Program",
+      "phones": "Phones & Tablets",
+      "laptops": "Computers & Laptops",
+      "audio": "Audio",
+      "tv": "TV & Home Theater",
+      "cameras": "Cameras"
+    }
+  },
+  "categoryMenu": {
+    "allCategory": "All Category",
+    "featuredProducts": "Featured Products",
+    "noFeaturedProducts": "No featured products.",
+    "promoDiscount": "{percent}% Discount",
+    "promoText": "Escape the noise, it's time to hear the magic with Xiaomi Earbuds.",
+    "startingPrice": "Starting price:",
+    "shopNow": "Shop now"
+  },
+  "newsletter": {
+    "emailLabel": "Email address",
+    "emailPlaceholder": "Enter your email address",
+    "subscribe": "Subscribe",
+    "title": "Subscribe to our newsletter",
+    "description": "Get the latest deals, new arrivals and tech news delivered straight to your inbox."
+  },
+  "accountNav": {
+    "dashboard": "Dashboard",
+    "orderHistory": "Order History",
+    "address": "Address",
+    "paymentMethod": "Payment Method",
+    "browsingHistory": "Browsing History",
+    "settings": "Settings",
+    "logout": "Log out"
+  },
+  "orderStatus": {
+    "completed": "COMPLETED",
+    "canceled": "CANCELED",
+    "inProgress": "IN PROGRESS"
+  },
+  "payment": {
+    "method": {
+      "cod": "Cash on Delivery",
+      "vnpay": "VNPay",
+      "momo": "MoMo",
+      "zalopay": "ZaloPay",
+      "stripe": "Stripe",
+      "bank_transfer": "Bank Transfer"
+    },
+    "option": {
+      "cod": {
+        "label": "Cash on Delivery",
+        "description": "Pay in cash when your order arrives"
+      },
+      "vnpay": {
+        "label": "VNPay",
+        "description": "Pay via VNPay e-wallet, ATM or Visa/Master card"
+      },
+      "momo": {
+        "label": "MoMo",
+        "description": "Pay via MoMo e-wallet"
+      },
+      "zalopay": {
+        "label": "ZaloPay",
+        "description": "Pay via ZaloPay e-wallet"
+      },
+      "stripe": {
+        "label": "Credit / Debit Card",
+        "description": "Pay securely with Stripe"
+      },
+      "bank_transfer": {
+        "label": "Bank Transfer",
+        "description": "Transfer directly to our bank account"
+      }
+    },
+    "status": {
+      "completed": "Paid",
+      "pending": "Awaiting Payment",
+      "failed": "Payment Failed",
+      "refunded": "Refunded",
+      "partially_refunded": "Partially Refunded"
+    }
+  },
+  "refundStatus": {
+    "pending": "Pending Review",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "common": {
+    "genericError": "Something went wrong. Please try again.",
+    "home": "Home",
+    "loading": "Loading..."
+  },
+  "productCard": {
+    "new": "NEW",
+    "sale": "SALE",
+    "bestseller": "Bestseller",
+    "save": "Save",
+    "saved": "Saved"
+  },
+  "banner": {
+    "code": "Code: {code}",
+    "shopNow": "Shop Now",
+    "slides": "Slides",
+    "slide": "Slide {index}"
+  },
+  "addressForm": {
+    "addTitle": "Add Address",
+    "editTitle": "Edit Address",
+    "fullName": "Full Name",
+    "phone": "Phone Number",
+    "addressLine1": "Address Line 1",
+    "addressLine2": "Address Line 2 (Optional)",
+    "city": "City",
+    "province": "Province/State",
+    "country": "Country",
+    "postalCode": "Zip/Postal Code",
+    "setDefault": "Set as default address",
+    "saving": "Saving...",
+    "save": "Save Address",
+    "errors": {
+      "fullName": "Full name is required",
+      "phone": "Phone number is required",
+      "addressLine1": "Address is required",
+      "city": "City is required",
+      "province": "Province/State is required"
+    }
+  },
+  "orderPayment": {
+    "dialogTitle": "Pay for Order {orderNumber}",
+    "amountDue": "Amount due",
+    "redirecting": "Redirecting to payment provider...",
+    "processing": "Processing...",
+    "confirm": "Confirm Payment",
+    "title": "Payment",
+    "loading": "Loading payment status...",
+    "method": "Method:",
+    "amount": "Amount:",
+    "paidOn": "Paid on {date}",
+    "codPending": "You will pay in cash when your order arrives.",
+    "awaitingConfirmation": "We are waiting for your payment to be confirmed.",
+    "lastFailed": "Your last payment attempt failed. Please try again.",
+    "notPaid": "This order hasn't been paid yet.",
+    "retry": "Retry Payment",
+    "payNow": "Pay Now"
+  },
+  "orderRefund": {
+    "request": "Request Refund",
+    "dialogTitle": "Request Refund for Order {orderNumber}",
+    "selectItems": "Select items to refund",
+    "reason": "Reason",
+    "reasonPlaceholder": "Tell us why you're requesting a refund",
+    "submitting": "Submitting...",
+    "submit": "Submit Request",
+    "title": "Refund",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "requestedOn": "Requested on {date}",
+    "errors": {
+      "reason": "Please tell us why you're requesting a refund",
+      "items": "Select at least one item to refund"
+    }
+  },
+  "notFound": {
+    "imageAlt": "Broken robot",
+    "title": "404, Page not found",
+    "description": "Something went wrong. The page you requested could not be found. The link may be broken or the page may have been removed.",
+    "goHome": "Go to Home",
+    "goBack": "Go Back"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "name": "Name",
+    "email": "Email Address",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "passwordPlaceholder": "8+ characters",
+    "forgotPassword": "Forgot Password",
+    "hidePassword": "Hide password",
+    "showPassword": "Show password",
+    "loginError": "Incorrect email or password. Please try again.",
+    "signingIn": "Signing in...",
+    "or": "or",
+    "loginWithGoogle": "Login with Google",
+    "loginWithApple": "Login with Apple",
+    "passwordMismatch": "Passwords do not match.",
+    "agreeTerms": "I agree to Clicon's <terms>Terms of Condition</terms> and <privacy>Privacy Policy</privacy>.",
+    "registerError": "Registration failed. This email may already be in use.",
+    "signingUp": "Signing up...",
+    "signUpWithGoogle": "Sign up with Google",
+    "signUpWithApple": "Sign up with Apple",
+    "forgotDescription": "Enter the email address associated with your Clicon account.",
+    "forgotSent": "If an account exists for <strong>{email}</strong>, we've sent a reset code to that address.",
+    "tryDifferentEmail": "Try a different email",
+    "sendCode": "Send Code",
+    "haveAccount": "Already have an account?",
+    "noAccount": "Don't have an account?",
+    "contactSupport": "You may contact <link>Customer Service</link> for help restoring access to your account.",
+    "resetPassword": "Reset Password",
+    "resetDescription": "Enter a new password for your account. Make sure it's at least 8 characters.",
+    "emailVerification": "Email Verification",
+    "verifyTitle": "Verify Your Email Address",
+    "verifyDescription": "We've sent a verification code to your email address. Enter the code below to verify your account.",
+    "verificationCode": "Verification Code",
+    "resendCode": "Resend Code",
+    "verifyError": "Invalid or expired verification code. Please try again.",
+    "verifying": "Verifying...",
+    "verifyMe": "Verify Me"
+  },
+  "product": {
+    "metaTitle": "{name} | Clicon",
+    "metaDescription": "Buy genuine {name} at Clicon. Fast delivery, free returns.",
+    "breadcrumb": "Products"
+  },
+  "category": {
+    "metaTitle": "{name} | Clicon",
+    "eyebrow": "Products",
+    "allOf": "All {name}",
+    "viewAll": "View all",
+    "badge": "Category",
+    "shopNow": "Shop now"
+  },
+  "home": {
+    "metaTitle": "Clicon — Electronics eCommerce Marketplace",
+    "metaDescription": "Shop the best electronics deals — phones, laptops, audio and more. Fast delivery, free returns.",
+    "features": {
+      "fastDelivery": {
+        "title": "Fastest Delivery",
+        "subtitle": "Delivery in 24/H"
+      },
+      "return": {
+        "title": "24 Hours Return",
+        "subtitle": "100% money-back guarantee"
+      },
+      "securePayment": {
+        "title": "Secure Payment",
+        "subtitle": "Your money is safe"
+      },
+      "support": {
+        "title": "Support 24/7",
+        "subtitle": "Live contact/message"
+      }
+    },
+    "heroWidgets": {
+      "shopNow": "Shop Now",
+      "xboxEyebrow": "The best place to play",
+      "xboxText": "Save up to 50% on select Xbox games. Get 3 months of PC Game Pass for $2 USD.",
+      "priceAria": "Price: {price}",
+      "slides": "Slides",
+      "slide": "Slide {index}",
+      "percentOff": "{percent}% OFF",
+      "summerSales": "Summer Sales",
+      "sectionAria": "Featured products"
+    },
+    "hero": {
+      "badge": "Just launched · May 2026",
+      "titleLine1": "Shopping day.",
+      "titleLine2": "Save up to 8 million ₫.",
+      "text": "Trade in your old device and get instant credit — buy a new phone at the best price on the market. Free delivery, free returns.",
+      "shopPhones": "Shop phones",
+      "tradeIn": "Estimate trade-in",
+      "imageAlt": "Featured product"
+    },
+    "news": {
+      "title": "Latest News",
+      "readMore": "Read more"
+    },
+    "miniLists": {
+      "flashSale": "FLASH SALE TODAY",
+      "bestSellers": "BEST SELLERS",
+      "topRated": "TOP RATED",
+      "newArrival": "NEW ARRIVAL"
+    },
+    "promo": {
+      "introducing": "INTRODUCING",
+      "introducingNew": "INTRODUCING NEW",
+      "newApple": "New Apple",
+      "homepodText": "Jam-packed with innovation, HomePod mini delivers unexpectedly.",
+      "xiaomiNote": "*Data provided by internal laboratories. Industry measurement.",
+      "shopNow": "Shop now"
+    },
+    "shopCategories": {
+      "title": "Shop with Categories",
+      "previous": "Previous",
+      "next": "Next",
+      "items": {
+        "computer": "Computer & Laptop",
+        "smartphone": "SmartPhone",
+        "headphones": "Headphones",
+        "accessories": "Accessories",
+        "camera": "Camera & Photo",
+        "tv": "TV & Homes"
+      }
+    },
+    "featuredProducts": {
+      "featuredEyebrow": "Today's deals · ends in 4 hours",
+      "featuredTitle": "Featured products",
+      "viewAll": "View all",
+      "noFeatured": "No featured products yet.",
+      "latestEyebrow": "Latest",
+      "latestTitle": "New products",
+      "viewMore": "View more",
+      "noProducts": "No products yet."
+    }
+  },
+  "deals": {
+    "title": "Best Deals",
+    "endsIn": "Deals ends in",
+    "browseAll": "Browse All Product",
+    "addToWishlist": "Add to wishlist",
+    "addToCart": "Add to cart",
+    "addToCartLabel": "Add to Cart",
+    "quickView": "Quick view",
+    "wishlist": "Wishlist",
+    "xboxDescription": "Games built using the Xbox Series X|S development kit showcase unparalleled load times, visuals.",
+    "badge": {
+      "soldOut": "SOLD OUT",
+      "hot": "HOT",
+      "bestDeals": "BEST DEALS",
+      "sale": "SALE",
+      "percentOff": "{percent}% OFF"
+    }
+  },
+  "featured": {
+    "title": "Featured Products",
+    "browseAll": "Browse All Product",
+    "shopNow": "Shop now",
+    "bannerEyebrow": "Computer & Accessories",
+    "bannerDiscount": "{percent}% Discount",
+    "bannerText": "For all electronics products",
+    "offerEndsIn": "Offers ends in:",
+    "endsOfChristmas": "ENDS OF CHRISTMAS",
+    "tabs": {
+      "all": "All Product",
+      "smartPhone": "Smart Phone",
+      "laptop": "Laptop",
+      "headphone": "Headphone",
+      "tv": "TV"
+    }
+  },
+  "homeCategories": {
+    "phones": "Phones",
+    "laptop": "Laptop",
+    "audio": "Audio",
+    "home": "Home",
+    "fashion": "Fashion",
+    "grocery": "Grocery",
+    "beauty": "Beauty",
+    "sports": "Sports"
+  },
+  "editorial": {
+    "newCollection": "New collection",
+    "homeTitle": "Handcrafted home goods,<br></br>delivered in 2 days.",
+    "homeText": "Products from independent makers. Delivered to your door, on time, no empty promises.",
+    "exploreHome": "Explore home",
+    "todayOnly": "Today only",
+    "audioTitle": "Audio, 20% off.",
+    "audioText": "Over-ear, true wireless, portable speakers — one day, one price. Limited quantities.",
+    "shopNow": "Shop now"
+  },
+  "trust": {
+    "freeShipping": {
+      "title": "Free shipping",
+      "desc": "On orders from 500,000₫"
+    },
+    "freeReturns": {
+      "title": "Free returns",
+      "desc": "Within 30 days, no questions asked"
+    },
+    "buyerProtection": {
+      "title": "Buyer protection",
+      "desc": "100% refund if you're not satisfied"
+    },
+    "honestDelivery": {
+      "title": "Honest delivery times",
+      "desc": "No exaggeration, no empty promises"
+    }
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "remove": "Remove item",
+    "emptyTitle": "Your cart is empty",
+    "emptyText": "Browse our products and find something you love.",
+    "browseProducts": "Browse Products",
+    "colProducts": "Products",
+    "colPrice": "Price",
+    "colQuantity": "Quantity",
+    "colSubtotal": "Sub-Total",
+    "returnToShop": "Return to Shop",
+    "updateCart": "Update Cart",
+    "cartTotals": "Cart Totals",
+    "subtotal": "Sub-total",
+    "shipping": "Shipping",
+    "discount": "Discount",
+    "tax": "Tax",
+    "total": "Total",
+    "free": "Free",
+    "checkout": "Proceed to Checkout",
+    "couponTitle": "Coupon Code",
+    "couponPlaceholder": "Enter coupon code",
+    "applyCoupon": "Apply Coupon"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "optional": "(Optional)",
+    "default": "Default",
+    "phone": "Phone: {phone}",
+    "change": "Change",
+    "loadingAddresses": "Loading addresses...",
+    "selectAddress": "Select a shipping address",
+    "selectAddressTitle": "Select Shipping Address",
+    "noAddresses": "You haven't added any address yet.",
+    "addAddress": "Add Address",
+    "successTitle": "Your order is successfully placed",
+    "successText": "Thank you for shopping with Clicon. We'll send you an update as soon as your order ships.",
+    "paymentWarning": "We couldn't process your payment automatically ({error}). You can retry payment from your order page.",
+    "goToDashboard": "Go to Dashboard",
+    "viewOrder": "View Order",
+    "billingInfo": "Billing Information",
+    "userName": "User name",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "company": "Company Name",
+    "email": "Email",
+    "phoneNumber": "Phone Number",
+    "shippingAddress": "Shipping Address",
+    "paymentOption": "Payment Option",
+    "additionalInfo": "Additional Information",
+    "orderNotes": "Order Notes",
+    "notesPlaceholder": "Notes about your order, e.g. special notes for delivery",
+    "orderSummary": "Order Summary",
+    "qtyTimes": "{qty} x",
+    "redirecting": "Redirecting to payment...",
+    "processing": "Processing...",
+    "placeOrder": "Place Order",
+    "errors": {
+      "firstName": "First name is required",
+      "lastName": "Last name is required",
+      "email": "Enter a valid email",
+      "phone": "Phone number is required",
+      "address": "Please select a shipping address."
+    }
+  },
+  "checkoutResult": {
+    "successTitle": "Payment received",
+    "successText": "We're confirming your payment now — this usually only takes a few seconds. Your order status will update automatically once it's done.",
+    "cancelTitle": "Checkout cancelled",
+    "cancelText": "No charge was made. Your order is still saved — you can retry payment or choose a different payment method any time.",
+    "continueShopping": "Continue Shopping",
+    "viewOrder": "View Order",
+    "retryPayment": "Retry Payment"
+  },
+  "account": {
+    "breadcrumb": "Account",
+    "hello": "Hello, {name}",
+    "there": "there",
+    "intro": "From your account dashboard you can easily check & view your recent orders, manage your shipping and billing addresses and edit your password and account details.",
+    "accountInfo": "Account Info",
+    "billingAddress": "Billing Address",
+    "avatarAlt": "User avatar",
+    "noAddressShort": "No address added",
+    "email": "Email:",
+    "phone": "Phone:",
+    "phoneNumber": "Phone Number:",
+    "editAccount": "Edit Account",
+    "noAddress": "You haven't added an address yet.",
+    "editAddress": "Edit Address",
+    "totalOrders": "Total Orders",
+    "pendingOrders": "Pending Orders",
+    "completedOrders": "Completed Orders",
+    "paymentOption": "Payment Option",
+    "viewAll": "View All",
+    "method": "Method",
+    "noPayments": "No payment records yet.",
+    "recentOrder": "Recent Order",
+    "colOrderId": "Order ID",
+    "colStatus": "Status",
+    "colDate": "Date",
+    "colTotal": "Total",
+    "colAction": "Action",
+    "noOrders": "You have no orders yet.",
+    "viewDetails": "View Details",
+    "browsingHistory": "Browsing History",
+    "loadingOrders": "Loading orders...",
+    "orderNumber": "Order {orderNumber}",
+    "paymentHistory": "Payment History",
+    "loadingPayments": "Loading payments..."
+  },
+  "settings": {
+    "accountInfo": "Account Info",
+    "displayName": "Display name",
+    "email": "Email",
+    "roles": "Roles",
+    "addresses": "Addresses",
+    "addAddress": "Add Address",
+    "noAddresses": "You haven't added any address yet.",
+    "default": "Default",
+    "phoneNumber": "Phone Number: {phone}",
+    "edit": "Edit",
+    "password": "Password",
+    "resetText": "We'll send a password reset link to <strong>{email}</strong>.",
+    "yourEmail": "your email",
+    "sending": "Sending...",
+    "sendResetLink": "Send Reset Link",
+    "resetSent": "Reset link sent. Please check your inbox."
+  },
+  "addressPage": {
+    "title": "Your Addresses",
+    "add": "Add Address",
+    "options": "Address options",
+    "setDefault": "Set as Default",
+    "delete": "Delete Address",
+    "default": "Default",
+    "edit": "Edit",
+    "colName": "Name",
+    "colAddress": "Address",
+    "colPhone": "Phone",
+    "colDefault": "Default",
+    "colAction": "Action",
+    "loading": "Loading addresses...",
+    "empty": "You haven't added any address yet."
+  },
+  "orderDetail": {
+    "breadcrumb": "Order Details",
+    "title": "ORDER DETAILS",
+    "loading": "Loading order...",
+    "notFound": "Order not found.",
+    "cancelling": "Cancelling...",
+    "cancel": "Cancel Order",
+    "productCount": "{count, plural, one {# Product} other {# Products}}",
+    "placedOn": "Order Placed on {date}",
+    "activity": "Order Activity",
+    "noActivity": "No activity recorded yet.",
+    "statusChanged": "Order status changed to {status}.",
+    "productTable": "Product ({count})",
+    "shippingFee": "Shipping Fee",
+    "deliveryAddress": "Delivery Address",
+    "phoneNumber": "Phone Number: {phone}",
+    "noAddress": "No address on file for this order.",
+    "notes": "Order Notes",
+    "noNotes": "No notes for this order.",
+    "steps": {
+      "placed": "Order Placed",
+      "packaging": "Packaging",
+      "onTheRoad": "On The Road",
+      "delivered": "Delivered"
+    },
+    "statusMessage": {
+      "pending": "Order has been placed and is awaiting confirmation.",
+      "confirmed": "Order has been confirmed.",
+      "processing": "Order is being packaged.",
+      "shipped": "Order is on the way.",
+      "delivered": "Order has been delivered. Thank you for shopping with us!",
+      "cancelled": "Order has been cancelled.",
+      "partially_refunded": "Order has been partially refunded.",
+      "refunded": "Order has been refunded."
+    }
+  },
+  "trackOrder": {
+    "title": "Track Order",
+    "details": "Details",
+    "description": "To track your order please enter your order ID in the input field below and press the \"Track Order\" button. This was given to you on your receipt and in the confirmation email you should have received.",
+    "orderId": "Order ID",
+    "orderIdPlaceholder": "ID...",
+    "orderIdHint": "The order ID we sent to your email address.",
+    "billingEmail": "Billing Email",
+    "emailPlaceholder": "Email address",
+    "expectedArrival": "Order expected arrival",
+    "notFound": "Order not found",
+    "back": "Back to Track Order",
+    "activity": {
+      "delivered": "Your order has been delivered. Thank you for shopping!",
+      "pickedUp": "Our delivery man has picked up your order for delivery.",
+      "lastMileHub": "Your order has reached the last mile hub.",
+      "onTheWay": "Your order is on the way to the last mile hub.",
+      "verified": "Your order is successfully verified.",
+      "confirmed": "Your order has been confirmed."
+    }
+  },
+  "pdp": {
+    "starRating": "{rating} Star Rating",
+    "userFeedback": "{count} User Feedback",
+    "previous": "Previous",
+    "next": "Next",
+    "added": "Added!",
+    "adding": "Adding...",
+    "addToCart": "ADD TO CART",
+    "buyNow": "BUY NOW",
+    "sku": "SKU:",
+    "availability": "Availability:",
+    "inStock": "In Stock",
+    "brand": "Brand:",
+    "official": "Official",
+    "percentOff": "{percent}% OFF",
+    "variant": "Variant:",
+    "addToWishlist": "Add to Wishlist",
+    "addToCompare": "Add to Compare",
+    "share": "Share product:",
+    "safeCheckout": "100% Guarantee Safe Checkout",
+    "description": "Description",
+    "defaultDescription": "{name} — an authentic product. Includes 12-month seller warranty, premium packaging, and same-day dispatch.",
+    "featuresTitle": "Features",
+    "shippingInfo": "Shipping Information",
+    "noSpecs": "No specifications available.",
+    "stock": "Stock: {stock}",
+    "noReviews": "No reviews yet.",
+    "anonymous": "Anonymous",
+    "ratings": "{count, plural, one {# Rating} other {# Ratings}}",
+    "sections": {
+      "related": "RELATED PRODUCT",
+      "accessories": "PRODUCT ACCESSORIES",
+      "apple": "APPLE PRODUCT",
+      "featured": "FEATURED PRODUCTS"
+    },
+    "tabs": {
+      "description": "DESCRIPTION",
+      "additional": "ADDITIONAL INFORMATION",
+      "specification": "SPECIFICATION",
+      "reviews": "REVIEW"
+    },
+    "features": {
+      "warranty": "1 Year Warranty",
+      "freeShipping": "Free Shipping & Delivery",
+      "moneyBack": "100% Money Back Guarantee",
+      "support": "24/7 Customer Support",
+      "securePayment": "Secure payment method"
+    },
+    "shipping": {
+      "courier": "Courier:",
+      "courierValue": "2-4 days, Free Shipping",
+      "local": "Local Shipping:",
+      "localValue": "Up to one week, $19",
+      "ups": "UPS Ground Shipping:",
+      "upsValue": "4-6 days, $29.00",
+      "global": "Unishop Global Export:",
+      "globalValue": "3-4 days, $39"
+    },
+    "info": {
+      "sku": "SKU",
+      "status": "Status",
+      "variants": "Variants",
+      "variantsAvailable": "{count} available",
+      "none": "None",
+      "featured": "Featured",
+      "yes": "Yes",
+      "no": "No"
+    }
+  },
+  "search": {
+    "title": "Search",
+    "metaTitle": "Search | Clicon",
+    "metaTitleQuery": "Search \"{query}\" | Clicon",
+    "metaDescription": "Search results for \"{query}\" on Clicon.",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "productType": "Product type",
+    "featuredProducts": "Featured products",
+    "priceRange": "Price range",
+    "featured": "Featured",
+    "resultsFor": "Results for <hl>“{query}”</hl>",
+    "allProducts": "All products",
+    "count": "<b>{count}</b> results",
+    "countFor": "<b>{count}</b> results for <b>“{query}”</b>",
+    "sort": "Sort by",
+    "priceAsc": "Price: low to high",
+    "priceDesc": "Price: high to low",
+    "noResults": "No products found",
+    "noResultsHint": "Try a different keyword or remove some filters.",
+    "loadMore": "Load more ({count} products)",
+    "presets": {
+      "under500k": "Under 500k",
+      "500kTo2m": "500k – 2M",
+      "2mTo10m": "2M – 10M",
+      "over10m": "Over 10M"
+    }
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "adding": "Adding…",
+    "addToCart": "Add to Cart",
+    "remove": "Remove from wishlist",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "emptyTitle": "Your wishlist is empty",
+    "emptyText": "Save products you love and come back to them later.",
+    "browse": "Browse Products",
+    "colProducts": "Products",
+    "colPrice": "Price",
+    "colStock": "Stock Status",
+    "colActions": "Actions"
+  },
+  "compare": {
+    "title": "Compare",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "adding": "Adding…",
+    "addToCart": "Add to Cart",
+    "addProduct": "Add a product",
+    "remove": "Remove from compare",
+    "emptyTitle": "No products to compare",
+    "emptyText": "Browse products and add up to 3 items to compare side by side.",
+    "browse": "Browse Products",
+    "rows": {
+      "feedback": "Customer feedback:",
+      "price": "Price:",
+      "sold_by": "Sold by:",
+      "brand": "Brand:",
+      "model": "Model:",
+      "stock": "Stock status:",
+      "size": "Size:",
+      "weight": "Weight:"
+    }
+  },
+  "history": {
+    "turnOff": "Turn Browsing History off",
+    "turnOn": "Turn Browsing History on",
+    "loadMore": "Load More",
+    "badge": {
+      "sale": "sale",
+      "hot": "hot",
+      "new": "new"
+    }
+  },
+  "about": {
+    "title": "About Us",
+    "eyebrow": "WHO WE ARE",
+    "heading": "Clicon - your favorite electronics retail shop.",
+    "intro": "Clicon brings genuine phones, laptops, audio gear and smart home devices together in one place. We work directly with brands and authorized distributors so every product is authentic, fairly priced and backed by a real warranty.",
+    "heroAlt": "Team working together",
+    "teamTitle": "Our core team members",
+    "bannerTitle": "Your trusted and reliable retail shop",
+    "bannerText": "From fast delivery to hassle-free returns, we focus on the details that make shopping for electronics simple and worry-free.",
+    "watchVideo": "Watch video",
+    "features": {
+      "support": "Great 24/7 customer service.",
+      "employees": "600+ dedicated employees.",
+      "branches": "50+ branches nationwide.",
+      "products": "Over 1 million electronics products."
+    },
+    "roles": {
+      "ceo": "Chief Executive Officer",
+      "ceoAssistant": "Assistant to the CEO",
+      "headOfDesign": "Head of Design",
+      "uxDesigner": "UX Designer",
+      "productDesigner": "Product Designer",
+      "headOfDevelopment": "Head of Development",
+      "designEngineer": "Design Engineer",
+      "uiDesigner": "UI Designer"
+    }
+  },
+  "faqs": {
+    "breadcrumb": "FAQs",
+    "title": "Frequently Asked Questions",
+    "askTitle": "Didn't find your answer? Ask for support.",
+    "askText": "Send us your question and our support team will get back to you by email within one business day.",
+    "email": "Email address",
+    "subject": "Subject",
+    "message": "Message (Optional)",
+    "send": "Send Message",
+    "items": {
+      "order": {
+        "question": "How do I place an order?",
+        "answer": "Add the products you want to your cart, open the cart and click \"Proceed to Checkout\". Choose a shipping address and payment method, then click \"Place Order\".",
+        "bullets": []
+      },
+      "payment": {
+        "question": "Which payment methods do you accept?",
+        "answer": "We support several ways to pay so you can choose what's most convenient:",
+        "bullets": [
+          "Cash on delivery (COD).",
+          "VNPay, MoMo and ZaloPay e-wallets.",
+          "Credit or debit cards via Stripe.",
+          "Direct bank transfer."
+        ]
+      },
+      "shipping": {
+        "question": "How long does delivery take?",
+        "answer": "Orders in major cities are usually delivered within 1–2 days; other areas take 3–5 days. You can follow every step on the Track Order page.",
+        "bullets": []
+      },
+      "returns": {
+        "question": "Can I return a product?",
+        "answer": "Yes. You can request a return or refund from your order details page within 30 days of delivery, as long as the product is in its original condition.",
+        "bullets": []
+      },
+      "warranty": {
+        "question": "Are products covered by a warranty?",
+        "answer": "All products are genuine and come with the manufacturer's or seller's warranty, typically 12 months.",
+        "bullets": []
+      }
+    }
+  },
+  "support": {
+    "breadcrumb": "Customer Support",
+    "eyebrow": "HELP CENTER",
+    "heroTitle": "How can we help you?",
+    "searchPlaceholder": "Enter your question or keyword",
+    "search": "Search",
+    "assistTitle": "What can we assist you with today?",
+    "popularTopics": "Popular Topics",
+    "contactEyebrow": "CONTACT US",
+    "contactTitle": "Didn't find your answer?<br></br>Contact us",
+    "categories": {
+      "track-order": "Track Order",
+      "reset-password": "Reset Password",
+      "payment-option": "Payment Option",
+      "my-account": "My Account",
+      "return-items": "Return Items",
+      "order": "Order",
+      "delivery": "Delivery",
+      "shipping-payment": "Shipping & Payment",
+      "shopping-cart": "Shopping Cart & Wallet",
+      "sell-on-clicon": "Sell on Clicon"
+    },
+    "topics": {
+      "returnItem": "How do I return my item?",
+      "returnsPolicy": "What is Clicon's returns policy?",
+      "refundTime": "How long is the refund process?",
+      "deliveryTimelines": "What are the delivery timelines?",
+      "campaign": "What is the Clicon seasonal campaign?",
+      "voucher": "What is the voucher & gift offer in this campaign?",
+      "cancelOrder": "How to cancel a Clicon order.",
+      "community": "Ask the Digital and Device Community",
+      "shopName": "How do I change my shop name?"
+    },
+    "contact": {
+      "hours": "We are available online from 9:00 AM to 5:00 PM (GMT+7). Talk with us now.",
+      "call": {
+        "title": "Call us now",
+        "button": "Call now"
+      },
+      "chat": {
+        "title": "Chat with us",
+        "button": "Contact Us"
+      },
+      "email": {
+        "title": "Email us",
+        "button": "Send Email"
+      }
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "detail": "Blog Detail",
+    "category": "Category",
+    "latest": "Latest Blog",
+    "gallery": "Gallery",
+    "popularTag": "Popular Tag",
+    "searchPlaceholder": "Search...",
+    "sortBy": "Sort by:",
+    "readMore": "Read more",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "heroAlt": "Blog hero",
+    "shareOn": "Share on {network}",
+    "copyLink": "Copy link",
+    "tags": "Tags:",
+    "share": "Share:",
+    "previousPost": "Previous post",
+    "nextPost": "Next post",
+    "comments": "{count, plural, one {# Comment} other {# Comments}}",
+    "reply": "Reply",
+    "leaveComment": "Leave a Comment",
+    "emailNotice": "Your email address will not be published. Required fields are marked *",
+    "yourName": "Your name",
+    "email": "Email address",
+    "yourMessage": "Your message",
+    "messagePlaceholder": "Write your message...",
+    "submitComment": "Submit Comment",
+    "categories": {
+      "all": "All",
+      "electronics": "Electronics Devices",
+      "computerLaptop": "Computer & Laptop",
+      "computerAccessories": "Computer Accessories",
+      "smartphone": "SmartPhone",
+      "headphone": "Headphone",
+      "mobileAccessories": "Mobile Accessories",
+      "gamingConsole": "Gaming Console",
+      "camera": "Camera & Photo"
+    },
+    "sort": {
+      "popular": "Most Popular",
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "comments": "Most Comments"
+    }
+  },
+  "ui": {
+    "close": "Close",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide"
+  }
+}

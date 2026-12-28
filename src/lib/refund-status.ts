@@ -1,16 +1,11 @@
+import { useTranslations } from "next-intl";
 import type { RefundRequestResponseDto } from "@/api/main";
 
 export type RefundRequestStatus = RefundRequestResponseDto["status"];
 
-export function refundRequestStatusLabel(status: RefundRequestStatus) {
-  switch (status) {
-    case "pending":
-      return "Pending Review";
-    case "approved":
-      return "Approved";
-    case "rejected":
-      return "Rejected";
-  }
+export function useRefundRequestStatusLabel() {
+  const t = useTranslations("refundStatus");
+  return (status: RefundRequestStatus) => t(status);
 }
 
 export function refundRequestStatusColor(status: RefundRequestStatus) {
