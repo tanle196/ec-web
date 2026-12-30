@@ -25,17 +25,24 @@ const CART_GRID =
 
 function QtyStepper({
   value,
+  max,
   onChange,
 }: {
   value: number;
+  /** Stock left; undefined when unknown. */
+  max?: number;
   onChange: (v: number) => void;
 }) {
   const t = useTranslations("cart");
+  const limit = max ?? Infinity;
   return (
     <div className="flex w-37 items-center justify-between rounded-[3px] border border-[#e4e7e9] bg-white px-5 py-3">
       <button
-        onClick={() => onChange(Math.max(1, value - 1))}
-        className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f]"
+        type="button"
+        // Drops straight to the stock limit when stock fell below the quantity
+        onClick={() => onChange(Math.max(1, Math.min(value - 1, limit)))}
+        disabled={value <= 1}
+        className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f] disabled:cursor-not-allowed disabled:opacity-40"
         aria-label={t("decrease")}
       >
         <svg
@@ -54,8 +61,10 @@ function QtyStepper({
         {String(value).padStart(2, "0")}
       </span>
       <button
+        type="button"
         onClick={() => onChange(value + 1)}
-        className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f]"
+        disabled={value >= limit}
+        className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f] disabled:cursor-not-allowed disabled:opacity-40"
         aria-label={t("increase")}
       >
         <svg
@@ -146,6 +155,7 @@ function CartRow({
       <div>
         <QtyStepper
           value={item.qty}
+          max={item.stock}
           onChange={(v) => onUpdateQty(item.lineId, v)}
         />
       </div>
@@ -186,6 +196,7 @@ export default function CartPage() {
         variant: i.variantName,
         price: i.price,
         qty: i.quantity,
+        stock: i.stock,
       }));
 
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);

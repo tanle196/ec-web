@@ -8,6 +8,8 @@ export interface GuestCartItem {
   variantName: string;
   price: number;
   image: string;
+  /** Stock when last added; missing on carts saved before this field existed. */
+  stock?: number;
   quantity: number;
 }
 
@@ -32,7 +34,7 @@ export const useGuestCartStore = create<GuestCartStore>()(
             return {
               items: state.items.map((i) =>
                 i.variantId === item.variantId
-                  ? { ...i, quantity: i.quantity + quantity }
+                  ? { ...i, ...item, quantity: i.quantity + quantity }
                   : i,
               ),
             };

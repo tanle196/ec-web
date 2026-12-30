@@ -48,6 +48,8 @@ export interface CartLine {
   price: number;
   was?: number;
   qty: number;
+  /** Stock left for the variant; undefined when unknown. */
+  stock?: number;
 }
 
 export function mapCartItem(item: CartItemResponseDto): CartLine {
@@ -59,5 +61,6 @@ export function mapCartItem(item: CartItemResponseDto): CartLine {
     variant: item.variant.name,
     price: item.variant.price,
     qty: item.quantity,
+    stock: item.variant.stock,
   };
 }
