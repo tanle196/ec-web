@@ -2,6 +2,7 @@ import { createClient } from "@/api/main/client";
 import { getCookie } from "@/lib/cookies";
 import { ACCESS_TOKEN } from "@/constants/cookies";
 import { env } from "@/lib/env";
+import { mockableFetch } from "@/lib/api/mock";
 
 const getToken = () => {
   const token = getCookie(ACCESS_TOKEN);
@@ -17,6 +18,9 @@ const getToken = () => {
 export const createApiClient = () => {
   const client = createClient({
     baseUrl: env.NEXT_PUBLIC_API_URL,
+    // Lets `mockUrl()` answer requests; never part of a production build.
+    ...(process.env.NODE_ENV === "development" &&
+      typeof window !== "undefined" && { fetch: mockableFetch }),
   });
 
   client.interceptors.request.use((request) => {
