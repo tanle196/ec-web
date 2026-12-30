@@ -476,11 +476,14 @@
     "couponRemove": "Bỏ mã",
     "couponError": "Không kiểm tra được mã. Vui lòng thử lại.",
     "couponLogin": "Đăng nhập khi thanh toán để dùng mã giảm giá.",
+    "quantityOf": "Số lượng {name}",
     "selectItem": "Chọn {name}",
     "selectAll": "Chọn tất cả ({count})",
     "selected": "Đã chọn",
     "selectedCount": "{count}/{total} sản phẩm",
-    "selectToCheckout": "Chọn ít nhất một sản phẩm để thanh toán"
+    "selectToCheckout": "Chọn ít nhất một sản phẩm để thanh toán",
+    "onlyLeft": "Chỉ còn {stock} sản phẩm",
+    "outOfStock": "Đã hết hàng"
   },
   "checkout": {
     "title": "Thanh toán",

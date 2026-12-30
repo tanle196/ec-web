@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, type MouseEvent } from "react";
 import { Link } from "@/i18n/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ProductImage } from "@/components/commons/product-image";
@@ -25,10 +26,13 @@ const CART_GRID =
 const CHECKBOX = "size-5 cursor-pointer border-gray-300";
 
 function QtyStepper({
+  name,
   value,
   max,
   onChange,
 }: {
+  /** Product name, for screen readers. */
+  name: string;
   value: number;
   /** Stock left; undefined when unknown. */
   max?: number;
@@ -36,13 +40,35 @@ function QtyStepper({
 }) {
   const t = useTranslations("cart");
   const limit = max ?? Infinity;
+  // What is being typed; null when the field just shows `value`
+  const [draft, setDraft] = useState<string | null>(null);
+
+  // The typed number, within stock. Empty or 0 keeps the old one.
+  const typed = Number(draft);
+  const current = typed ? Math.max(1, Math.min(typed, limit)) : value;
+
+  function commitDraft() {
+    setDraft(null);
+    if (current !== value) onChange(current);
+  }
+
+  /** The buttons count from the typed number, if there is one. */
+  function step(next: number) {
+    setDraft(null);
+    onChange(next);
+  }
+
+  // Otherwise the press would blur the field and apply the typed number first
+  const keepFocus = (e: MouseEvent) => e.preventDefault();
+
   return (
-    <div className="flex w-37 items-center justify-between rounded-[3px] border border-[#e4e7e9] bg-white px-5 py-3">
+    <div className="flex w-37 items-center justify-between rounded-[3px] border border-[#e4e7e9] bg-white px-5 py-3 focus-within:border-primary-500">
       <button
         type="button"
         // Drops straight to the stock limit when stock fell below the quantity
-        onClick={() => onChange(Math.max(1, Math.min(value - 1, limit)))}
-        disabled={value <= 1}
+        onMouseDown={keepFocus}
+        onClick={() => step(Math.max(1, Math.min(current - 1, limit)))}
+        disabled={current <= 1}
         className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f] disabled:cursor-not-allowed disabled:opacity-40"
         aria-label={t("decrease")}
       >
@@ -58,13 +84,27 @@ function QtyStepper({
           <line x1="5" y1="12" x2="19" y2="12" />
         </svg>
       </button>
-      <span className="text-[16px] leading-6 font-normal text-gray-700 tabular-nums">
-        {String(value).padStart(2, "0")}
-      </span>
+      <input
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        maxLength={5}
+        aria-label={t("quantityOf", { name })}
+        value={draft ?? value}
+        onFocus={(e) => e.target.select()}
+        onChange={(e) => setDraft(e.target.value.replace(/\D/g, ""))}
+        onBlur={commitDraft}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") e.currentTarget.blur();
+          if (e.key === "Escape") setDraft(null);
+        }}
+        className="w-14 min-w-0 border-0 bg-transparent text-center text-[16px] leading-6 text-gray-700 tabular-nums outline-none"
+      />
       <button
         type="button"
-        onClick={() => onChange(value + 1)}
-        disabled={value >= limit}
+        onMouseDown={keepFocus}
+        onClick={() => step(current + 1)}
+        disabled={current >= limit}
         className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f] disabled:cursor-not-allowed disabled:opacity-40"
         aria-label={t("increase")}
       >
@@ -165,10 +205,18 @@ function CartRow({
       {/* Quantity */}
       <div>
         <QtyStepper
+          name={item.name}
           value={item.qty}
           max={item.stock}
           onChange={(v) => onUpdateQty(item.lineId, v)}
         />
+        {item.stock !== undefined && item.qty >= item.stock && (
+          <p className="mt-1 text-[12px] text-danger-500">
+            {item.stock > 0
+              ? t("onlyLeft", { stock: item.stock })
+              : t("outOfStock")}
+          </p>
+        )}
       </div>
 
       {/* Sub-total */}

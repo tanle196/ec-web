@@ -476,11 +476,14 @@
     "couponRemove": "Remove",
     "couponError": "Couldn't check the code. Please try again.",
     "couponLogin": "Sign in at checkout to use a coupon code.",
+    "quantityOf": "Quantity of {name}",
     "selectItem": "Select {name}",
     "selectAll": "Select all ({count})",
     "selected": "Selected",
     "selectedCount": "{count} of {total}",
-    "selectToCheckout": "Select at least one item to check out"
+    "selectToCheckout": "Select at least one item to check out",
+    "onlyLeft": "Only {stock} left",
+    "outOfStock": "Out of stock"
   },
   "checkout": {
     "title": "Checkout",
