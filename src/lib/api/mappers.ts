@@ -18,7 +18,7 @@ export function mapProductListItem(p: ProductListItemDto): Product {
     rating: 0,
     reviews: 0,
     badge: p.isFeatured ? "gold" : null,
-    img: PLACEHOLDER_IMG,
+    img: p.image?.url ?? PLACEHOLDER_IMG,
   };
 }
 
@@ -53,7 +53,7 @@ export interface CartLine {
 export function mapCartItem(item: CartItemResponseDto): CartLine {
   return {
     lineId: item.id,
-    img: PLACEHOLDER_IMG,
+    img: item.image?.url ?? PLACEHOLDER_IMG,
     name: item.variant.name,
     seller: "Marlo",
     variant: item.variant.name,
