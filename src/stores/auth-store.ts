@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { queryClient } from "@/lib/query/client";
+import { useBrowsingHistoryStore } from "@/stores/browsing-history-store";
 
 export interface User {
   name: string;
@@ -20,5 +21,7 @@ export const useAuthStore = create<AuthStore>()((set) => ({
   logout: () => {
     set({ user: null });
     queryClient.clear();
+    // The next person on this device should not see what was viewed.
+    useBrowsingHistoryStore.getState().clearHistory();
   },
 }));

@@ -790,11 +790,11 @@
     "turnOff": "Turn Browsing History off",
     "turnOn": "Turn Browsing History on",
     "loadMore": "Load More",
-    "badge": {
-      "sale": "sale",
-      "hot": "hot",
-      "new": "new"
-    }
+    "switchLabel": "Save browsing history",
+    "paused": "Browsing history is off. Products you view will not be saved.",
+    "empty": "You haven't viewed any products on this device yet.",
+    "browse": "Browse products",
+    "loadError": "We couldn't load some of the products you viewed. Please try again later."
   },
   "about": {
     "title": "About Us",

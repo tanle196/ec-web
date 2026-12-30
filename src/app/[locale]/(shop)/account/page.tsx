@@ -6,86 +6,20 @@ import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
 import { OrdersTable } from "@/components/account/orders-table";
 import { isOrderCompleted, isOrderInProgress } from "@/lib/order-status";
 import { PaymentCards } from "@/components/account/payment-card";
+import {
+  ViewedProductCard,
+  ViewedProductSkeleton,
+} from "@/components/account/viewed-products";
 import { Container } from "@/components/commons/container";
 import Image from "next/image";
 import { useGetProfile } from "@/queries/auth";
 import { useAddresses } from "@/queries/addresses";
 import { useMyOrders } from "@/queries/orders";
 import { useMyPayments } from "@/queries/payments";
+import { useViewedProducts } from "@/queries/products";
 import { useTranslations } from "next-intl";
 
 const imgUserAvatar = "/images/avatar-15.webp";
-const imgProduct1 = "/images/earbuds-colors.webp";
-const imgProduct2 = "/images/galaxy.webp";
-const imgProduct3 = "/images/hdmi.webp";
-const imgProduct4 = "/images/washer.webp";
-
-const BROWSING_PRODUCTS: {
-  img: string;
-  name: string;
-  rating: number;
-  reviews: number;
-  price: string;
-  badge: { key: "hot" | "bestDeals"; color: string } | null;
-}[] = [
-  {
-    img: imgProduct1,
-    name: "TOZO T6 True Wireless Earbuds Bluetooth Headphon...",
-    rating: 5,
-    reviews: 738,
-    price: "$70",
-    badge: { key: "hot", color: "bg-danger-500" },
-  },
-  {
-    img: imgProduct2,
-    name: "Samsung Electronics Samsung Galaxy S21 5G",
-    rating: 5,
-    reviews: 536,
-    price: "$2,300",
-    badge: null,
-  },
-  {
-    img: imgProduct3,
-    name: "Amazon Basics High-Speed HDMI Cable (18 Gbps, 4K/6...",
-    rating: 5,
-    reviews: 423,
-    price: "$360",
-    badge: { key: "bestDeals", color: "bg-secondary-500" },
-  },
-  {
-    img: imgProduct4,
-    name: "Portable Washing Machine, 11lbs capacity Model 18NMF...",
-    rating: 4,
-    reviews: 816,
-    price: "$80",
-    badge: null,
-  },
-];
-
-function StarRating({ rating, max = 5 }: { rating: number; max?: number }) {
-  return (
-    <div className="flex items-center">
-      {Array.from({ length: max }, (_, i) => (
-        <svg
-          key={i}
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden
-        >
-          <path
-            d="M8 1.5l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 10.27l-3.52 1.08.67-3.93L2.3 5.64l3.94-.57L8 1.5z"
-            fill={i < rating ? "#FA8232" : "none"}
-            stroke={i < rating ? "#FA8232" : "#ADB7BC"}
-            strokeWidth="1.2"
-          />
-        </svg>
-      ))}
-    </div>
-  );
-}
-
 function SectionHeading({
   title,
   action,
@@ -138,7 +72,8 @@ export default function AccountDashboardPage() {
   const { data: payments } = useMyPayments({ limit: 2 });
   const t = useTranslations("account");
   const tCommon = useTranslations("common");
-  const tDeals = useTranslations("deals");
+  const tHistory = useTranslations("history");
+  const viewed = useViewedProducts(4);
 
   const defaultAddress = addresses?.find((a) => a.isDefault) ?? addresses?.[0];
 
@@ -428,40 +363,21 @@ export default function AccountDashboardPage() {
                 action={t("viewAll")}
                 actionHref="/account/history"
               />
-              <div className="grid grid-cols-2 gap-y-6 divide-gray-100 px-3 pt-5 pb-3 sm:grid-cols-4 sm:divide-x">
-                {BROWSING_PRODUCTS.map((product, i) => (
-                  <div key={i} className="flex flex-col gap-3 px-3">
-                    <div className="relative h-43">
-                      <Image
-                        src={product.img}
-                        alt={product.name}
-                        fill
-                        sizes="(max-width: 768px) 50vw, 25vw"
-                        className="object-contain"
-                      />
-                      {product.badge && (
-                        <span
-                          className={`absolute top-3 left-3 ${product.badge.color} rounded-[2px] px-[10px] py-[5px] text-[12px] font-semibold text-white`}
-                        >
-                          {tDeals(`badge.${product.badge.key}`)}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1">
-                      <StarRating rating={product.rating} />
-                      <span className="text-[12px] text-gray-500">
-                        ({product.reviews})
-                      </span>
-                    </div>
-                    <p className="line-clamp-2 text-[14px] leading-5 text-gray-900">
-                      {product.name}
-                    </p>
-                    <p className="text-[14px] font-semibold text-secondary-500">
-                      {product.price}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              {viewed.views.length > 0 ? (
+                <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-4 sm:gap-4 sm:p-6">
+                  {viewed.views.map(({ productId, product }) =>
+                    product ? (
+                      <ViewedProductCard key={productId} product={product} />
+                    ) : (
+                      <ViewedProductSkeleton key={productId} />
+                    ),
+                  )}
+                </div>
+              ) : (
+                <p className="p-4 text-[14px] text-gray-600 sm:p-6">
+                  {tHistory(viewed.isError ? "loadError" : "empty")}
+                </p>
+              )}
             </div>
           </div>
         </div>

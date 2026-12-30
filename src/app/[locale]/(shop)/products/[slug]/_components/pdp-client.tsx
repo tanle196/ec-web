@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { ProductImage } from "@/components/commons/product-image";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -11,6 +11,7 @@ import { mapProductListItem } from "@/lib/api/mappers";
 import { useAuth } from "@/hooks/use-auth";
 import { useGuestCart } from "@/hooks/use-guest-cart";
 import type { ProductResponseDto, ProductVariantResponseDto } from "@/api/main";
+import { useBrowsingHistoryStore } from "@/stores/browsing-history-store";
 import { useTranslations } from "next-intl";
 import { useFormatters } from "@/hooks/use-formatters";
 
@@ -262,6 +263,9 @@ export function PdpClient({ product }: { product: ProductResponseDto }) {
   const guestCart = useGuestCart();
   const reviewsQuery = useProductReviews(product.id);
   const relatedQuery = useProducts({ status: "published", limit: 9 });
+
+  const recordView = useBrowsingHistoryStore((s) => s.recordView);
+  useEffect(() => recordView(product.id), [product.id, recordView]);
 
   const allRelated = (relatedQuery.data?.data ?? [])
     .filter((p) => p.id !== product.id)

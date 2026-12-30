@@ -1,11 +1,18 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import {
   productsControllerFindAll,
   productsControllerFindOne,
   productReviewsControllerFindApproved,
 } from "@/api/main";
-import type { ProductsControllerFindAllData } from "@/api/main";
+import type {
+  ProductResponseDto,
+  ProductsControllerFindAllData,
+} from "@/api/main";
 import { mainService } from "@/lib/api/client";
+import {
+  useBrowsingHistoryStore,
+  type ViewedItem,
+} from "@/stores/browsing-history-store";
 
 export const productKeys = {
   all: ["products"] as const,
@@ -31,6 +38,46 @@ export function useProduct(id: string) {
       mainService.request(productsControllerFindOne)({ path: { id } }),
     enabled: !!id,
   });
+}
+
+export interface ViewedProduct extends ViewedItem {
+  /** Undefined while loading. */
+  product?: ProductResponseDto;
+}
+
+/** The API answers 404 for deleted and unpublished products. */
+function isNotFound(error: unknown) {
+  return (error as { response?: Response } | null)?.response?.status === 404;
+}
+
+/** The latest viewed products, with their current name, image and price. */
+export function useViewedProducts(limit: number) {
+  const items = useBrowsingHistoryStore((s) => s.items);
+  const shown = items.slice(0, limit);
+  const results = useQueries({
+    queries: shown.map(({ productId }) => ({
+      queryKey: productKeys.detail(productId),
+      queryFn: () =>
+        mainService.request(productsControllerFindOne)({
+          path: { id: productId },
+        }),
+      // One request per product, and the API limits requests per minute.
+      staleTime: 5 * 60 * 1000,
+      retry: (failures: number, error: unknown) =>
+        !isNotFound(error) && failures < 1,
+    })),
+  });
+
+  const views: ViewedProduct[] = shown.flatMap((item, i) =>
+    results[i].isError ? [] : [{ ...item, product: results[i].data }],
+  );
+
+  return {
+    views,
+    total: items.length,
+    /** Some products failed to load; ones that no longer exist don't count. */
+    isError: results.some((r) => r.isError && !isNotFound(r.error)),
+  };
 }
 
 export function useProductReviews(productId: string) {

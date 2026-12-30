@@ -790,11 +790,11 @@
     "turnOff": "Tắt lịch sử xem",
     "turnOn": "Bật lịch sử xem",
     "loadMore": "Xem thêm",
-    "badge": {
-      "sale": "giảm giá",
-      "hot": "hot",
-      "new": "mới"
-    }
+    "switchLabel": "Lưu lịch sử xem",
+    "paused": "Lịch sử xem đang tắt. Sản phẩm bạn xem sẽ không được lưu lại.",
+    "empty": "Bạn chưa xem sản phẩm nào trên thiết bị này.",
+    "browse": "Khám phá sản phẩm",
+    "loadError": "Không tải được một số sản phẩm đã xem. Vui lòng thử lại sau."
   },
   "about": {
     "title": "Về chúng tôi",
