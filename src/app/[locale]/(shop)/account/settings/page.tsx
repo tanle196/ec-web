@@ -48,7 +48,7 @@ export default function SettingsPage() {
           ]}
         />
 
-        <div className="mt-2 flex items-start gap-18">
+        <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8 xl:gap-18">
           <DashboardSidebar />
 
           {/* Main content */}
@@ -62,7 +62,7 @@ export default function SettingsPage() {
                   {tCommon("loading")}
                 </p>
               ) : (
-                <div className="flex items-start gap-8">
+                <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
                   {/* Avatar */}
                   <div className="flex-none">
                     <div className="flex h-24 w-24 items-center justify-center rounded-full bg-secondary-100 text-[28px] font-semibold text-secondary-500">
@@ -71,12 +71,12 @@ export default function SettingsPage() {
                   </div>
 
                   {/* Fields */}
-                  <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-4">
+                  <div className="grid min-w-0 flex-1 gap-x-6 gap-y-4 sm:grid-cols-2">
                     <div>
                       <label className="mb-1.5 block text-[13px] text-gray-600">
                         {t("displayName")}
                       </label>
-                      <p className="flex h-10 items-center text-[14px] text-gray-900">
+                      <p className="flex min-h-10 items-center text-[14px] wrap-anywhere text-gray-900">
                         {profile?.name ?? "-"}
                       </p>
                     </div>
@@ -84,7 +84,7 @@ export default function SettingsPage() {
                       <label className="mb-1.5 block text-[13px] text-gray-600">
                         {t("email")}
                       </label>
-                      <p className="flex h-10 items-center text-[14px] text-gray-900">
+                      <p className="flex min-h-10 items-center text-[14px] wrap-anywhere text-gray-900">
                         {profile?.email ?? "-"}
                       </p>
                     </div>
@@ -165,7 +165,7 @@ export default function SettingsPage() {
             {/* Reset Password */}
             <div className="rounded-[4px] border border-gray-100 bg-white p-6">
               <SectionHeading>{t("password")}</SectionHeading>
-              <div className="flex max-w-lg flex-col gap-4">
+              <div className="flex max-w-lg flex-col gap-4 wrap-anywhere">
                 <p className="text-[14px] leading-5 text-gray-600">
                   {t.rich("resetText", {
                     email: profile?.email ?? t("yourEmail"),
