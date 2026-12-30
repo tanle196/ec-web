@@ -38,6 +38,7 @@ import { useCoupon } from "@/queries/discounts";
 import { useCheckout } from "@/queries/orders";
 import { useCreatePayment } from "@/queries/payments";
 import { useShippingQuote } from "@/queries/shipping";
+import { useCartSelectionStore } from "@/stores/cart-selection-store";
 
 const NOTE_MAX = 500;
 
@@ -126,6 +127,23 @@ function EmptyCart() {
   );
 }
 
+function NothingSelected() {
+  const t = useTranslations("checkout");
+  return (
+    <div className="flex h-80 flex-col items-center justify-center gap-3 text-center">
+      <h1 className="text-[20px] font-semibold text-gray-900">
+        {t("nothingSelectedTitle")}
+      </h1>
+      <p className="mb-2 text-[14px] text-gray-500">
+        {t("nothingSelectedText")}
+      </p>
+      <Link href="/cart" className={primaryButtonClass}>
+        {t("backToCart")}
+      </Link>
+    </div>
+  );
+}
+
 /** Two columns on wide screens; the summary goes below on narrow ones. */
 function CheckoutLayout({
   children,
@@ -198,8 +216,13 @@ function OrderSummary({
 /** Orders need an account; the guest cart is merged into it on login. */
 function GuestCheckout() {
   const t = useTranslations("checkout");
-  const { items } = useGuestCart();
-  if (items.length === 0) return <EmptyCart />;
+  const guestCart = useGuestCart();
+  const unselected = useCartSelectionStore((s) => s.unselected);
+  const items = guestCart.items.filter(
+    (i) => !unselected.includes(i.variantId),
+  );
+  if (guestCart.items.length === 0) return <EmptyCart />;
+  if (items.length === 0) return <NothingSelected />;
 
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
   return (
@@ -269,11 +292,15 @@ function Checkout() {
     addresses.data?.find((a) => a.id === pickedAddressId) ??
     addresses.data?.find((a) => a.isDefault) ??
     addresses.data?.[0];
-  const coupon = useCoupon(cart.data);
+  const unselected = useCartSelectionStore((s) => s.unselected);
+  const items = (cart.data?.items ?? []).filter(
+    (i) => !unselected.includes(i.variant_id),
+  );
+  const coupon = useCoupon(items);
   const discountAmount = coupon.discount?.discountAmount ?? 0;
   // Only a code the API accepted; an invalid one would fail these calls
   const discountCode = coupon.discount?.code;
-  const quote = useShippingQuote(address, cart.data, {
+  const quote = useShippingQuote(address, items, {
     discountCode,
     enabled: !coupon.isLoading && !checkout.isPending && !checkout.isSuccess,
   });
@@ -353,8 +380,10 @@ function Checkout() {
     );
   }
   if (cart.data.items.length === 0) return <EmptyCart />;
+  if (items.length === 0) return <NothingSelected />;
+  const isWholeCart = items.length === cart.data.items.length;
 
-  const lines: OrderLine[] = cart.data.items.map((item) => {
+  const lines: OrderLine[] = items.map((item) => {
     const { lineId, name, img, price, qty } = mapCartItem(item);
     const { sku, stock } = item.variant;
     return {
@@ -393,7 +422,13 @@ function Checkout() {
     }
     setPlacedWith({ address, payment: values.payment });
     checkout.mutate(
-      { address_id: address.id, discountCode, notes: values.note || undefined },
+      {
+        items,
+        isWholeCart,
+        address_id: address.id,
+        discountCode,
+        notes: values.note || undefined,
+      },
       {
         // The code may have run out or expired since it was checked
         onError: () => {

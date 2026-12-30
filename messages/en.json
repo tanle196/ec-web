@@ -475,7 +475,15 @@
     "couponFreeShipping": "Free shipping",
     "couponRemove": "Remove",
     "couponError": "Couldn't check the code. Please try again.",
-    "couponLogin": "Sign in at checkout to use a coupon code."
+    "couponLogin": "Sign in at checkout to use a coupon code.",
+    "quantityOf": "Quantity of {name}",
+    "selectItem": "Select {name}",
+    "selectAll": "Select all ({count})",
+    "selected": "Selected",
+    "selectedCount": "{count} of {total}",
+    "selectToCheckout": "Select at least one item to check out",
+    "onlyLeft": "Only {stock} left",
+    "outOfStock": "Out of stock"
   },
   "checkout": {
     "title": "Checkout",
@@ -518,7 +526,10 @@
     "login": "Sign In",
     "cartError": "Couldn't load your cart.",
     "orderNumber": "Order number",
-    "orderDate": "Order date"
+    "orderDate": "Order date",
+    "nothingSelectedTitle": "No items selected",
+    "nothingSelectedText": "Go back to your cart and select the items you want to buy.",
+    "backToCart": "Back to cart"
   },
   "checkoutResult": {
     "successTitle": "Payment received",

@@ -41,6 +41,7 @@ export function mapProductResponse(p: ProductResponseDto): Product {
 
 export interface CartLine {
   lineId: string;
+  variantId: string;
   img: string;
   name: string;
   seller: string;
@@ -55,6 +56,7 @@ export interface CartLine {
 export function mapCartItem(item: CartItemResponseDto): CartLine {
   return {
     lineId: item.id,
+    variantId: item.variant_id,
     img: item.image?.url ?? PLACEHOLDER_IMG,
     name: item.variant.name,
     seller: "Marlo",

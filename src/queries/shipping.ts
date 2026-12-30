@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import type { AddressResponseDto, CartResponseDto } from "@/api/main";
+import type { AddressResponseDto, CartItemResponseDto } from "@/api/main";
 import type { Client } from "@/api/main/client";
 import { mainService } from "@/lib/api/client";
 
@@ -14,7 +14,11 @@ export interface ShippingQuote {
 // once `npm run gen:api` is run against the current API.
 const quoteShipping = (options: {
   client?: Client;
-  body: { address_id: string; discountCode?: string };
+  body: {
+    address_id: string;
+    items: { variant_id: string; quantity: number }[];
+    discountCode?: string;
+  };
 }) =>
   options.client!.post<{ 200: ShippingQuote }>({
     url: "/shipping/quote",
@@ -22,25 +26,32 @@ const quoteShipping = (options: {
     headers: { "Content-Type": "application/json" },
   });
 
-/** The fee checkout will charge to send the current cart to `address`. */
+/** The fee checkout will charge to send `items` to `address`. */
 export function useShippingQuote(
   address: AddressResponseDto | undefined,
-  cart: CartResponseDto | undefined,
+  items: CartItemResponseDto[],
   options: { enabled: boolean; discountCode?: string },
 ) {
   return useQuery({
-    // The fee depends on the province and on what is in the cart
+    // The fee depends on the province and on what is ordered
     queryKey: [
       "shipping-quote",
       address?.id,
       address?.province,
       options.discountCode,
-      cart?.items.map((i) => [i.variant_id, i.quantity, i.variant.price]),
+      items.map((i) => [i.variant_id, i.quantity, i.variant.price]),
     ],
     queryFn: () =>
       mainService.request(quoteShipping)({
-        body: { address_id: address!.id, discountCode: options.discountCode },
+        body: {
+          address_id: address!.id,
+          items: items.map((i) => ({
+            variant_id: i.variant_id,
+            quantity: i.quantity,
+          })),
+          discountCode: options.discountCode,
+        },
       }),
-    enabled: options.enabled && !!address && !!cart?.items.length,
+    enabled: options.enabled && !!address && items.length > 0,
   });
 }

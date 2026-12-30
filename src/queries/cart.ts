@@ -12,6 +12,7 @@ import type {
   UpdateCartItemDto,
 } from "@/api/main";
 import { mainService } from "@/lib/api/client";
+import { useCartSelectionStore } from "@/stores/cart-selection-store";
 
 export const cartKeys = {
   all: ["cart"] as const,
@@ -36,7 +37,11 @@ export function useAddToCart() {
   return useMutation({
     mutationFn: (body: AddCartItemDto) =>
       mainService.request(cartsControllerAddItem)({ body }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: cartKeys.all }),
+    onSuccess: (_cart, { variant_id }) => {
+      // Adding an item means wanting it, even if it was unticked before
+      useCartSelectionStore.getState().setSelected([variant_id], true);
+      return queryClient.invalidateQueries({ queryKey: cartKeys.all });
+    },
   });
 }
 

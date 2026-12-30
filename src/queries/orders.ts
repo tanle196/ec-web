@@ -1,12 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  cartsControllerRemoveItem,
+  ordersControllerCreate,
   ordersControllerFindMine,
   ordersControllerFindMineOne,
   ordersControllerCheckout,
   ordersControllerCancel,
   ordersControllerGetHistory,
 } from "@/api/main";
-import type { CheckoutDto, OrdersControllerFindMineData } from "@/api/main";
+import type {
+  CartItemResponseDto,
+  CheckoutDto,
+  OrdersControllerFindMineData,
+} from "@/api/main";
 import { mainService } from "@/lib/api/client";
 import { cartKeys } from "./cart";
 
@@ -44,12 +50,42 @@ export function useOrderHistory(id: string) {
   });
 }
 
-/** Orders everything in the cart; the API empties the cart afterwards. */
+interface CheckoutInput extends CheckoutDto {
+  /** Cart items to order; the rest stay in the cart. */
+  items: CartItemResponseDto[];
+  /** `items` is everything in the cart. */
+  isWholeCart: boolean;
+}
+
+/** Orders `items` and takes them out of the cart. */
 export function useCheckout() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (body: CheckoutDto) =>
-      mainService.request(ordersControllerCheckout)({ body }),
+    mutationFn: async ({ items, isWholeCart, ...body }: CheckoutInput) => {
+      // The API empties the cart itself, in the same transaction
+      if (isWholeCart) {
+        return mainService.request(ordersControllerCheckout)({ body });
+      }
+      const order = await mainService.request(ordersControllerCreate)({
+        body: {
+          ...body,
+          items: items.map((i) => ({
+            variant_id: i.variant_id,
+            quantity: i.quantity,
+          })),
+        },
+      });
+      // The order is placed by now: failing to remove an item must not look
+      // like a failed order, or the customer would order twice.
+      await Promise.allSettled(
+        items.map((i) =>
+          mainService.request(cartsControllerRemoveItem)({
+            path: { itemId: i.id },
+          }),
+        ),
+      );
+      return order;
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: orderKeys.all });
       queryClient.invalidateQueries({ queryKey: cartKeys.all });
