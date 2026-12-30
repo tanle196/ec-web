@@ -295,6 +295,7 @@ export function PdpClient({ product }: { product: ProductResponseDto }) {
           variantName: selectedVariant.name,
           price: selectedVariant.price,
           image: primaryImage,
+          stock: selectedVariant.stock,
         },
         qty,
       );

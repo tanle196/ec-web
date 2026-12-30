@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { ProductImage } from "@/components/commons/product-image";
 import { useCart, useUpdateCartItem, useRemoveCartItem } from "@/queries/cart";
 import { mapCartItem, type CartLine } from "@/lib/api/mappers";
+import { getErrorMessage } from "@/lib/api/error-message";
 import { useAuth } from "@/hooks/use-auth";
 import { useGuestCart } from "@/hooks/use-guest-cart";
 import { Container } from "@/components/commons/container";
@@ -25,17 +26,24 @@ const CART_GRID =
 
 function QtyStepper({
   value,
+  max,
   onChange,
 }: {
   value: number;
+  /** Stock left; undefined when unknown. */
+  max?: number;
   onChange: (v: number) => void;
 }) {
   const t = useTranslations("cart");
+  const limit = max ?? Infinity;
   return (
     <div className="flex w-37 items-center justify-between rounded-[3px] border border-[#e4e7e9] bg-white px-5 py-3">
       <button
-        onClick={() => onChange(Math.max(1, value - 1))}
-        className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f]"
+        type="button"
+        // Drops straight to the stock limit when stock fell below the quantity
+        onClick={() => onChange(Math.max(1, Math.min(value - 1, limit)))}
+        disabled={value <= 1}
+        className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f] disabled:cursor-not-allowed disabled:opacity-40"
         aria-label={t("decrease")}
       >
         <svg
@@ -54,8 +62,10 @@ function QtyStepper({
         {String(value).padStart(2, "0")}
       </span>
       <button
+        type="button"
         onClick={() => onChange(value + 1)}
-        className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f]"
+        disabled={value >= limit}
+        className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f] disabled:cursor-not-allowed disabled:opacity-40"
         aria-label={t("increase")}
       >
         <svg
@@ -146,6 +156,7 @@ function CartRow({
       <div>
         <QtyStepper
           value={item.qty}
+          max={item.stock}
           onChange={(v) => onUpdateQty(item.lineId, v)}
         />
       </div>
@@ -186,6 +197,7 @@ export default function CartPage() {
         variant: i.variantName,
         price: i.price,
         qty: i.quantity,
+        stock: i.stock,
       }));
 
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
@@ -296,6 +308,15 @@ export default function CartPage() {
                   {t("colSubtotal")}
                 </p>
               </div>
+
+              {updateItem.isError && (
+                <p
+                  role="alert"
+                  className="px-4 pt-4 text-[14px] text-[#ee5858] sm:px-6"
+                >
+                  {getErrorMessage(updateItem.error) ?? t("updateError")}
+                </p>
+              )}
 
               {/* Rows */}
               <div className="flex flex-col gap-6 px-4 py-6 sm:px-6 md:gap-4">
