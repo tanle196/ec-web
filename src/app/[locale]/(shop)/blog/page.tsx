@@ -7,20 +7,18 @@ import { Container } from "@/components/commons/container";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
 import { useTranslations } from "next-intl";
 
-/* Figma assets (expire 7 days) */
-const IMG_BLOG_CARD =
-  "https://www.figma.com/api/mcp/asset/c2be6f99-7f05-4fed-b07e-596cb295312e";
-const IMG_LATEST_BLOG =
-  "https://www.figma.com/api/mcp/asset/9391e948-78c3-4681-b14c-8276114334d0";
+/* Placeholder images, see public/images/CREDITS.md */
+const IMG_BLOG_CARD = "/images/electronics.webp";
+const IMG_LATEST_BLOG = "/images/devices.webp";
 const GALLERY_IMAGES = [
-  "https://www.figma.com/api/mcp/asset/ceded541-e6a9-4ecc-a2c0-a12f704e3538",
-  "https://www.figma.com/api/mcp/asset/170d0e32-1e48-49db-b067-f547c80226ac",
-  "https://www.figma.com/api/mcp/asset/0f3942f3-a9ed-409b-a249-4eef2672d84c",
-  "https://www.figma.com/api/mcp/asset/48294543-13a5-4a3a-9740-35e82b3ab8c1",
-  "https://www.figma.com/api/mcp/asset/0a313e45-a0b8-4b92-9e48-b1339c23f73f",
-  "https://www.figma.com/api/mcp/asset/66b72c8f-2682-4d7f-a456-2138279715eb",
-  "https://www.figma.com/api/mcp/asset/420ffada-0de8-45a7-9cd6-9462d29016ec",
-  "https://www.figma.com/api/mcp/asset/a441974b-6d3c-4953-8799-35efec6ee0f3",
+  "/images/headphones.webp",
+  "/images/smartwatch.webp",
+  "/images/laptop.webp",
+  "/images/camera.webp",
+  "/images/controller.webp",
+  "/images/keyboard.webp",
+  "/images/iphone.webp",
+  "/images/speaker.webp",
 ];
 
 const CATEGORIES = [

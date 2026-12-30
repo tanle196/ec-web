@@ -1,28 +1,16 @@
-/* ── Figma assets (expire 7 days) ─────────────────────────────────── */
-const IMG_BOSE =
-  "https://www.figma.com/api/mcp/asset/8e882b0a-45f4-47bc-aa99-6c5cc821602e";
-const IMG_PHONE =
-  "https://www.figma.com/api/mcp/asset/0790c298-8a7a-4e5c-a0ec-dfaa7b771429";
-const IMG_TV =
-  "https://www.figma.com/api/mcp/asset/70a19f33-9134-4513-8475-4ba500f8f006";
-const IMG_SAMSUNG =
-  "https://www.figma.com/api/mcp/asset/fdcfb5ce-7cb0-4b7f-9632-46de224b3144";
-const IMG_GALAXY =
-  "https://www.figma.com/api/mcp/asset/598b8e3d-be16-4e0a-86cc-b63eacd8ca9c";
-const IMG_SONY_CAM =
-  "https://www.figma.com/api/mcp/asset/7f80337d-1fb9-4792-9dfe-8af6c1661d5e";
-const IMG_WASHER =
-  "https://www.figma.com/api/mcp/asset/8b2b8a44-28b8-4614-8f76-22eca617725c";
-const IMG_SONY2 =
-  "https://www.figma.com/api/mcp/asset/c1a08de8-c3eb-4ab9-84a8-b17b1ce2b32f";
-const IMG_DELL =
-  "https://www.figma.com/api/mcp/asset/e14da4c7-817d-4ab9-b20e-d3a9b8a1b3b0";
-const IMG_TOZO =
-  "https://www.figma.com/api/mcp/asset/f1c75db8-3360-459d-8c25-7d403e14e899";
-const IMG_JBL =
-  "https://www.figma.com/api/mcp/asset/0904fe43-d34a-409b-a7ce-bbea628578a8";
-const IMG_WYZE =
-  "https://www.figma.com/api/mcp/asset/70394220-2944-400b-805a-27d1c59086fc";
+/* Placeholder images, see public/images/CREDITS.md */
+const IMG_BOSE = "/images/earbuds.webp";
+const IMG_PHONE = "/images/phone.webp";
+const IMG_TV = "/images/tv.webp";
+const IMG_SAMSUNG = "/images/galaxy.webp";
+const IMG_GALAXY = "/images/galaxy.webp";
+const IMG_SONY_CAM = "/images/camera.webp";
+const IMG_WASHER = "/images/washer.webp";
+const IMG_SONY2 = "/images/camera.webp";
+const IMG_DELL = "/images/computer.webp";
+const IMG_TOZO = "/images/earbuds-colors.webp";
+const IMG_JBL = "/images/speaker.webp";
+const IMG_WYZE = "/no-image.svg";
 
 import { Container } from "@/components/commons/container";
 import { useTranslations } from "next-intl";

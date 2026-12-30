@@ -4,11 +4,9 @@ import { MidPageBanners } from "@/components/banners/mid-page-banners";
 import { Container } from "@/components/commons/container";
 import { useTranslations } from "next-intl";
 
-/* ── Figma assets (expire 7 days) ─────────────────────────────────── */
-const IMG_HOMEPOD =
-  "https://www.figma.com/api/mcp/asset/50006c90-0394-4e06-bbad-c8560645b0c3";
-const IMG_XIAOMI =
-  "https://www.figma.com/api/mcp/asset/1dc47794-87cb-49de-98cf-d940be26ce94";
+/* Placeholder images, see public/images/CREDITS.md */
+const IMG_HOMEPOD = "/images/homepod-mini.webp";
+const IMG_XIAOMI = "/images/phone.webp";
 
 /** Static design shown until `mid_page` banners are configured in admin. */
 function StaticPromoBanners() {

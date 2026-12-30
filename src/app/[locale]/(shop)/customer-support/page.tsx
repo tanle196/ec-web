@@ -413,7 +413,7 @@ export default function CustomerSupportPage() {
         {/* Customer support agent image */}
         <div className="pointer-events-none absolute top-0 right-0 h-full w-[42%] overflow-hidden">
           <Image
-            src="https://www.figma.com/api/mcp/asset/248b72bd-8a6c-4655-b10b-9bdf56f072c8"
+            src="/images/support.webp"
             alt=""
             fill
             className="object-contain object-right"

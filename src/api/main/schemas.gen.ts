@@ -1181,6 +1181,15 @@ export const ProductListItemDtoSchema = {
         isFeatured: {
             type: 'boolean'
         },
+        image: {
+            description: 'Primary image, or null when the product has no images',
+            nullable: true,
+            allOf: [
+                {
+                    '$ref': '#/components/schemas/ProductImageResponseDto'
+                }
+            ]
+        },
         createdAt: {
             format: 'date-time',
             type: 'string'
@@ -1199,6 +1208,7 @@ export const ProductListItemDtoSchema = {
         'sku',
         'status',
         'isFeatured',
+        'image',
         'createdAt',
         'updatedAt'
     ]
@@ -2766,6 +2776,15 @@ export const CartItemResponseDtoSchema = {
         variant: {
             $ref: '#/components/schemas/CartItemVariantDto'
         },
+        image: {
+            description: 'Image of the variant, else of the product, or null when there is none',
+            nullable: true,
+            allOf: [
+                {
+                    $ref: '#/components/schemas/ProductImageResponseDto'
+                }
+            ]
+        },
         quantity: {
             type: 'number'
         },
@@ -2783,6 +2802,7 @@ export const CartItemResponseDtoSchema = {
         'cart_id',
         'variant_id',
         'variant',
+        'image',
         'quantity',
         'createdAt',
         'updatedAt'

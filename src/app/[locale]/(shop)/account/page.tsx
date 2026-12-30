@@ -14,16 +14,11 @@ import { orderStatusColor, useOrderStatusLabel } from "@/lib/order-status";
 import { usePaymentLabels } from "@/lib/payment-status";
 import { useTranslations } from "next-intl";
 
-const imgUserAvatar =
-  "https://www.figma.com/api/mcp/asset/22b3c6d0-39a3-4d05-8723-697ef67828aa";
-const imgProduct1 =
-  "https://www.figma.com/api/mcp/asset/fee931d8-36b7-47f4-b683-9e4a96c38cd6";
-const imgProduct2 =
-  "https://www.figma.com/api/mcp/asset/d72852a2-0fca-4ae2-bef6-d84bb123ebf3";
-const imgProduct3 =
-  "https://www.figma.com/api/mcp/asset/f7a1aa9a-7a99-42bd-b683-9e4a96c38cd6";
-const imgProduct4 =
-  "https://www.figma.com/api/mcp/asset/626db840-8813-4182-b4d6-200a6975baea";
+const imgUserAvatar = "/images/avatar-15.webp";
+const imgProduct1 = "/images/earbuds-colors.webp";
+const imgProduct2 = "/images/galaxy.webp";
+const imgProduct3 = "/images/hdmi.webp";
+const imgProduct4 = "/images/washer.webp";
 
 const BROWSING_PRODUCTS: {
   img: string;

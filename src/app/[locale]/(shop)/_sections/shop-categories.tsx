@@ -2,19 +2,13 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Container } from "@/components/commons/container";
 import { useTranslations } from "next-intl";
 
-/* ── Figma assets (expire 7 days) ─────────────────────────────────── */
-const IMG_COMPUTER =
-  "https://www.figma.com/api/mcp/asset/25be074f-e0ee-4718-a5fc-a39c7c61ef11";
-const IMG_SMARTPHONE =
-  "https://www.figma.com/api/mcp/asset/45079f7b-d6f4-4046-9440-75fe764b85b6";
-const IMG_HEADPHONES =
-  "https://www.figma.com/api/mcp/asset/b4d99b30-8b0b-4b26-85cd-7d0aeb3faad4";
-const IMG_ACCESSORIES =
-  "https://www.figma.com/api/mcp/asset/b1f4b809-00fe-4c60-9265-eb5e84a5a0ef";
-const IMG_CAMERA =
-  "https://www.figma.com/api/mcp/asset/1eb4956e-98eb-4d91-8eaa-3c204b29d3c6";
-const IMG_TV =
-  "https://www.figma.com/api/mcp/asset/bf8c4236-dc01-4903-9328-200bd0a7571d";
+/* Placeholder images, see public/images/CREDITS.md */
+const IMG_COMPUTER = "/images/laptop.webp";
+const IMG_SMARTPHONE = "/images/iphone.webp";
+const IMG_HEADPHONES = "/images/headphones.webp";
+const IMG_ACCESSORIES = "/images/keyboard.webp";
+const IMG_CAMERA = "/images/camera.webp";
+const IMG_TV = "/images/tv.webp";
 
 const CATEGORIES = [
   {

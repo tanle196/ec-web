@@ -4,13 +4,10 @@ import { HeroBannerCarousel } from "@/components/banners/hero-banner-carousel";
 import { Container } from "@/components/commons/container";
 import { useTranslations } from "next-intl";
 
-/* ── Temporary placeholder images (Figma assets, 7-day URLs) ────── */
-const IMG_XBOX =
-  "https://www.figma.com/api/mcp/asset/06305d2c-4baf-4c7d-8cb6-8fb50d287055";
-const IMG_PIXEL =
-  "https://www.figma.com/api/mcp/asset/98bfe0b7-d931-42b9-b43d-1037c326c6fc";
-const IMG_XIAOMI =
-  "https://www.figma.com/api/mcp/asset/f51b6755-2546-499d-982a-57a07567a343";
+/* Placeholder images, see public/images/CREDITS.md */
+const IMG_XBOX = "/images/xbox.webp";
+const IMG_PIXEL = "/images/phone.webp";
+const IMG_XIAOMI = "/images/earbuds-colors.webp";
 
 /* ── Shared Button ───────────────────────────────────────────────── */
 

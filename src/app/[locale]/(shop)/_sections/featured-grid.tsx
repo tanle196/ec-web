@@ -3,25 +3,16 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/commons/container";
 import { useTranslations } from "next-intl";
 
-/* ── Figma assets (expire 7 days) ─────────────────────────────────── */
-const IMG_BANNER =
-  "https://www.figma.com/api/mcp/asset/d533b723-a754-46dd-a876-a0eef015971b";
-const IMG_TOZO =
-  "https://www.figma.com/api/mcp/asset/f258da0a-a275-4d3d-893e-1d7f8a04f3b1";
-const IMG_SAMSUNG =
-  "https://www.figma.com/api/mcp/asset/14c365f4-cc55-45a3-b098-6140c5cdbb57";
-const IMG_HDMI =
-  "https://www.figma.com/api/mcp/asset/24d53fbd-cc48-4643-b28c-fab3a7f00e8d";
-const IMG_WASHER =
-  "https://www.figma.com/api/mcp/asset/f169cef0-9acb-4618-bfc1-2ef82fb6fa09";
-const IMG_HEADSET =
-  "https://www.figma.com/api/mcp/asset/992ebb0d-3654-4646-88a3-111d9712a388";
-const IMG_TRIPOD =
-  "https://www.figma.com/api/mcp/asset/e4d14ecd-c176-46f9-bf56-ef28cc2ebc38";
-const IMG_DELL =
-  "https://www.figma.com/api/mcp/asset/8d48eb8e-7673-479e-8420-cca07cc62f67";
-const IMG_TV =
-  "https://www.figma.com/api/mcp/asset/900d28d3-d754-499d-bb43-b95f041d5c41";
+/* Placeholder images, see public/images/CREDITS.md */
+const IMG_BANNER = "/images/gadgets.webp";
+const IMG_TOZO = "/images/earbuds-colors.webp";
+const IMG_SAMSUNG = "/images/galaxy.webp";
+const IMG_HDMI = "/images/hdmi.webp";
+const IMG_WASHER = "/images/washer.webp";
+const IMG_HEADSET = "/images/headset.webp";
+const IMG_TRIPOD = "/images/tripod.webp";
+const IMG_DELL = "/images/computer.webp";
+const IMG_TV = "/images/tv.webp";
 
 /* ── Types ─────────────────────────────────────────────────────────── */
 type Badge =

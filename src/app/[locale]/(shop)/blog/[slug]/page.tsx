@@ -7,37 +7,31 @@ import { Container } from "@/components/commons/container";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
 import { useTranslations } from "next-intl";
 
-/* Figma assets */
-const IMG_HERO =
-  "https://www.figma.com/api/mcp/asset/1a3aecf1-392b-44fe-ba8f-c43eb27de6d4";
-const IMG_AUTHOR_AVATAR =
-  "https://www.figma.com/api/mcp/asset/8ae1f425-e4c2-4e55-91b7-ae3aa7ba2ba3";
-const IMG_BODY_1 =
-  "https://www.figma.com/api/mcp/asset/6aed55df-b533-450a-93ba-18d8b67f580e";
-const IMG_BODY_2 =
-  "https://www.figma.com/api/mcp/asset/f23c1537-ef22-465f-b672-2347d0268728";
-const IMG_BODY_3 =
-  "https://www.figma.com/api/mcp/asset/89525c08-3acc-49f4-a249-4e4e3d9345cd";
-const IMG_LATEST_BLOG =
-  "https://www.figma.com/api/mcp/asset/c2be6f99-7f05-4fed-b07e-596cb295312e";
+/* Placeholder images, see public/images/CREDITS.md */
+const IMG_HERO = "/images/workspace.webp";
+const IMG_AUTHOR_AVATAR = "/images/avatar-9.webp";
+const IMG_BODY_1 = "/images/macbook.webp";
+const IMG_BODY_2 = "/images/code.webp";
+const IMG_BODY_3 = "/images/laptop-dark.webp";
+const IMG_LATEST_BLOG = "/images/electronics.webp";
 
 const COMMENT_AVATARS = [
-  "https://www.figma.com/api/mcp/asset/33080df0-361e-4387-9c94-def28279d2d6",
-  "https://www.figma.com/api/mcp/asset/06498619-9b7b-4b8b-b571-df017322707c",
-  "https://www.figma.com/api/mcp/asset/682719f6-e775-44df-ab38-51548f857295",
-  "https://www.figma.com/api/mcp/asset/dfcbc4f0-cd65-47cc-87e9-d54e7d9cfbb5",
-  "https://www.figma.com/api/mcp/asset/00da8bdd-0627-4cb7-8c55-a3f2d265404a",
+  "/images/avatar-10.webp",
+  "/images/avatar-11.webp",
+  "/images/avatar-12.webp",
+  "/images/avatar-13.webp",
+  "/images/avatar-14.webp",
 ];
 
 const GALLERY_IMAGES = [
-  "https://www.figma.com/api/mcp/asset/ceded541-e6a9-4ecc-a2c0-a12f704e3538",
-  "https://www.figma.com/api/mcp/asset/170d0e32-1e48-49db-b067-f547c80226ac",
-  "https://www.figma.com/api/mcp/asset/0f3942f3-a9ed-409b-a249-4eef2672d84c",
-  "https://www.figma.com/api/mcp/asset/48294543-13a5-4a3a-9740-35e82b3ab8c1",
-  "https://www.figma.com/api/mcp/asset/0a313e45-a0b8-4b92-9e48-b1339c23f73f",
-  "https://www.figma.com/api/mcp/asset/66b72c8f-2682-4d7f-a456-2138279715eb",
-  "https://www.figma.com/api/mcp/asset/420ffada-0de8-45a7-9cd6-9462d29016ec",
-  "https://www.figma.com/api/mcp/asset/a441974b-6d3c-4953-8799-35efec6ee0f3",
+  "/images/headphones.webp",
+  "/images/smartwatch.webp",
+  "/images/laptop.webp",
+  "/images/camera.webp",
+  "/images/controller.webp",
+  "/images/keyboard.webp",
+  "/images/iphone.webp",
+  "/images/speaker.webp",
 ];
 
 const CATEGORIES = [

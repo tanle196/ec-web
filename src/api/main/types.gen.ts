@@ -437,6 +437,10 @@ export type ProductListItemDto = {
     sku: string;
     status: 'draft' | 'published' | 'archived';
     isFeatured: boolean;
+    /**
+     * Primary image, or null when the product has no images
+     */
+    image: ProductImageResponseDto | null;
     createdAt: Date;
     updatedAt: Date;
 };
@@ -909,6 +913,10 @@ export type CartItemResponseDto = {
     cart_id: string;
     variant_id: string;
     variant: CartItemVariantDto;
+    /**
+     * Image of the variant, else of the product, or null when there is none
+     */
+    image: ProductImageResponseDto | null;
     quantity: number;
     createdAt: Date;
     updatedAt: Date;
