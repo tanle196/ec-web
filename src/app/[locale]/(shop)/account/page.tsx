@@ -463,60 +463,70 @@ export default function AccountDashboardPage() {
                 action={t("viewAll")}
                 actionHref="/account/orders"
               />
-              <div className="flex items-center gap-6 border-y border-gray-100 bg-gray-50 px-6 py-[10px] text-[12px] font-medium text-gray-700 uppercase">
-                <span className="w-[124px] flex-none">{t("colOrderId")}</span>
-                <span className="w-[152px] flex-none">{t("colStatus")}</span>
-                <span className="w-[200px] flex-none">{t("colDate")}</span>
-                <span className="w-[248px] flex-none">{t("colTotal")}</span>
-                <span className="flex-none">{t("colAction")}</span>
-              </div>
-              {recentOrders.length === 0 && (
-                <p className="px-6 py-6 text-[14px] text-gray-600">
-                  {t("noOrders")}
-                </p>
-              )}
-              {recentOrders.map((order) => (
-                <div
-                  key={order.id}
-                  className="flex items-center gap-6 border-b border-gray-100 px-6 py-3 last:border-b-0"
-                >
-                  <span className="w-[124px] flex-none text-[14px] font-medium text-gray-900">
-                    {order.orderNumber}
-                  </span>
-                  <span
-                    className={`w-[152px] flex-none text-[14px] font-semibold ${orderStatusColor(order.status)}`}
-                  >
-                    {orderStatusLabel(order.status)}
-                  </span>
-                  <span className="w-[200px] flex-none text-[14px] text-gray-600">
-                    {formatDate(order.createdAt)}
-                  </span>
-                  <span className="w-[248px] flex-none text-[14px] text-gray-700">
-                    {formatCurrency(order.total)}
-                  </span>
-                  <Link
-                    href={`/account/orders/${order.id}`}
-                    className="flex items-center gap-2 text-[14px] font-semibold text-secondary-500 no-underline transition-colors hover:text-secondary-600"
-                  >
-                    {t("viewDetails")}
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      aria-hidden
+              <div className="overflow-x-auto">
+                <div className="min-w-190">
+                  <div className="flex items-center gap-6 border-y border-gray-100 bg-gray-50 px-6 py-[10px] text-[12px] font-medium text-gray-700 uppercase">
+                    <span className="w-[124px] flex-none">
+                      {t("colOrderId")}
+                    </span>
+                    <span className="w-[152px] flex-none">
+                      {t("colStatus")}
+                    </span>
+                    <span className="w-[200px] flex-none">{t("colDate")}</span>
+                    <span className="flex-1">{t("colTotal")}</span>
+                    <span className="w-[116px] flex-none">
+                      {t("colAction")}
+                    </span>
+                  </div>
+                  {recentOrders.length === 0 && (
+                    <p className="px-6 py-6 text-[14px] text-gray-600">
+                      {t("noOrders")}
+                    </p>
+                  )}
+                  {recentOrders.map((order) => (
+                    <div
+                      key={order.id}
+                      className="flex items-center gap-6 border-b border-gray-100 px-6 py-3 last:border-b-0"
                     >
-                      <path
-                        d="M2 8h12M10 4l4 4-4 4"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </Link>
+                      <span className="w-[124px] flex-none text-[14px] font-medium text-gray-900">
+                        {order.orderNumber}
+                      </span>
+                      <span
+                        className={`w-[152px] flex-none text-[14px] font-semibold ${orderStatusColor(order.status)}`}
+                      >
+                        {orderStatusLabel(order.status)}
+                      </span>
+                      <span className="w-[200px] flex-none text-[14px] text-gray-600">
+                        {formatDate(order.createdAt)}
+                      </span>
+                      <span className="flex-1 text-[14px] text-gray-700">
+                        {formatCurrency(order.total)}
+                      </span>
+                      <Link
+                        href={`/account/orders/${order.id}`}
+                        className="flex w-[116px] flex-none items-center gap-2 text-[14px] font-semibold text-secondary-500 no-underline transition-colors hover:text-secondary-600"
+                      >
+                        {t("viewDetails")}
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden
+                        >
+                          <path
+                            d="M2 8h12M10 4l4 4-4 4"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </Link>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
 
             {/* Browsing History */}
