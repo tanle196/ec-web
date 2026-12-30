@@ -2,11 +2,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ordersControllerFindMine,
   ordersControllerFindMineOne,
-  ordersControllerCreate,
+  ordersControllerCheckout,
   ordersControllerCancel,
   ordersControllerGetHistory,
 } from "@/api/main";
-import type { CreateOrderDto, OrdersControllerFindMineData } from "@/api/main";
+import type { CheckoutDto, OrdersControllerFindMineData } from "@/api/main";
 import { mainService } from "@/lib/api/client";
 import { cartKeys } from "./cart";
 
@@ -44,11 +44,12 @@ export function useOrderHistory(id: string) {
   });
 }
 
-export function useCreateOrder() {
+/** Orders everything in the cart; the API empties the cart afterwards. */
+export function useCheckout() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (body: CreateOrderDto) =>
-      mainService.request(ordersControllerCreate)({ body }),
+    mutationFn: (body: CheckoutDto) =>
+      mainService.request(ordersControllerCheckout)({ body }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: orderKeys.all });
       queryClient.invalidateQueries({ queryKey: cartKeys.all });
