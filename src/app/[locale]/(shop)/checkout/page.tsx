@@ -13,6 +13,7 @@ import {
   AddressPicker,
   NEW_ADDRESS_FORM_ID,
 } from "@/components/checkout/address-picker";
+import { CouponForm } from "@/components/checkout/coupon-form";
 import { CheckoutSection } from "@/components/checkout/checkout-section";
 import {
   OrderLines,
@@ -33,6 +34,7 @@ import { getPaymentRedirectUrl } from "@/lib/payment-status";
 import { useAddresses } from "@/queries/addresses";
 import { useGetProfile } from "@/queries/auth";
 import { useCart } from "@/queries/cart";
+import { useCoupon } from "@/queries/discounts";
 import { useCheckout } from "@/queries/orders";
 import { useCreatePayment } from "@/queries/payments";
 import { useShippingQuote } from "@/queries/shipping";
@@ -143,12 +145,14 @@ function CheckoutLayout({
 function OrderSummary({
   lines,
   subtotal,
+  discount = 0,
   shipping,
   total,
   children,
 }: {
   lines: OrderLine[];
   subtotal: number;
+  discount?: number;
   shipping: ReactNode;
   total: number;
   children?: ReactNode;
@@ -174,6 +178,11 @@ function OrderSummary({
       </div>
       <div className="mt-5 flex flex-col gap-3 border-t border-gray-100 pt-5">
         <TotalRow label={tCart("subtotal")}>{formatPrice(subtotal)}</TotalRow>
+        {discount > 0 && (
+          <TotalRow label={tCart("discount")}>
+            -{formatPrice(discount)}
+          </TotalRow>
+        )}
         <TotalRow label={tCart("shipping")}>{shipping}</TotalRow>
       </div>
       <div className="mt-5 flex flex-col gap-4 border-t border-gray-100 pt-5">
@@ -260,8 +269,13 @@ function Checkout() {
     addresses.data?.find((a) => a.id === pickedAddressId) ??
     addresses.data?.find((a) => a.isDefault) ??
     addresses.data?.[0];
+  const coupon = useCoupon(cart.data);
+  const discountAmount = coupon.discount?.discountAmount ?? 0;
+  // Only a code the API accepted; an invalid one would fail these calls
+  const discountCode = coupon.discount?.code;
   const quote = useShippingQuote(address, cart.data, {
-    enabled: !checkout.isPending && !checkout.isSuccess,
+    discountCode,
+    enabled: !coupon.isLoading && !checkout.isPending && !checkout.isSuccess,
   });
 
   const order = checkout.data;
@@ -379,9 +393,14 @@ function Checkout() {
     }
     setPlacedWith({ address, payment: values.payment });
     checkout.mutate(
-      { address_id: address.id, notes: values.note || undefined },
+      { address_id: address.id, discountCode, notes: values.note || undefined },
       {
+        // The code may have run out or expired since it was checked
+        onError: () => {
+          if (discountCode) void coupon.refetch();
+        },
         onSuccess: (placed) => {
+          coupon.setCode(null);
           createPayment.mutate(
             { order_id: placed.id, method: values.payment },
             {
@@ -404,9 +423,11 @@ function Checkout() {
         <OrderSummary
           lines={lines}
           subtotal={subtotal}
+          discount={discountAmount}
           shipping={shippingText()}
-          total={subtotal + (quote.data?.fee ?? 0)}
+          total={subtotal - discountAmount + (quote.data?.fee ?? 0)}
         >
+          <CouponForm coupon={coupon} />
           {quote.isError && (
             <p role="alert" className="text-[13px] text-danger-500">
               {getErrorMessage(quote.error) ?? t("shippingError")}{" "}
@@ -436,6 +457,7 @@ function Checkout() {
               checkout.isPending ||
               hasStockProblem ||
               !addresses.data ||
+              coupon.isLoading ||
               // Never order before the customer has seen the final total
               (!!address && !quote.data)
             }

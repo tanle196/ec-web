@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { ProductImage } from "@/components/commons/product-image";
 import { useCart, useUpdateCartItem, useRemoveCartItem } from "@/queries/cart";
@@ -11,6 +10,8 @@ import { useGuestCart } from "@/hooks/use-guest-cart";
 import { Container } from "@/components/commons/container";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
 import { useTranslations } from "next-intl";
+import { CouponForm } from "@/components/checkout/coupon-form";
+import { useCoupon } from "@/queries/discounts";
 import { TotalRow } from "@/components/checkout/order-lines";
 import { useFormatPrice } from "@/hooks/use-formatters";
 import { cn } from "@/lib/utils";
@@ -167,7 +168,6 @@ function CartRow({
 }
 
 export default function CartPage() {
-  const [coupon, setCoupon] = useState("");
   const t = useTranslations("cart");
   const tCommon = useTranslations("common");
   const formatPrice = useFormatPrice();
@@ -176,6 +176,9 @@ export default function CartPage() {
   const { data: cart, isLoading: isCartLoading } = useCart({
     enabled: isLoggedIn,
   });
+  // Codes are checked per customer, so guests enter theirs after login
+  const coupon = useCoupon(isLoggedIn ? cart : undefined);
+  const discountAmount = coupon.discount?.discountAmount ?? 0;
   const updateItem = useUpdateCartItem();
   const removeItem = useRemoveCartItem();
   const guestCart = useGuestCart();
@@ -361,11 +364,18 @@ export default function CartPage() {
                     {formatPrice(subtotal)}
                   </TotalRow>
                   <TotalRow label={t("shipping")}>
-                    {t("shippingAtCheckout")}
+                    {coupon.discount?.freeShipping
+                      ? t("free")
+                      : t("shippingAtCheckout")}
                   </TotalRow>
+                  {discountAmount > 0 && (
+                    <TotalRow label={t("discount")}>
+                      -{formatPrice(discountAmount)}
+                    </TotalRow>
+                  )}
                   <div className="border-t border-[#e4e7e9]" />
                   <TotalRow label={t("total")} strong>
-                    {formatPrice(subtotal)}
+                    {formatPrice(subtotal - discountAmount)}
                   </TotalRow>
 
                   <Link
@@ -401,17 +411,14 @@ export default function CartPage() {
                     {t("couponTitle")}
                   </h2>
                 </div>
-                <div className="flex flex-col gap-4 px-6 py-6">
-                  <input
-                    type="text"
-                    value={coupon}
-                    onChange={(e) => setCoupon(e.target.value)}
-                    placeholder={t("couponPlaceholder")}
-                    className="h-11 w-full rounded-xs border border-[#e4e7e9] px-4 text-[14px] text-[#191c1f] transition-colors outline-none placeholder:text-[#77878f] focus:border-[#2da5f3]"
-                  />
-                  <button className="h-12 cursor-pointer rounded-xs border-0 bg-[#2da5f3] text-[14px] font-bold tracking-wide text-white uppercase transition-opacity hover:opacity-90">
-                    {t("applyCoupon")}
-                  </button>
+                <div className="px-6 py-6">
+                  {isLoggedIn ? (
+                    <CouponForm coupon={coupon} />
+                  ) : (
+                    <p className="text-[14px] leading-5 text-gray-600">
+                      {t("couponLogin")}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

@@ -469,7 +469,13 @@
     "couponTitle": "Coupon Code",
     "couponPlaceholder": "Enter coupon code",
     "applyCoupon": "Apply Coupon",
-    "shippingAtCheckout": "Calculated at checkout"
+    "shippingAtCheckout": "Calculated at checkout",
+    "couponChecking": "Checking...",
+    "couponSaved": "{amount} off",
+    "couponFreeShipping": "Free shipping",
+    "couponRemove": "Remove",
+    "couponError": "Couldn't check the code. Please try again.",
+    "couponLogin": "Sign in at checkout to use a coupon code."
   },
   "checkout": {
     "title": "Checkout",

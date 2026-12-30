@@ -469,7 +469,13 @@
     "couponTitle": "Mã giảm giá",
     "couponPlaceholder": "Nhập mã giảm giá",
     "applyCoupon": "Áp dụng",
-    "shippingAtCheckout": "Tính khi thanh toán"
+    "shippingAtCheckout": "Tính khi thanh toán",
+    "couponChecking": "Đang kiểm tra...",
+    "couponSaved": "Đã giảm {amount}",
+    "couponFreeShipping": "Miễn phí vận chuyển",
+    "couponRemove": "Bỏ mã",
+    "couponError": "Không kiểm tra được mã. Vui lòng thử lại.",
+    "couponLogin": "Đăng nhập khi thanh toán để dùng mã giảm giá."
   },
   "checkout": {
     "title": "Thanh toán",

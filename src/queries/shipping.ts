@@ -14,7 +14,7 @@ export interface ShippingQuote {
 // once `npm run gen:api` is run against the current API.
 const quoteShipping = (options: {
   client?: Client;
-  body: { address_id: string };
+  body: { address_id: string; discountCode?: string };
 }) =>
   options.client!.post<{ 200: ShippingQuote }>({
     url: "/shipping/quote",
@@ -26,7 +26,7 @@ const quoteShipping = (options: {
 export function useShippingQuote(
   address: AddressResponseDto | undefined,
   cart: CartResponseDto | undefined,
-  options: { enabled: boolean },
+  options: { enabled: boolean; discountCode?: string },
 ) {
   return useQuery({
     // The fee depends on the province and on what is in the cart
@@ -34,11 +34,12 @@ export function useShippingQuote(
       "shipping-quote",
       address?.id,
       address?.province,
+      options.discountCode,
       cart?.items.map((i) => [i.variant_id, i.quantity, i.variant.price]),
     ],
     queryFn: () =>
       mainService.request(quoteShipping)({
-        body: { address_id: address!.id },
+        body: { address_id: address!.id, discountCode: options.discountCode },
       }),
     enabled: options.enabled && !!address && !!cart?.items.length,
   });
