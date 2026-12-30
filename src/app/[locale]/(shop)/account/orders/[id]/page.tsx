@@ -172,7 +172,7 @@ export default function OrderDetailPage() {
   const tCommon = useTranslations("common");
   const tNav = useTranslations("accountNav");
   const tCart = useTranslations("cart");
-  const { usd: formatCurrency, dateTime: formatDate } = useFormatters();
+  const { price: formatCurrency, dateTime: formatDate } = useFormatters();
   const statusMessage = (status: string) =>
     isStatusMessageKey(status)
       ? t(`statusMessage.${status}`)
@@ -450,20 +450,20 @@ export default function OrderDetailPage() {
               <div className="flex flex-col items-end gap-2 px-6 py-4 text-[14px]">
                 <div className="flex gap-8">
                   <span className="text-gray-600">{tCart("subtotal")}</span>
-                  <span className="w-24 text-right text-gray-900">
+                  <span className="w-32 text-right text-gray-900">
                     {formatCurrency(order.subtotal)}
                   </span>
                 </div>
                 <div className="flex gap-8">
                   <span className="text-gray-600">{t("shippingFee")}</span>
-                  <span className="w-24 text-right text-gray-900">
+                  <span className="w-32 text-right text-gray-900">
                     {formatCurrency(order.shippingFee)}
                   </span>
                 </div>
                 {order.discount > 0 && (
                   <div className="flex gap-8">
                     <span className="text-gray-600">{tCart("discount")}</span>
-                    <span className="w-24 text-right text-danger-500">
+                    <span className="w-32 text-right text-danger-500">
                       -{formatCurrency(order.discount)}
                     </span>
                   </div>
@@ -472,7 +472,7 @@ export default function OrderDetailPage() {
                   <span className="font-semibold text-gray-900">
                     {tCart("total")}
                   </span>
-                  <span className="w-24 text-right font-semibold text-gray-900">
+                  <span className="w-32 text-right font-semibold text-gray-900">
                     {formatCurrency(order.total)}
                   </span>
                 </div>

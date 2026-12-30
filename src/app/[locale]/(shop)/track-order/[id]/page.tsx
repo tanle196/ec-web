@@ -304,8 +304,8 @@ function TrackOrderDetailContent({ order }: { order: OrderResponseDto }) {
   const t = useTranslations("trackOrder");
   const tOrder = useTranslations("orderDetail");
   const tCommon = useTranslations("common");
-  const { usd, dateTime } = useFormatters();
-  const fmt = (n: number) => usd(n);
+  const { price, dateTime } = useFormatters();
+  const fmt = price;
   const fmtDate = (d: Date) =>
     dateTime(d, { day: "numeric", month: "short", year: "numeric" });
   const currentStep = STATUS_STEPS[order.status] ?? 0;

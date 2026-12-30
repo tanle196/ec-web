@@ -56,7 +56,7 @@ function PayNowDialog({
   const t = useTranslations("orderPayment");
   const tCommon = useTranslations("common");
   const labels = usePaymentLabels();
-  const { usd: formatCurrency } = useFormatters();
+  const { price: formatCurrency } = useFormatters();
 
   function handleOpenChange(next: boolean) {
     if (createPayment.isPending || redirecting) return;
@@ -159,7 +159,7 @@ export function OrderPaymentPanel({ order }: { order: OrderResponseDto }) {
   const { data: payments, isPending } = useOrderPayments(order.id);
   const t = useTranslations("orderPayment");
   const labels = usePaymentLabels();
-  const { usd: formatCurrency, dateTime: formatDate } = useFormatters();
+  const { price: formatCurrency, dateTime: formatDate } = useFormatters();
 
   const latestPayment = useMemo(() => {
     if (!payments?.data.length) return null;

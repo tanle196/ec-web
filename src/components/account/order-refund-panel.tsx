@@ -105,7 +105,7 @@ function RequestRefundDialog({
   const createRefundRequest = useCreateRefundRequest();
   const t = useTranslations("orderRefund");
   const tCommon = useTranslations("common");
-  const { usd: formatCurrency } = useFormatters();
+  const { price: formatCurrency } = useFormatters();
 
   const {
     register,
@@ -230,7 +230,7 @@ export function OrderRefundPanel({ order }: { order: OrderResponseDto }) {
   const { data: refundRequests, isPending } = useOrderRefundRequests(order.id);
   const t = useTranslations("orderRefund");
   const statusLabel = useRefundRequestStatusLabel();
-  const { usd: formatCurrency, dateTime: formatDate } = useFormatters();
+  const { price: formatCurrency, dateTime: formatDate } = useFormatters();
 
   const latestPayment = useMemo(() => {
     if (!payments?.data.length) return null;

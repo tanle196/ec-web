@@ -43,7 +43,7 @@ export default function OrderHistoryPage() {
   const tCommon = useTranslations("common");
   const tNav = useTranslations("accountNav");
   const orderStatusLabel = useOrderStatusLabel();
-  const { usd: formatCurrency, dateTime: formatDate } = useFormatters();
+  const { price: formatCurrency, dateTime: formatDate } = useFormatters();
   const [hoveredOrder, setHoveredOrder] = useState<OrderListItemDto | null>(
     null,
   );

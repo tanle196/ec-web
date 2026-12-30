@@ -12,12 +12,6 @@ export function useFormatters() {
       intlLocale: locale,
       /** Store prices are in VND: 1.250.000₫ / 1,250,000₫ */
       price: (n: number) => n.toLocaleString(locale) + "₫",
-      /** USD amount with two decimals. */
-      usd: (n: number) =>
-        new Intl.NumberFormat(locale, {
-          style: "currency",
-          currency: "USD",
-        }).format(n),
       number: (n: number, options?: Intl.NumberFormatOptions) =>
         n.toLocaleString(locale, options),
       dateTime: (date: string | Date, options?: Intl.DateTimeFormatOptions) =>

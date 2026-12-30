@@ -146,7 +146,7 @@ export default function AccountDashboardPage() {
   const tDeals = useTranslations("deals");
   const orderStatusLabel = useOrderStatusLabel();
   const paymentLabels = usePaymentLabels();
-  const { usd: formatCurrency, dateTime: formatDate } = useFormatters();
+  const { price: formatCurrency, dateTime: formatDate } = useFormatters();
 
   const defaultAddress = addresses?.find((a) => a.isDefault) ?? addresses?.[0];
 

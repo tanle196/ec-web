@@ -23,7 +23,7 @@ export default function PaymentMethodPage() {
   const tCommon = useTranslations("common");
   const tNav = useTranslations("accountNav");
   const paymentLabels = usePaymentLabels();
-  const { usd: formatCurrency, dateTime: formatDate } = useFormatters();
+  const { price: formatCurrency, dateTime: formatDate } = useFormatters();
 
   return (
     <div className="min-h-screen bg-gray-50">
