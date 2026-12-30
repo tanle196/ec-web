@@ -6,12 +6,22 @@ import {
   cartsControllerRemoveItem,
   cartsControllerClearCart,
 } from "@/api/main";
-import type { AddCartItemDto, UpdateCartItemDto } from "@/api/main";
+import type {
+  AddCartItemDto,
+  CartResponseDto,
+  UpdateCartItemDto,
+} from "@/api/main";
 import { mainService } from "@/lib/api/client";
 
 export const cartKeys = {
   all: ["cart"] as const,
 };
+
+/**
+ * Item updates share a scope so they reach the API one at a time, in click
+ * order; otherwise a slow earlier request could overwrite a newer quantity.
+ */
+const UPDATE_ITEM_KEY = ["cart", "update-item"] as const;
 
 export function useCart(options?: { enabled?: boolean }) {
   return useQuery({
@@ -33,6 +43,8 @@ export function useAddToCart() {
 export function useUpdateCartItem() {
   const queryClient = useQueryClient();
   return useMutation({
+    mutationKey: UPDATE_ITEM_KEY,
+    scope: { id: "cart-update-item" },
     mutationFn: ({
       itemId,
       body,
@@ -44,7 +56,27 @@ export function useUpdateCartItem() {
         path: { itemId },
         body,
       }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: cartKeys.all }),
+    // Show the new quantity right away, so quick clicks add up
+    onMutate: async ({ itemId, body }) => {
+      await queryClient.cancelQueries({ queryKey: cartKeys.all });
+      queryClient.setQueryData<CartResponseDto>(
+        cartKeys.all,
+        (cart) =>
+          cart && {
+            ...cart,
+            items: cart.items.map((i) =>
+              i.id === itemId ? { ...i, quantity: body.quantity } : i,
+            ),
+          },
+      );
+    },
+    // Sync with the server (also undoes a failed update), but only after the
+    // last queued update: an earlier refetch would bring back old quantities.
+    onSettled: () => {
+      if (queryClient.isMutating({ mutationKey: UPDATE_ITEM_KEY }) === 1) {
+        return queryClient.invalidateQueries({ queryKey: cartKeys.all });
+      }
+    },
   });
 }
 

@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { ProductImage } from "@/components/commons/product-image";
 import { useCart, useUpdateCartItem, useRemoveCartItem } from "@/queries/cart";
 import { mapCartItem, type CartLine } from "@/lib/api/mappers";
+import { getErrorMessage } from "@/lib/api/error-message";
 import { useAuth } from "@/hooks/use-auth";
 import { useGuestCart } from "@/hooks/use-guest-cart";
 import { Container } from "@/components/commons/container";
@@ -307,6 +308,15 @@ export default function CartPage() {
                   {t("colSubtotal")}
                 </p>
               </div>
+
+              {updateItem.isError && (
+                <p
+                  role="alert"
+                  className="px-4 pt-4 text-[14px] text-[#ee5858] sm:px-6"
+                >
+                  {getErrorMessage(updateItem.error) ?? t("updateError")}
+                </p>
+              )}
 
               {/* Rows */}
               <div className="flex flex-col gap-6 px-4 py-6 sm:px-6 md:gap-4">

@@ -456,6 +456,7 @@
     "colSubtotal": "Sub-Total",
     "returnToShop": "Return to Shop",
     "updateCart": "Update Cart",
+    "updateError": "Couldn't update the quantity. Please try again.",
     "cartTotals": "Cart Totals",
     "subtotal": "Sub-total",
     "shipping": "Shipping",
