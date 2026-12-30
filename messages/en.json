@@ -458,19 +458,18 @@
     "colQuantity": "Quantity",
     "colSubtotal": "Sub-Total",
     "returnToShop": "Return to Shop",
-    "updateCart": "Update Cart",
     "updateError": "Couldn't update the quantity. Please try again.",
     "cartTotals": "Cart Totals",
     "subtotal": "Sub-total",
     "shipping": "Shipping",
     "discount": "Discount",
-    "tax": "Tax",
     "total": "Total",
     "free": "Free",
     "checkout": "Proceed to Checkout",
     "couponTitle": "Coupon Code",
     "couponPlaceholder": "Enter coupon code",
-    "applyCoupon": "Apply Coupon"
+    "applyCoupon": "Apply Coupon",
+    "shippingAtCheckout": "Calculated at checkout"
   },
   "checkout": {
     "title": "Checkout",

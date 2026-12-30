@@ -458,19 +458,18 @@
     "colQuantity": "Số lượng",
     "colSubtotal": "Thành tiền",
     "returnToShop": "Tiếp tục mua sắm",
-    "updateCart": "Cập nhật giỏ hàng",
     "updateError": "Không thể cập nhật số lượng. Vui lòng thử lại.",
     "cartTotals": "Tổng giỏ hàng",
     "subtotal": "Tạm tính",
     "shipping": "Phí vận chuyển",
     "discount": "Giảm giá",
-    "tax": "Thuế",
     "total": "Tổng cộng",
     "free": "Miễn phí",
     "checkout": "Tiến hành thanh toán",
     "couponTitle": "Mã giảm giá",
     "couponPlaceholder": "Nhập mã giảm giá",
-    "applyCoupon": "Áp dụng"
+    "applyCoupon": "Áp dụng",
+    "shippingAtCheckout": "Tính khi thanh toán"
   },
   "checkout": {
     "title": "Thanh toán",
