@@ -85,7 +85,7 @@ export default function OrderDetailPage() {
           ]}
         />
 
-        <div className="mt-2 flex items-start gap-18">
+        <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8 xl:gap-18">
           <DashboardSidebar />
 
           {/* Main content */}
@@ -126,9 +126,9 @@ export default function OrderDetailPage() {
 
             {/* Order card + progress + activity */}
             <div className="rounded-[4px] border border-gray-100 bg-white">
-              <div className="flex flex-col gap-6 p-6">
+              <div className="flex flex-col gap-6 p-4 sm:p-6">
                 {/* Order summary */}
-                <div className="flex items-center justify-between rounded-[4px] border border-[#f7e99e] bg-[#fdfae7] px-6 py-5">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#f7e99e] bg-[#fdfae7] p-4 sm:px-6 sm:py-5">
                   <div className="flex flex-col gap-1">
                     <p className="text-[20px] leading-7 font-normal text-gray-900">
                       {order.orderNumber}
@@ -168,7 +168,7 @@ export default function OrderDetailPage() {
                 </span>
               </div>
               {/* Column headers */}
-              <div className="grid grid-cols-[1fr_100px_100px_100px] gap-4 border-b border-gray-100 bg-gray-50 px-6 py-[10px] text-[12px] font-medium text-gray-700 uppercase">
+              <div className="hidden grid-cols-[1fr_100px_100px_100px] gap-4 border-b border-gray-100 bg-gray-50 px-6 py-[10px] text-[12px] font-medium text-gray-700 uppercase md:grid">
                 <span>{tCart("colProducts")}</span>
                 <span>{tCart("colPrice")}</span>
                 <span>{tCart("colQuantity")}</span>
@@ -177,9 +177,9 @@ export default function OrderDetailPage() {
               {order.items.map((item) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-[1fr_100px_100px_100px] items-center gap-4 border-b border-gray-100 px-6 py-4 last:border-b-0"
+                  className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-gray-100 px-4 py-4 last:border-b-0 sm:px-6 md:grid md:grid-cols-[1fr_100px_100px_100px]"
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex w-full min-w-0 items-center gap-4">
                     <div className="h-14 w-14 flex-none rounded-[4px] border border-gray-100 bg-gray-50" />
                     <div className="flex flex-col gap-1">
                       <p className="line-clamp-2 text-[14px] leading-5 text-gray-900">
@@ -198,7 +198,7 @@ export default function OrderDetailPage() {
                   </span>
                 </div>
               ))}
-              <div className="flex flex-col items-end gap-2 px-6 py-4 text-[14px]">
+              <div className="flex flex-col items-end gap-2 px-4 py-4 text-[14px] sm:px-6">
                 <div className="flex gap-8">
                   <span className="text-gray-600">{tCart("subtotal")}</span>
                   <span className="w-32 text-right text-gray-900">
@@ -231,7 +231,7 @@ export default function OrderDetailPage() {
             </div>
 
             {/* Address / Notes */}
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid gap-6 sm:grid-cols-2">
               {/* Delivery Address */}
               <div className="flex flex-col gap-3 rounded-[4px] border border-gray-100 bg-white p-6">
                 <p className="text-[14px] font-medium tracking-wide text-gray-900 uppercase">

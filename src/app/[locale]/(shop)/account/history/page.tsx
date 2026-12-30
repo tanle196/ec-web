@@ -218,7 +218,7 @@ function StarRating({ rating, reviews }: { rating: number; reviews: number }) {
 function ProductCard({ product }: { product: Product }) {
   const t = useTranslations("history");
   return (
-    <div className="flex cursor-pointer flex-col gap-3 rounded-[4px] border border-gray-100 bg-white p-4 transition-shadow hover:shadow-md">
+    <div className="flex cursor-pointer flex-col gap-3 rounded-[4px] border border-gray-100 bg-white p-3 transition-shadow hover:shadow-md sm:p-4">
       {/* Image */}
       <div className="relative">
         {product.badge && (
@@ -247,7 +247,7 @@ function ProductCard({ product }: { product: Product }) {
       </p>
 
       {/* Price */}
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-x-2">
         <span className="text-[16px] font-bold text-gray-900">
           {product.price}
         </span>
@@ -283,8 +283,8 @@ function HistoryToggle({
         }`}
       >
         <span
-          className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${
-            on ? "translate-x-5" : "translate-x-0.5"
+          className={`absolute top-0.5 left-0 h-4 w-4 rounded-full bg-white shadow transition-transform ${
+            on ? "translate-x-5.5" : "translate-x-0.5"
           }`}
         />
       </button>
@@ -310,13 +310,13 @@ export default function BrowsingHistoryPage() {
           ]}
         />
 
-        <div className="mt-2 flex items-start gap-18">
+        <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8 xl:gap-18">
           <DashboardSidebar />
 
           {/* Main content */}
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             {/* Header */}
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <h2 className="text-[20px] font-semibold text-gray-900">
                 {tNav("browsingHistory")}
               </h2>
@@ -335,7 +335,7 @@ export default function BrowsingHistoryPage() {
                 </p>
 
                 {/* Product grid */}
-                <div className="grid grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">
                   {group.products.map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}
