@@ -84,6 +84,12 @@ function AppleIcon() {
   );
 }
 
+/** Page that sent the user here (`?from=`); only paths within this site. */
+function getReturnPath() {
+  const from = new URLSearchParams(window.location.search).get("from");
+  return from && /^\/(?![/\\])/.test(from) ? from : "/";
+}
+
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -98,7 +104,10 @@ export default function LoginPage() {
 
   function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
-    login.mutate({ email, password }, { onSuccess: () => router.push("/") });
+    login.mutate(
+      { email, password },
+      { onSuccess: () => router.push(getReturnPath()) },
+    );
   }
 
   return (

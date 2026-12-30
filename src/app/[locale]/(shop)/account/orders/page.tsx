@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
 import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
+import { OrdersTable } from "@/components/account/orders-table";
 import { Container } from "@/components/commons/container";
 import { useMyOrders } from "@/queries/orders";
 import { useFormatters } from "@/hooks/use-formatters";
@@ -43,7 +44,7 @@ export default function OrderHistoryPage() {
   const tCommon = useTranslations("common");
   const tNav = useTranslations("accountNav");
   const orderStatusLabel = useOrderStatusLabel();
-  const { usd: formatCurrency, dateTime: formatDate } = useFormatters();
+  const { price: formatCurrency, dateTime: formatDate } = useFormatters();
   const [hoveredOrder, setHoveredOrder] = useState<OrderListItemDto | null>(
     null,
   );
@@ -70,7 +71,7 @@ export default function OrderHistoryPage() {
           ]}
         />
 
-        <div className="mt-2 flex items-start gap-18">
+        <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8 xl:gap-18">
           <DashboardSidebar />
 
           {/* Main content */}
@@ -83,75 +84,14 @@ export default function OrderHistoryPage() {
                 </span>
               </div>
 
-              {/* Column headers */}
-              <div className="flex items-center gap-6 border-b border-gray-100 bg-gray-50 px-6 py-[10px] text-[12px] font-medium text-gray-700 uppercase">
-                <span className="w-[124px] flex-none">{t("colOrderId")}</span>
-                <span className="w-[152px] flex-none">{t("colStatus")}</span>
-                <span className="w-[200px] flex-none">{t("colDate")}</span>
-                <span className="flex-1">{t("colTotal")}</span>
-                <span className="w-[116px] flex-none">{t("colAction")}</span>
-              </div>
-
-              {isPending && (
-                <p className="px-6 py-6 text-[14px] text-gray-600">
-                  {t("loadingOrders")}
-                </p>
-              )}
-
-              {!isPending && orders?.data.length === 0 && (
-                <p className="px-6 py-6 text-[14px] text-gray-600">
-                  {t("noOrders")}
-                </p>
-              )}
-
-              {/* Rows */}
-              {orders?.data.map((order) => (
-                <div
-                  key={order.id}
-                  className="group relative flex items-center gap-6 border-b border-gray-100 px-6 py-3 transition-colors last:border-b-0 hover:bg-gray-50"
-                  onMouseEnter={() => setHoveredOrder(order)}
-                  onMouseLeave={() => setHoveredOrder(null)}
-                >
-                  <span className="w-[124px] flex-none text-[14px] font-medium text-gray-900">
-                    {order.orderNumber}
-                  </span>
-                  <span
-                    className={`w-[152px] flex-none text-[14px] font-semibold ${orderStatusColor(order.status)}`}
-                  >
-                    {orderStatusLabel(order.status)}
-                  </span>
-                  <span className="w-[200px] flex-none text-[14px] text-gray-600">
-                    {formatDate(order.createdAt)}
-                  </span>
-                  <span className="flex-1 text-[14px] text-gray-700">
-                    {formatCurrency(order.total)}
-                  </span>
-                  <Link
-                    href={`/account/orders/${order.id}`}
-                    className="flex w-[116px] flex-none items-center gap-2 text-[14px] font-semibold text-secondary-500 no-underline transition-colors hover:text-secondary-600"
-                  >
-                    {t("viewDetails")}
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      aria-hidden
-                    >
-                      <path
-                        d="M2 8h12M10 4l4 4-4 4"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </Link>
-                </div>
-              ))}
+              <OrdersTable
+                orders={orders?.data ?? []}
+                emptyText={isPending ? t("loadingOrders") : t("noOrders")}
+                onHover={setHoveredOrder}
+              />
 
               {/* Pagination */}
-              <div className="flex items-center justify-center gap-2 border-t border-gray-100 py-5">
+              <div className="flex flex-wrap items-center justify-center gap-2 border-t border-gray-100 px-4 py-5">
                 <button
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}

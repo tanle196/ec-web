@@ -88,25 +88,25 @@ function AddressRow({ address }: { address: AddressResponseDto }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="flex items-center gap-4 border-b border-gray-100 px-6 py-3 transition-colors last:border-b-0 hover:bg-gray-50">
-      <span className="w-45 flex-none truncate text-[14px] font-medium text-gray-900">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-gray-100 px-4 py-3 transition-colors last:border-b-0 hover:bg-gray-50 sm:px-6 xl:flex-nowrap">
+      <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-gray-900 xl:w-45 xl:flex-none">
         {address.fullName}
       </span>
-      <span className="min-w-0 flex-1 truncate text-[14px] text-gray-600">
+      <span className="order-1 w-full min-w-0 text-[14px] wrap-break-word text-gray-600 xl:order-none xl:w-auto xl:flex-1 xl:truncate">
         {address.addressLine1}
         {address.addressLine2 ? `, ${address.addressLine2}` : ""},{" "}
         {address.city}, {address.province}, {address.country}
       </span>
-      <span className="w-35 flex-none truncate text-[14px] text-gray-600">
+      <span className="order-1 flex-none truncate text-[14px] text-gray-600 xl:order-none xl:w-35">
         {address.phone}
       </span>
-      <span className="w-22.5 flex-none">
+      <span className="order-1 flex-none xl:order-none xl:w-22.5">
         {address.isDefault ? (
           <span className="rounded-[2px] bg-primary-50 px-2 py-0.5 text-[11px] font-semibold text-primary-500">
             {t("default")}
           </span>
         ) : (
-          <span className="text-[13px] text-gray-400">—</span>
+          <span className="hidden text-[13px] text-gray-400 xl:inline">—</span>
         )}
       </span>
       <div className="flex w-25 flex-none items-center justify-end gap-3">
@@ -155,7 +155,7 @@ export default function AddressPage() {
           ]}
         />
 
-        <div className="mt-2 flex items-start gap-18">
+        <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8 xl:gap-18">
           <DashboardSidebar />
 
           {/* Main content */}
@@ -163,7 +163,7 @@ export default function AddressPage() {
             {/* Addresses */}
             <div className="rounded-[4px] border border-gray-100 bg-white">
               {/* Table heading */}
-              <div className="flex h-13 items-center justify-between border-b border-gray-100 px-6">
+              <div className="flex h-13 items-center justify-between gap-4 border-b border-gray-100 px-4 sm:px-6">
                 <span className="text-[14px] font-medium tracking-wide text-gray-900 uppercase">
                   {t("title")}
                 </span>
@@ -192,7 +192,7 @@ export default function AddressPage() {
               </div>
 
               {/* Column headers */}
-              <div className="flex items-center gap-4 border-b border-gray-100 bg-gray-50 px-6 py-2.5 text-[12px] font-medium text-gray-700 uppercase">
+              <div className="hidden items-center gap-4 border-b border-gray-100 bg-gray-50 px-6 py-2.5 text-[12px] font-medium text-gray-700 uppercase xl:flex">
                 <span className="w-45 flex-none">{t("colName")}</span>
                 <span className="flex-1">{t("colAddress")}</span>
                 <span className="w-35 flex-none">{t("colPhone")}</span>

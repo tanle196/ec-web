@@ -66,7 +66,7 @@ function SpecCell({
   product: ProductResponseDto | null;
 }) {
   const t = useTranslations("compare");
-  const { usd } = useFormatters();
+  const { price: formatPrice } = useFormatters();
   if (!product) {
     return <span className="text-[#77878f]">—</span>;
   }
@@ -79,7 +79,7 @@ function SpecCell({
       const price = product.variants[0]?.price ?? product.basePrice;
       return (
         <span className="text-[16px] font-semibold text-[#2da5f3]">
-          {usd(price / 100)}
+          {formatPrice(price)}
         </span>
       );
     }

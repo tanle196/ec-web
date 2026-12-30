@@ -189,7 +189,10 @@
       "phone": "Phone number is required",
       "addressLine1": "Address is required",
       "city": "City is required",
-      "province": "Province/State is required"
+      "province": "Province/State is required",
+      "tooLong": "Use at most {max} characters",
+      "phoneInvalid": "Enter a valid Vietnamese phone number (e.g. 0901234567)",
+      "postalCode": "Postal code must be 5–6 digits"
     }
   },
   "orderPayment": {
@@ -455,60 +458,67 @@
     "colQuantity": "Quantity",
     "colSubtotal": "Sub-Total",
     "returnToShop": "Return to Shop",
-    "updateCart": "Update Cart",
     "updateError": "Couldn't update the quantity. Please try again.",
     "cartTotals": "Cart Totals",
     "subtotal": "Sub-total",
     "shipping": "Shipping",
     "discount": "Discount",
-    "tax": "Tax",
     "total": "Total",
     "free": "Free",
     "checkout": "Proceed to Checkout",
     "couponTitle": "Coupon Code",
     "couponPlaceholder": "Enter coupon code",
-    "applyCoupon": "Apply Coupon"
+    "applyCoupon": "Apply Coupon",
+    "shippingAtCheckout": "Calculated at checkout",
+    "couponChecking": "Checking...",
+    "couponSaved": "{amount} off",
+    "couponFreeShipping": "Free shipping",
+    "couponRemove": "Remove",
+    "couponError": "Couldn't check the code. Please try again.",
+    "couponLogin": "Sign in at checkout to use a coupon code."
   },
   "checkout": {
     "title": "Checkout",
-    "optional": "(Optional)",
     "default": "Default",
-    "phone": "Phone: {phone}",
-    "change": "Change",
     "loadingAddresses": "Loading addresses...",
-    "selectAddress": "Select a shipping address",
-    "selectAddressTitle": "Select Shipping Address",
-    "noAddresses": "You haven't added any address yet.",
     "addAddress": "Add Address",
     "successTitle": "Your order is successfully placed",
     "successText": "Thank you for shopping with Clicon. We'll send you an update as soon as your order ships.",
     "paymentWarning": "We couldn't process your payment automatically ({error}). You can retry payment from your order page.",
-    "goToDashboard": "Go to Dashboard",
     "viewOrder": "View Order",
-    "billingInfo": "Billing Information",
-    "userName": "User name",
-    "firstName": "First name",
-    "lastName": "Last name",
-    "company": "Company Name",
-    "email": "Email",
-    "phoneNumber": "Phone Number",
-    "shippingAddress": "Shipping Address",
+    "shippingAddress": "Delivery Details",
     "paymentOption": "Payment Option",
-    "additionalInfo": "Additional Information",
     "orderNotes": "Order Notes",
     "notesPlaceholder": "Notes about your order, e.g. special notes for delivery",
     "orderSummary": "Order Summary",
-    "qtyTimes": "{qty} x",
     "redirecting": "Redirecting to payment...",
     "processing": "Processing...",
     "placeOrder": "Place Order",
     "errors": {
-      "firstName": "First name is required",
-      "lastName": "Last name is required",
-      "email": "Enter a valid email",
-      "phone": "Phone number is required",
-      "address": "Please select a shipping address."
-    }
+      "address": "Please enter and save a delivery address.",
+      "note": "Notes can be at most {max} characters",
+      "stock": "Some items don't have enough stock. Please update your cart."
+    },
+    "edit": "Edit",
+    "addressesError": "Couldn't load your addresses.",
+    "newAddressHint": "You have no saved address yet. Enter the recipient's details to continue.",
+    "continueShopping": "Continue Shopping",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "editCart": "Edit cart",
+    "sku": "SKU: {sku}",
+    "quantity": "Qty: {qty}",
+    "outOfStock": "Out of stock",
+    "onlyLeft": "Only {stock} left",
+    "shippingNeedsAddress": "Address needed",
+    "calculating": "Calculating...",
+    "shippingError": "Couldn't calculate shipping.",
+    "retry": "Try again",
+    "loginTitle": "Sign in to place your order",
+    "loginText": "Your cart will be kept after you sign in.",
+    "login": "Sign In",
+    "cartError": "Couldn't load your cart.",
+    "orderNumber": "Order number",
+    "orderDate": "Order date"
   },
   "checkoutResult": {
     "successTitle": "Payment received",
@@ -622,8 +632,13 @@
       "delivered": "Order has been delivered. Thank you for shopping with us!",
       "cancelled": "Order has been cancelled.",
       "partially_refunded": "Order has been partially refunded.",
-      "refunded": "Order has been refunded."
-    }
+      "refunded": "Order has been refunded.",
+      "delivery_failed": "Delivery failed. The carrier will try again or return the parcel.",
+      "returned_to_sender": "Order could not be delivered and was returned to our warehouse.",
+      "completed": "Order is complete."
+    },
+    "activityLoading": "Loading activity...",
+    "activityError": "Couldn't load the order activity."
   },
   "trackOrder": {
     "title": "Track Order",
@@ -634,17 +649,8 @@
     "orderIdHint": "The order ID we sent to your email address.",
     "billingEmail": "Billing Email",
     "emailPlaceholder": "Email address",
-    "expectedArrival": "Order expected arrival",
     "notFound": "Order not found",
-    "back": "Back to Track Order",
-    "activity": {
-      "delivered": "Your order has been delivered. Thank you for shopping!",
-      "pickedUp": "Our delivery man has picked up your order for delivery.",
-      "lastMileHub": "Your order has reached the last mile hub.",
-      "onTheWay": "Your order is on the way to the last mile hub.",
-      "verified": "Your order is successfully verified.",
-      "confirmed": "Your order has been confirmed."
-    }
+    "back": "Back to Track Order"
   },
   "pdp": {
     "starRating": "{rating} Star Rating",
@@ -784,11 +790,11 @@
     "turnOff": "Turn Browsing History off",
     "turnOn": "Turn Browsing History on",
     "loadMore": "Load More",
-    "badge": {
-      "sale": "sale",
-      "hot": "hot",
-      "new": "new"
-    }
+    "switchLabel": "Save browsing history",
+    "paused": "Browsing history is off. Products you view will not be saved.",
+    "empty": "You haven't viewed any products on this device yet.",
+    "browse": "Browse products",
+    "loadError": "We couldn't load some of the products you viewed. Please try again later."
   },
   "about": {
     "title": "About Us",

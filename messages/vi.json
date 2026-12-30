@@ -189,7 +189,10 @@
       "phone": "Vui lòng nhập số điện thoại",
       "addressLine1": "Vui lòng nhập địa chỉ",
       "city": "Vui lòng nhập quận/huyện",
-      "province": "Vui lòng nhập tỉnh/thành phố"
+      "province": "Vui lòng nhập tỉnh/thành phố",
+      "tooLong": "Tối đa {max} ký tự",
+      "phoneInvalid": "Số điện thoại không hợp lệ (VD: 0901234567)",
+      "postalCode": "Mã bưu chính gồm 5–6 chữ số"
     }
   },
   "orderPayment": {
@@ -455,60 +458,67 @@
     "colQuantity": "Số lượng",
     "colSubtotal": "Thành tiền",
     "returnToShop": "Tiếp tục mua sắm",
-    "updateCart": "Cập nhật giỏ hàng",
     "updateError": "Không thể cập nhật số lượng. Vui lòng thử lại.",
     "cartTotals": "Tổng giỏ hàng",
     "subtotal": "Tạm tính",
     "shipping": "Phí vận chuyển",
     "discount": "Giảm giá",
-    "tax": "Thuế",
     "total": "Tổng cộng",
     "free": "Miễn phí",
     "checkout": "Tiến hành thanh toán",
     "couponTitle": "Mã giảm giá",
     "couponPlaceholder": "Nhập mã giảm giá",
-    "applyCoupon": "Áp dụng"
+    "applyCoupon": "Áp dụng",
+    "shippingAtCheckout": "Tính khi thanh toán",
+    "couponChecking": "Đang kiểm tra...",
+    "couponSaved": "Đã giảm {amount}",
+    "couponFreeShipping": "Miễn phí vận chuyển",
+    "couponRemove": "Bỏ mã",
+    "couponError": "Không kiểm tra được mã. Vui lòng thử lại.",
+    "couponLogin": "Đăng nhập khi thanh toán để dùng mã giảm giá."
   },
   "checkout": {
     "title": "Thanh toán",
-    "optional": "(Không bắt buộc)",
     "default": "Mặc định",
-    "phone": "SĐT: {phone}",
-    "change": "Thay đổi",
     "loadingAddresses": "Đang tải địa chỉ...",
-    "selectAddress": "Chọn địa chỉ giao hàng",
-    "selectAddressTitle": "Chọn địa chỉ giao hàng",
-    "noAddresses": "Bạn chưa thêm địa chỉ nào.",
     "addAddress": "Thêm địa chỉ",
     "successTitle": "Đặt hàng thành công",
     "successText": "Cảm ơn bạn đã mua sắm tại Clicon. Chúng tôi sẽ thông báo ngay khi đơn hàng được giao đi.",
     "paymentWarning": "Không thể tự động xử lý thanh toán ({error}). Bạn có thể thanh toán lại từ trang đơn hàng.",
-    "goToDashboard": "Về trang tổng quan",
     "viewOrder": "Xem đơn hàng",
-    "billingInfo": "Thông tin thanh toán",
-    "userName": "Họ tên",
-    "firstName": "Tên",
-    "lastName": "Họ",
-    "company": "Tên công ty",
-    "email": "Email",
-    "phoneNumber": "Số điện thoại",
-    "shippingAddress": "Địa chỉ giao hàng",
+    "shippingAddress": "Thông tin nhận hàng",
     "paymentOption": "Phương thức thanh toán",
-    "additionalInfo": "Thông tin bổ sung",
     "orderNotes": "Ghi chú đơn hàng",
     "notesPlaceholder": "Ghi chú cho đơn hàng, ví dụ: lưu ý khi giao hàng",
-    "orderSummary": "Tóm tắt đơn hàng",
-    "qtyTimes": "{qty} x",
+    "orderSummary": "Đơn hàng",
     "redirecting": "Đang chuyển đến trang thanh toán...",
     "processing": "Đang xử lý...",
     "placeOrder": "Đặt hàng",
     "errors": {
-      "firstName": "Vui lòng nhập tên",
-      "lastName": "Vui lòng nhập họ",
-      "email": "Email không hợp lệ",
-      "phone": "Vui lòng nhập số điện thoại",
-      "address": "Vui lòng chọn địa chỉ giao hàng."
-    }
+      "address": "Vui lòng nhập và lưu địa chỉ giao hàng.",
+      "note": "Ghi chú tối đa {max} ký tự",
+      "stock": "Một số sản phẩm không đủ hàng. Vui lòng cập nhật giỏ hàng."
+    },
+    "edit": "Sửa",
+    "addressesError": "Không tải được địa chỉ giao hàng.",
+    "newAddressHint": "Bạn chưa có địa chỉ nào. Nhập thông tin người nhận để tiếp tục.",
+    "continueShopping": "Tiếp tục mua sắm",
+    "itemCount": "{count} sản phẩm",
+    "editCart": "Sửa giỏ hàng",
+    "sku": "SKU: {sku}",
+    "quantity": "SL: {qty}",
+    "outOfStock": "Sản phẩm đã hết hàng",
+    "onlyLeft": "Chỉ còn {stock} sản phẩm",
+    "shippingNeedsAddress": "Cần địa chỉ",
+    "calculating": "Đang tính...",
+    "shippingError": "Không tính được phí vận chuyển.",
+    "retry": "Thử lại",
+    "loginTitle": "Đăng nhập để đặt hàng",
+    "loginText": "Giỏ hàng của bạn sẽ được giữ nguyên sau khi đăng nhập.",
+    "login": "Đăng nhập",
+    "cartError": "Không tải được giỏ hàng.",
+    "orderNumber": "Mã đơn hàng",
+    "orderDate": "Ngày đặt"
   },
   "checkoutResult": {
     "successTitle": "Đã nhận thanh toán",
@@ -622,8 +632,13 @@
       "delivered": "Đơn hàng đã được giao. Cảm ơn bạn đã mua sắm!",
       "cancelled": "Đơn hàng đã bị hủy.",
       "partially_refunded": "Đơn hàng đã được hoàn tiền một phần.",
-      "refunded": "Đơn hàng đã được hoàn tiền."
-    }
+      "refunded": "Đơn hàng đã được hoàn tiền.",
+      "delivery_failed": "Giao hàng không thành công. Đơn vị vận chuyển sẽ giao lại hoặc trả hàng về kho.",
+      "returned_to_sender": "Đơn hàng không giao được và đã trả về kho.",
+      "completed": "Đơn hàng đã hoàn tất."
+    },
+    "activityLoading": "Đang tải hoạt động...",
+    "activityError": "Không tải được hoạt động đơn hàng."
   },
   "trackOrder": {
     "title": "Theo dõi đơn hàng",
@@ -634,17 +649,8 @@
     "orderIdHint": "Mã đơn hàng chúng tôi đã gửi tới email của bạn.",
     "billingEmail": "Email thanh toán",
     "emailPlaceholder": "Địa chỉ email",
-    "expectedArrival": "Dự kiến giao hàng",
     "notFound": "Không tìm thấy đơn hàng",
-    "back": "Quay lại theo dõi đơn hàng",
-    "activity": {
-      "delivered": "Đơn hàng đã được giao. Cảm ơn bạn đã mua sắm!",
-      "pickedUp": "Nhân viên giao hàng đã lấy đơn hàng của bạn.",
-      "lastMileHub": "Đơn hàng đã đến kho giao hàng cuối.",
-      "onTheWay": "Đơn hàng đang được chuyển đến kho giao hàng cuối.",
-      "verified": "Đơn hàng đã được xác minh thành công.",
-      "confirmed": "Đơn hàng đã được xác nhận."
-    }
+    "back": "Quay lại theo dõi đơn hàng"
   },
   "pdp": {
     "starRating": "{rating} sao",
@@ -784,11 +790,11 @@
     "turnOff": "Tắt lịch sử xem",
     "turnOn": "Bật lịch sử xem",
     "loadMore": "Xem thêm",
-    "badge": {
-      "sale": "giảm giá",
-      "hot": "hot",
-      "new": "mới"
-    }
+    "switchLabel": "Lưu lịch sử xem",
+    "paused": "Lịch sử xem đang tắt. Sản phẩm bạn xem sẽ không được lưu lại.",
+    "empty": "Bạn chưa xem sản phẩm nào trên thiết bị này.",
+    "browse": "Khám phá sản phẩm",
+    "loadError": "Không tải được một số sản phẩm đã xem. Vui lòng thử lại sau."
   },
   "about": {
     "title": "Về chúng tôi",

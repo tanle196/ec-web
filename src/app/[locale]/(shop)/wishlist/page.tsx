@@ -12,16 +12,10 @@ import type { ProductResponseDto } from "@/api/main";
 import { Container } from "@/components/commons/container";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
 import { useTranslations } from "next-intl";
-import { useFormatters } from "@/hooks/use-formatters";
+import { useFormatPrice } from "@/hooks/use-formatters";
 
 function getStockInfo(product: ProductResponseDto) {
   return product.variants.reduce((s, v) => s + v.stock, 0) > 0;
-}
-
-/** Wishlist amounts are in cents. */
-function useFormatUSD() {
-  const { usd } = useFormatters();
-  return (cents: number) => usd(cents / 100);
 }
 
 function AddToCartBtn({ product }: { product: ProductResponseDto }) {
@@ -97,7 +91,7 @@ function WishlistRow({
   onRemove: () => void;
 }) {
   const t = useTranslations("wishlist");
-  const formatPrice = useFormatUSD();
+  const formatPrice = useFormatPrice();
   const inStock = getStockInfo(product);
   const firstVariant = product.variants[0];
   const primaryImg =

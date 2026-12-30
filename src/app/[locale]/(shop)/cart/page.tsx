@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { ProductImage } from "@/components/commons/product-image";
 import { useCart, useUpdateCartItem, useRemoveCartItem } from "@/queries/cart";
@@ -11,14 +10,11 @@ import { useGuestCart } from "@/hooks/use-guest-cart";
 import { Container } from "@/components/commons/container";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
 import { useTranslations } from "next-intl";
-import { useFormatters } from "@/hooks/use-formatters";
+import { CouponForm } from "@/components/checkout/coupon-form";
+import { useCoupon } from "@/queries/discounts";
+import { TotalRow } from "@/components/checkout/order-lines";
+import { useFormatPrice } from "@/hooks/use-formatters";
 import { cn } from "@/lib/utils";
-
-/** Cart amounts are in cents. */
-function useFormatUSD() {
-  const { usd } = useFormatters();
-  return (cents: number) => usd(cents / 100);
-}
 
 /** Shared by the header and the rows so their columns always line up. */
 const CART_GRID =
@@ -95,7 +91,7 @@ function CartRow({
   onRemove: (id: string) => void;
 }) {
   const t = useTranslations("cart");
-  const formatUSD = useFormatUSD();
+  const formatPrice = useFormatPrice();
   const subtotal = item.price * item.qty;
   return (
     <div
@@ -140,7 +136,7 @@ function CartRow({
             {item.name}
           </p>
           <p className="mt-1 text-gray-700 md:hidden">
-            {formatUSD(item.price)}
+            {formatPrice(item.price)}
           </p>
         </div>
       </div>
@@ -148,7 +144,7 @@ function CartRow({
       {/* Price */}
       <div className="hidden md:block">
         <span className="text-[14px] leading-5 text-gray-700">
-          {formatUSD(item.price)}
+          {formatPrice(item.price)}
         </span>
       </div>
 
@@ -164,7 +160,7 @@ function CartRow({
       {/* Sub-total */}
       <div>
         <span className="text-[14px] font-medium text-[#191c1f]">
-          {formatUSD(subtotal)}
+          {formatPrice(subtotal)}
         </span>
       </div>
     </div>
@@ -172,15 +168,17 @@ function CartRow({
 }
 
 export default function CartPage() {
-  const [coupon, setCoupon] = useState("");
   const t = useTranslations("cart");
   const tCommon = useTranslations("common");
-  const formatUSD = useFormatUSD();
+  const formatPrice = useFormatPrice();
 
   const { isLoggedIn } = useAuth();
   const { data: cart, isLoading: isCartLoading } = useCart({
     enabled: isLoggedIn,
   });
+  // Codes are checked per customer, so guests enter theirs after login
+  const coupon = useCoupon(isLoggedIn ? cart : undefined);
+  const discountAmount = coupon.discount?.discountAmount ?? 0;
   const updateItem = useUpdateCartItem();
   const removeItem = useRemoveCartItem();
   const guestCart = useGuestCart();
@@ -201,10 +199,6 @@ export default function CartPage() {
       }));
 
   const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
-  const shipping = subtotal > 0 && subtotal < 5000 ? 999 : 0;
-  const discount = 0;
-  const tax = Math.round(subtotal * 0.1);
-  const total = subtotal + shipping - discount + tax;
 
   function handleUpdateQty(itemId: string, quantity: number) {
     if (isLoggedIn) {
@@ -353,9 +347,6 @@ export default function CartPage() {
                   </svg>
                   {t("returnToShop")}
                 </Link>
-                <button className="h-12 cursor-pointer rounded-xs border-2 border-[#2da5f3] bg-transparent px-6 text-[14px] font-bold tracking-wide text-[#2da5f3] uppercase transition-colors hover:bg-[#2da5f3] hover:text-white">
-                  {t("updateCart")}
-                </button>
               </div>
             </div>
 
@@ -369,44 +360,30 @@ export default function CartPage() {
                   </h2>
                 </div>
                 <div className="flex flex-col gap-4 px-6 py-6">
-                  <div className="flex flex-col gap-3 text-[14px] leading-5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#5f6c72]">{t("subtotal")}</span>
-                      <span className="font-medium text-[#191c1f]">
-                        {formatUSD(subtotal)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#5f6c72]">{t("shipping")}</span>
-                      <span className="font-medium text-[#191c1f]">
-                        {shipping === 0 ? t("free") : formatUSD(shipping)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#5f6c72]">{t("discount")}</span>
-                      <span className="font-medium text-[#191c1f]">
-                        {formatUSD(discount)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#5f6c72]">{t("tax")}</span>
-                      <span className="font-medium text-[#191c1f]">
-                        {formatUSD(tax)}
-                      </span>
-                    </div>
-                  </div>
-
+                  <TotalRow label={t("subtotal")}>
+                    {formatPrice(subtotal)}
+                  </TotalRow>
+                  <TotalRow label={t("shipping")}>
+                    {coupon.discount?.freeShipping
+                      ? t("free")
+                      : t("shippingAtCheckout")}
+                  </TotalRow>
+                  {discountAmount > 0 && (
+                    <TotalRow label={t("discount")}>
+                      -{formatPrice(discountAmount)}
+                    </TotalRow>
+                  )}
                   <div className="border-t border-[#e4e7e9]" />
-
-                  <div className="flex items-center justify-between text-[16px] leading-6">
-                    <span className="text-[#191c1f]">{t("total")}</span>
-                    <span className="font-semibold text-[#191c1f]">
-                      {formatUSD(total)}
-                    </span>
-                  </div>
+                  <TotalRow label={t("total")} strong>
+                    {formatPrice(subtotal - discountAmount)}
+                  </TotalRow>
 
                   <Link
-                    href={isLoggedIn ? "/checkout" : "/login"}
+                    href={
+                      isLoggedIn
+                        ? "/checkout"
+                        : { pathname: "/login", query: { from: "/checkout" } }
+                    }
                     className="flex h-14 items-center justify-center gap-3 rounded-[3px] bg-[#fa8232] text-[16px] font-bold tracking-wide text-white uppercase no-underline transition-opacity hover:opacity-90"
                   >
                     {t("checkout")}
@@ -434,17 +411,14 @@ export default function CartPage() {
                     {t("couponTitle")}
                   </h2>
                 </div>
-                <div className="flex flex-col gap-4 px-6 py-6">
-                  <input
-                    type="text"
-                    value={coupon}
-                    onChange={(e) => setCoupon(e.target.value)}
-                    placeholder={t("couponPlaceholder")}
-                    className="h-11 w-full rounded-xs border border-[#e4e7e9] px-4 text-[14px] text-[#191c1f] transition-colors outline-none placeholder:text-[#77878f] focus:border-[#2da5f3]"
-                  />
-                  <button className="h-12 cursor-pointer rounded-xs border-0 bg-[#2da5f3] text-[14px] font-bold tracking-wide text-white uppercase transition-opacity hover:opacity-90">
-                    {t("applyCoupon")}
-                  </button>
+                <div className="px-6 py-6">
+                  {isLoggedIn ? (
+                    <CouponForm coupon={coupon} />
+                  ) : (
+                    <p className="text-[14px] leading-5 text-gray-600">
+                      {t("couponLogin")}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
