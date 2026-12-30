@@ -74,6 +74,8 @@ jobs:
       # Vercel target: main -> production, develop -> preview (staging)
       VERCEL_ENV: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
       PROD_FLAG: ${{ github.ref_name == 'main' && '--prod' || '' }}
+      # Vercel only accepts a git branch for the preview target
+      BRANCH_FLAG: ${{ github.ref_name != 'main' && format('--git-branch={0}', github.ref_name) || '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -94,7 +96,7 @@ jobs:
 
       # Pulls project settings + env vars (NEXT_PUBLIC_*) of the target Vercel environment
       - name: Pull Vercel environment
-        run: vercel pull --yes --environment="$VERCEL_ENV" --git-branch="${{ github.ref_name }}" --token="$VERCEL_TOKEN"
+        run: vercel pull --yes --environment="$VERCEL_ENV" $BRANCH_FLAG --token="$VERCEL_TOKEN"
 
       - name: Build
         run: vercel build $PROD_FLAG --token="$VERCEL_TOKEN"
