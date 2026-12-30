@@ -189,7 +189,10 @@
       "phone": "Phone number is required",
       "addressLine1": "Address is required",
       "city": "City is required",
-      "province": "Province/State is required"
+      "province": "Province/State is required",
+      "tooLong": "Use at most {max} characters",
+      "phoneInvalid": "Enter a valid Vietnamese phone number (e.g. 0901234567)",
+      "postalCode": "Postal code must be 5–6 digits"
     }
   },
   "orderPayment": {

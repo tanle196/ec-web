@@ -189,7 +189,10 @@
       "phone": "Vui lòng nhập số điện thoại",
       "addressLine1": "Vui lòng nhập địa chỉ",
       "city": "Vui lòng nhập quận/huyện",
-      "province": "Vui lòng nhập tỉnh/thành phố"
+      "province": "Vui lòng nhập tỉnh/thành phố",
+      "tooLong": "Tối đa {max} ký tự",
+      "phoneInvalid": "Số điện thoại không hợp lệ (VD: 0901234567)",
+      "postalCode": "Mã bưu chính gồm 5–6 chữ số"
     }
   },
   "orderPayment": {
