@@ -11,12 +11,17 @@ import { Container } from "@/components/commons/container";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
 import { useTranslations } from "next-intl";
 import { useFormatters } from "@/hooks/use-formatters";
+import { cn } from "@/lib/utils";
 
 /** Cart amounts are in cents. */
 function useFormatUSD() {
   const { usd } = useFormatters();
   return (cents: number) => usd(cents / 100);
 }
+
+/** Shared by the header and the rows so their columns always line up. */
+const CART_GRID =
+  "md:grid md:grid-cols-[minmax(0,1fr)_96px_148px_120px] md:items-center md:gap-x-6";
 
 function QtyStepper({
   value,
@@ -83,12 +88,14 @@ function CartRow({
   const formatUSD = useFormatUSD();
   const subtotal = item.price * item.qty;
   return (
-    <div className="flex items-center gap-6">
+    <div
+      className={cn(
+        "flex flex-wrap items-center justify-between gap-y-4",
+        CART_GRID,
+      )}
+    >
       {/* Remove + image + name */}
-      <div
-        className="flex min-w-0 items-center gap-3"
-        style={{ width: 380, flexShrink: 0 }}
-      >
+      <div className="flex w-full min-w-0 items-center gap-3">
         <button
           onClick={() => onRemove(item.lineId)}
           className="flex h-6 w-6 flex-none cursor-pointer items-center justify-center border-0 bg-transparent text-[#adb7bc] transition-colors hover:text-[#ee5858]"
@@ -118,20 +125,25 @@ function CartRow({
             className="h-full w-full object-cover"
           />
         </div>
-        <p className="line-clamp-3 min-w-0 text-[14px] leading-5 text-[#191c1f]">
-          {item.name}
-        </p>
+        <div className="min-w-0 text-[14px] leading-5">
+          <p className="line-clamp-3 wrap-break-word text-[#191c1f]">
+            {item.name}
+          </p>
+          <p className="mt-1 text-gray-700 md:hidden">
+            {formatUSD(item.price)}
+          </p>
+        </div>
       </div>
 
       {/* Price */}
-      <div className="flex-none" style={{ width: 88 }}>
+      <div className="hidden md:block">
         <span className="text-[14px] leading-5 text-gray-700">
           {formatUSD(item.price)}
         </span>
       </div>
 
       {/* Quantity */}
-      <div className="flex-none pr-6" style={{ width: 172 }}>
+      <div>
         <QtyStepper
           value={item.qty}
           onChange={(v) => onUpdateQty(item.lineId, v)}
@@ -139,7 +151,7 @@ function CartRow({
       </div>
 
       {/* Sub-total */}
-      <div className="flex-none" style={{ width: 112 }}>
+      <div>
         <span className="text-[14px] font-medium text-[#191c1f]">
           {formatUSD(subtotal)}
         </span>
@@ -254,7 +266,7 @@ export default function CartPage() {
             </div>
           </div>
         ) : (
-          <div className="flex items-start gap-6">
+          <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
             {/* Left: Cart table */}
             <div className="min-w-0 flex-1 rounded-[4px] border border-[#e4e7e9]">
               {/* Heading */}
@@ -265,35 +277,28 @@ export default function CartPage() {
               </div>
 
               {/* Column headers */}
-              <div className="flex items-center gap-6 border-b border-[#e4e7e9] bg-[#f2f4f5] px-6 py-2.5">
-                <p
-                  className="text-[12px] font-medium tracking-wide text-gray-700 uppercase"
-                  style={{ width: 380, flexShrink: 0 }}
-                >
+              <div
+                className={cn(
+                  "hidden border-b border-[#e4e7e9] bg-[#f2f4f5] px-6 py-2.5",
+                  CART_GRID,
+                )}
+              >
+                <p className="text-[12px] font-medium tracking-wide text-gray-700 uppercase">
                   {t("colProducts")}
                 </p>
-                <p
-                  className="flex-none text-[12px] font-medium tracking-wide text-gray-700 uppercase"
-                  style={{ width: 88 }}
-                >
+                <p className="text-[12px] font-medium tracking-wide text-gray-700 uppercase">
                   {t("colPrice")}
                 </p>
-                <p
-                  className="flex-none text-[12px] font-medium tracking-wide text-gray-700 uppercase"
-                  style={{ width: 172 }}
-                >
+                <p className="text-[12px] font-medium tracking-wide text-gray-700 uppercase">
                   {t("colQuantity")}
                 </p>
-                <p
-                  className="flex-none text-[12px] font-medium tracking-wide text-gray-700 uppercase"
-                  style={{ width: 112 }}
-                >
+                <p className="text-[12px] font-medium tracking-wide text-gray-700 uppercase">
                   {t("colSubtotal")}
                 </p>
               </div>
 
               {/* Rows */}
-              <div className="flex flex-col gap-4 px-6 py-6">
+              <div className="flex flex-col gap-6 px-4 py-6 sm:px-6 md:gap-4">
                 {items.map((item) => (
                   <CartRow
                     key={item.lineId}
@@ -307,10 +312,10 @@ export default function CartPage() {
               <div className="border-t border-[#e4e7e9]" />
 
               {/* Footer buttons */}
-              <div className="flex items-center justify-between px-6 py-6">
+              <div className="flex flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <Link
                   href="/search"
-                  className="flex h-12 items-center gap-2 rounded-xs border-2 border-[#2da5f3] px-6 text-[14px] font-bold tracking-wide text-[#2da5f3] uppercase no-underline transition-colors hover:bg-[#2da5f3] hover:text-white"
+                  className="flex h-12 items-center justify-center gap-2 rounded-xs border-2 border-[#2da5f3] px-6 text-[14px] font-bold tracking-wide text-[#2da5f3] uppercase no-underline transition-colors hover:bg-[#2da5f3] hover:text-white"
                 >
                   <svg
                     width="18"
@@ -334,10 +339,7 @@ export default function CartPage() {
             </div>
 
             {/* Right: Card Totals + Coupon */}
-            <div
-              className="flex flex-none flex-col gap-4"
-              style={{ width: 424 }}
-            >
+            <div className="flex w-full flex-none flex-col gap-4 xl:w-106">
               {/* Card Totals */}
               <div className="overflow-hidden rounded-[4px] border border-[#e4e7e9]">
                 <div className="border-b border-[#e4e7e9] px-6 py-5">
