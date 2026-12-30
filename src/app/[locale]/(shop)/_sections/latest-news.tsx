@@ -3,13 +3,10 @@ import { ArrowRight, User, Calendar, MessageCircle } from "lucide-react";
 import { Container } from "@/components/commons/container";
 import { useTranslations } from "next-intl";
 
-/* ── Figma assets (expire 7 days) ─────────────────────────────────── */
-const IMG_WATCH =
-  "https://www.figma.com/api/mcp/asset/dd219d4e-dba2-4ec8-b238-2a12e0d94f08";
-const IMG_PCB =
-  "https://www.figma.com/api/mcp/asset/8907aa3f-8981-47b0-a00d-5ae140f26b75";
-const IMG_PHONE =
-  "https://www.figma.com/api/mcp/asset/12ad13b1-251a-4360-9219-2839a76eaa7c";
+/* Placeholder images, see public/images/CREDITS.md */
+const IMG_WATCH = "/images/smartwatch.webp";
+const IMG_PCB = "/images/circuit-board.webp";
+const IMG_PHONE = "/images/iphone.webp";
 
 interface BlogPost {
   img: string;

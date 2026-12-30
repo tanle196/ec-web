@@ -4,17 +4,12 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/commons/container";
 import { useTranslations } from "next-intl";
 
-/* Partner logos (Figma assets, expire 7 days) */
-const IMG_GOOGLE =
-  "https://www.figma.com/api/mcp/asset/32ec5a48-ca7d-48be-b93f-b0748ccfc5d9";
-const IMG_AMAZON =
-  "https://www.figma.com/api/mcp/asset/6da48f9d-a9cd-4b12-8ddc-b5e76af099fd";
-const IMG_PHILIPS =
-  "https://www.figma.com/api/mcp/asset/ee185225-9607-4f79-9d3c-aa46c52dd0a9";
-const IMG_TOSHIBA =
-  "https://www.figma.com/api/mcp/asset/55d8b357-37e7-4d59-a2a3-639212a264d5";
-const IMG_SAMSUNG =
-  "https://www.figma.com/api/mcp/asset/d7a17fd5-c5db-4440-9fe3-226d1c5594de";
+/* Partner logos */
+const IMG_GOOGLE = "/images/logo-google.svg";
+const IMG_AMAZON = "/images/logo-amazon.svg";
+const IMG_PHILIPS = "/images/logo-philips.svg";
+const IMG_TOSHIBA = "/images/logo-toshiba.svg";
+const IMG_SAMSUNG = "/images/logo-samsung.svg";
 
 const LOGOS = [
   { src: IMG_GOOGLE, alt: "Google" },
@@ -57,17 +52,17 @@ export function NewsletterSection() {
         {/* Partner logos */}
         <div className="flex flex-col items-center gap-0">
           <div className="h-px w-[424px] bg-white/20" aria-hidden />
-          <div className="flex items-center gap-12 pt-0 opacity-60">
+          <div className="flex items-center gap-4 pt-6">
             {LOGOS.map(({ src, alt }) => (
               <div
                 key={alt}
-                className="flex h-18 w-18 items-center justify-center"
+                className="flex h-10 w-24 items-center justify-center"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={src}
                   alt={alt}
-                  className="h-full w-full object-contain"
+                  className="h-full w-full rounded-sm bg-white object-contain px-3 py-2"
                 />
               </div>
             ))}

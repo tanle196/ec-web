@@ -3,25 +3,16 @@ import { ArrowRight, Heart, ShoppingCart, Eye } from "lucide-react";
 import { Container } from "@/components/commons/container";
 import { useTranslations } from "next-intl";
 
-/* ── Figma assets (expire 7 days) ─────────────────────────────────── */
-const IMG_XBOX =
-  "https://www.figma.com/api/mcp/asset/8ad7dc3a-15b0-4e90-a0c4-1c70c97afb2f";
-const IMG_SONY_CAM =
-  "https://www.figma.com/api/mcp/asset/9e7842ea-56df-4c29-8576-69c0bd2d9e9d";
-const IMG_JBL =
-  "https://www.figma.com/api/mcp/asset/9fd27f97-fe3c-4a75-84ee-40b6af902e62";
-const IMG_TV =
-  "https://www.figma.com/api/mcp/asset/c2dd1d81-40a3-4593-b824-9f7d9b8b264e";
-const IMG_CARB =
-  "https://www.figma.com/api/mcp/asset/55e51f60-0bd8-4c34-ae51-0799a1f36c8d";
-const IMG_PHONE =
-  "https://www.figma.com/api/mcp/asset/8ea1f04e-32ec-4edf-a831-92e22b34d9a5";
-const IMG_WASHER =
-  "https://www.figma.com/api/mcp/asset/5fb3c2c7-ff54-4de3-a41d-4635d2a0a90a";
-const IMG_BOSE =
-  "https://www.figma.com/api/mcp/asset/4d3018bd-b1b1-4224-8e28-57e2af95f1f3";
-const IMG_DELL =
-  "https://www.figma.com/api/mcp/asset/dfec408f-5d9d-4d5b-80db-6e18cbf923e7";
+/* Placeholder images, see public/images/CREDITS.md */
+const IMG_XBOX = "/images/xbox.webp";
+const IMG_SONY_CAM = "/images/camera.webp";
+const IMG_JBL = "/images/speaker.webp";
+const IMG_TV = "/images/tv.webp";
+const IMG_CARB = "/images/carburetor.webp";
+const IMG_PHONE = "/images/phone.webp";
+const IMG_WASHER = "/images/washer.webp";
+const IMG_BOSE = "/images/earbuds.webp";
+const IMG_DELL = "/images/computer.webp";
 
 /* ── Types ─────────────────────────────────────────────────────────── */
 type BadgeType =

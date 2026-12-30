@@ -4,28 +4,18 @@ import { Container } from "@/components/commons/container";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
 import { useTranslations } from "next-intl";
 
-/* Figma assets (expire 7 days) */
-const IMG_HERO =
-  "https://www.figma.com/api/mcp/asset/c84f5e52-0d4f-4c72-8fa2-25fe68b7f589";
-const IMG_BANNER =
-  "https://www.figma.com/api/mcp/asset/2f1306e5-647d-4001-8ddb-d92ded3a9042";
+/* Placeholder images, see public/images/CREDITS.md */
+const IMG_HERO = "/images/team.webp";
+const IMG_BANNER = "/images/office.webp";
 
-const IMG_TEAM_1 =
-  "https://www.figma.com/api/mcp/asset/3728d998-6fb6-46c4-8432-055f9d484183";
-const IMG_TEAM_2 =
-  "https://www.figma.com/api/mcp/asset/07716931-d596-4f8c-8cd4-5a00e77b804e";
-const IMG_TEAM_3 =
-  "https://www.figma.com/api/mcp/asset/f555939c-a07b-4e46-aea6-fb0ec71cfb55";
-const IMG_TEAM_4 =
-  "https://www.figma.com/api/mcp/asset/b89a10dd-ec79-4335-8233-1d6e2fc68a17";
-const IMG_TEAM_5 =
-  "https://www.figma.com/api/mcp/asset/709057e1-873b-451c-935b-9aac55923217";
-const IMG_TEAM_6 =
-  "https://www.figma.com/api/mcp/asset/ea9f67a3-ce66-4ea5-a03f-dbe6d92181c9";
-const IMG_TEAM_7 =
-  "https://www.figma.com/api/mcp/asset/9957311b-08d7-43a6-938b-52b23dbf7559";
-const IMG_TEAM_8 =
-  "https://www.figma.com/api/mcp/asset/cc68e107-50e7-46ff-8d75-26f24006f4a8";
+const IMG_TEAM_1 = "/images/avatar-1.webp";
+const IMG_TEAM_2 = "/images/avatar-2.webp";
+const IMG_TEAM_3 = "/images/avatar-3.webp";
+const IMG_TEAM_4 = "/images/avatar-4.webp";
+const IMG_TEAM_5 = "/images/avatar-5.webp";
+const IMG_TEAM_6 = "/images/avatar-6.webp";
+const IMG_TEAM_7 = "/images/avatar-7.webp";
+const IMG_TEAM_8 = "/images/avatar-8.webp";
 
 const FEATURES = ["support", "employees", "branches", "products"] as const;
 

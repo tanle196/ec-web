@@ -4,14 +4,7 @@ import { Footer } from "@/components/layout/footer";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
-const robotIllustration =
-  "https://www.figma.com/api/mcp/asset/4bb0a71f-0905-4b92-91aa-3a86afbefb13";
-const robotBackground =
-  "https://www.figma.com/api/mcp/asset/482f8777-a09d-4f2d-ae93-58f8489d1ee4";
-const robotShadow =
-  "https://www.figma.com/api/mcp/asset/b32a0dd1-7e23-45e9-8645-c6a562708417";
-const robotParts =
-  "https://www.figma.com/api/mcp/asset/432d7f5e-7219-47ce-823b-23546bbfb37c";
+const robotIllustration = "/images/robot.svg";
 
 export default function NotFound() {
   const t = useTranslations("notFound");
@@ -21,24 +14,11 @@ export default function NotFound() {
       <main className="flex flex-1 flex-col items-center justify-center bg-white py-20">
         {/* Robot illustration */}
         <div className="relative mb-10 h-[320px] w-[320px]">
-          <Image src={robotBackground} alt="" fill className="object-contain" />
-          <Image
-            src={robotShadow}
-            alt=""
-            fill
-            className="object-contain object-bottom"
-          />
           <Image
             src={robotIllustration}
             alt={t("imageAlt")}
             fill
             className="object-contain"
-          />
-          <Image
-            src={robotParts}
-            alt=""
-            fill
-            className="object-contain object-bottom"
           />
         </div>
 
