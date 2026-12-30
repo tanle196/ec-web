@@ -10,7 +10,8 @@ import { OrderRefundPanel } from "@/components/account/order-refund-panel";
 import { useMyOrder, useOrderHistory, useCancelOrder } from "@/queries/orders";
 import { useFormatters } from "@/hooks/use-formatters";
 import { useTranslations } from "next-intl";
-import type { AddressResponseDto } from "@/api/main";
+import { formatAddress } from "@/lib/address";
+import type { AddressResponseDto, OrderResponseDto } from "@/api/main";
 
 const STEPS: {
   label: "placed" | "packaging" | "onTheRoad" | "delivered";
@@ -151,12 +152,23 @@ function ProgressDot({ done, active }: { done: boolean; active: boolean }) {
   );
 }
 
-function isAddress(value: unknown): value is AddressResponseDto {
+type ShippingAddress = Pick<
+  AddressResponseDto,
+  | "fullName"
+  | "phone"
+  | "addressLine1"
+  | "addressLine2"
+  | "city"
+  | "province"
+  | "country"
+>;
+
+/** The address as it was when the order was placed; null on older orders. */
+function getShippingAddress(order: OrderResponseDto) {
+  // Returned by the API but missing from the generated SDK types
   return (
-    !!value &&
-    typeof value === "object" &&
-    "addressLine1" in value &&
-    "fullName" in value
+    (order as { shippingAddress?: ShippingAddress | null }).shippingAddress ??
+    null
   );
 }
 
@@ -205,7 +217,7 @@ export default function OrderDetailPage() {
   const progressPct = isCancelled
     ? 0
     : ((currentStep - 1) / (STEPS.length - 1)) * 100;
-  const address = isAddress(order.address_id) ? order.address_id : null;
+  const address = getShippingAddress(order);
   const canCancel = order.status === "pending" || order.status === "confirmed";
 
   return (
@@ -487,17 +499,11 @@ export default function OrderDetailPage() {
                   {t("deliveryAddress")}
                 </p>
                 {address ? (
-                  <div className="flex flex-col gap-1 text-[14px] leading-5 text-gray-700">
+                  <div className="flex flex-col gap-1 text-[14px] leading-5 wrap-break-word text-gray-700">
                     <p className="font-medium text-gray-900">
                       {address.fullName}
                     </p>
-                    <p>
-                      {address.addressLine1}
-                      {address.addressLine2
-                        ? `, ${address.addressLine2}`
-                        : ""}, {address.city}, {address.province},{" "}
-                      {address.country}
-                    </p>
+                    <p>{formatAddress(address)}</p>
                     <p>{t("phoneNumber", { phone: address.phone })}</p>
                   </div>
                 ) : (
