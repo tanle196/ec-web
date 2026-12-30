@@ -475,7 +475,12 @@
     "couponFreeShipping": "Miễn phí vận chuyển",
     "couponRemove": "Bỏ mã",
     "couponError": "Không kiểm tra được mã. Vui lòng thử lại.",
-    "couponLogin": "Đăng nhập khi thanh toán để dùng mã giảm giá."
+    "couponLogin": "Đăng nhập khi thanh toán để dùng mã giảm giá.",
+    "selectItem": "Chọn {name}",
+    "selectAll": "Chọn tất cả ({count})",
+    "selected": "Đã chọn",
+    "selectedCount": "{count}/{total} sản phẩm",
+    "selectToCheckout": "Chọn ít nhất một sản phẩm để thanh toán"
   },
   "checkout": {
     "title": "Thanh toán",
@@ -518,7 +523,10 @@
     "login": "Đăng nhập",
     "cartError": "Không tải được giỏ hàng.",
     "orderNumber": "Mã đơn hàng",
-    "orderDate": "Ngày đặt"
+    "orderDate": "Ngày đặt",
+    "nothingSelectedTitle": "Chưa chọn sản phẩm nào",
+    "nothingSelectedText": "Quay lại giỏ hàng và chọn sản phẩm bạn muốn mua.",
+    "backToCart": "Về giỏ hàng"
   },
   "checkoutResult": {
     "successTitle": "Đã nhận thanh toán",

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import type { CartResponseDto } from "@/api/main";
+import type { CartItemResponseDto } from "@/api/main";
 import type { Client } from "@/api/main/client";
 import { mainService } from "@/lib/api/client";
 import { useCouponStore } from "@/stores/coupon-store";
@@ -26,11 +26,10 @@ const validateDiscount = (options: { client?: Client; body: ValidateBody }) =>
     headers: { "Content-Type": "application/json" },
   });
 
-/** The entered coupon, priced by the API against `cart`. Needs a login. */
-export function useCoupon(cart: CartResponseDto | undefined) {
+/** The entered coupon, priced by the API against `items`. Needs a login. */
+export function useCoupon(items: CartItemResponseDto[]) {
   const code = useCouponStore((s) => s.code);
   const setCode = useCouponStore((s) => s.setCode);
-  const items = cart?.items ?? [];
 
   const query = useQuery({
     queryKey: [
@@ -56,7 +55,7 @@ export function useCoupon(cart: CartResponseDto | undefined) {
   return {
     code,
     setCode,
-    /** Undefined unless the code is valid for this cart. */
+    /** Undefined unless the code is valid for these items. */
     discount: query.isError ? undefined : query.data,
     isLoading: query.isLoading,
     error: query.isError ? query.error : null,

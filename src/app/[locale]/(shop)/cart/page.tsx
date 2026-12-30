@@ -1,6 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n/navigation";
+import { Checkbox } from "@/components/ui/checkbox";
 import { ProductImage } from "@/components/commons/product-image";
 import { useCart, useUpdateCartItem, useRemoveCartItem } from "@/queries/cart";
 import { mapCartItem, type CartLine } from "@/lib/api/mappers";
@@ -15,10 +16,13 @@ import { useCoupon } from "@/queries/discounts";
 import { TotalRow } from "@/components/checkout/order-lines";
 import { useFormatPrice } from "@/hooks/use-formatters";
 import { cn } from "@/lib/utils";
+import { useCartSelectionStore } from "@/stores/cart-selection-store";
 
 /** Shared by the header and the rows so their columns always line up. */
 const CART_GRID =
   "md:grid md:grid-cols-[minmax(0,1fr)_96px_148px_120px] md:items-center md:gap-x-6";
+
+const CHECKBOX = "size-5 cursor-pointer border-gray-300";
 
 function QtyStepper({
   value,
@@ -83,10 +87,14 @@ function QtyStepper({
 
 function CartRow({
   item,
+  selected,
+  onSelect,
   onUpdateQty,
   onRemove,
 }: {
   item: CartLine;
+  selected: boolean;
+  onSelect: (selected: boolean) => void;
   onUpdateQty: (id: string, qty: number) => void;
   onRemove: (id: string) => void;
 }) {
@@ -102,6 +110,12 @@ function CartRow({
     >
       {/* Remove + image + name */}
       <div className="flex w-full min-w-0 items-center gap-3">
+        <Checkbox
+          checked={selected}
+          onCheckedChange={(checked) => onSelect(checked === true)}
+          aria-label={t("selectItem", { name: item.name })}
+          className={CHECKBOX}
+        />
         <button
           onClick={() => onRemove(item.lineId)}
           className="flex h-6 w-6 flex-none cursor-pointer items-center justify-center border-0 bg-transparent text-[#adb7bc] transition-colors hover:text-[#ee5858]"
@@ -176,9 +190,15 @@ export default function CartPage() {
   const { data: cart, isLoading: isCartLoading } = useCart({
     enabled: isLoggedIn,
   });
+  const unselected = useCartSelectionStore((s) => s.unselected);
+  const setSelected = useCartSelectionStore((s) => s.setSelected);
+  const isSelected = (variantId: string) => !unselected.includes(variantId);
   // Codes are checked per customer, so guests enter theirs after login
-  const coupon = useCoupon(isLoggedIn ? cart : undefined);
-  const discountAmount = coupon.discount?.discountAmount ?? 0;
+  const coupon = useCoupon(
+    isLoggedIn
+      ? (cart?.items ?? []).filter((i) => isSelected(i.variant_id))
+      : [],
+  );
   const updateItem = useUpdateCartItem();
   const removeItem = useRemoveCartItem();
   const guestCart = useGuestCart();
@@ -189,6 +209,7 @@ export default function CartPage() {
     ? (cart?.items ?? []).map(mapCartItem)
     : guestCart.items.map((i) => ({
         lineId: i.variantId,
+        variantId: i.variantId,
         img: i.image,
         name: i.name,
         seller: "Marlo",
@@ -198,7 +219,12 @@ export default function CartPage() {
         stock: i.stock,
       }));
 
-  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const selectedItems = items.filter((i) => isSelected(i.variantId));
+  const nothingSelected = selectedItems.length === 0;
+  const discountAmount = nothingSelected
+    ? 0
+    : (coupon.discount?.discountAmount ?? 0);
+  const subtotal = selectedItems.reduce((s, i) => s + i.price * i.qty, 0);
 
   function handleUpdateQty(itemId: string, quantity: number) {
     if (isLoggedIn) {
@@ -285,20 +311,37 @@ export default function CartPage() {
               {/* Column headers */}
               <div
                 className={cn(
-                  "hidden border-b border-[#e4e7e9] bg-[#f2f4f5] px-6 py-2.5",
+                  "border-b border-[#e4e7e9] bg-[#f2f4f5] px-4 py-2.5 sm:px-6",
                   CART_GRID,
                 )}
               >
-                <p className="text-[12px] font-medium tracking-wide text-gray-700 uppercase">
-                  {t("colProducts")}
-                </p>
-                <p className="text-[12px] font-medium tracking-wide text-gray-700 uppercase">
+                <label className="flex w-fit cursor-pointer items-center gap-3 text-[14px] font-medium text-gray-900">
+                  <Checkbox
+                    checked={
+                      selectedItems.length === items.length
+                        ? true
+                        : nothingSelected
+                          ? false
+                          : "indeterminate"
+                    }
+                    // From "some" to "all", like most shops
+                    onCheckedChange={(checked) =>
+                      setSelected(
+                        items.map((i) => i.variantId),
+                        checked === true,
+                      )
+                    }
+                    className={cn(CHECKBOX, "bg-white")}
+                  />
+                  {t("selectAll", { count: items.length })}
+                </label>
+                <p className="hidden text-[12px] font-medium tracking-wide text-gray-700 uppercase md:block">
                   {t("colPrice")}
                 </p>
-                <p className="text-[12px] font-medium tracking-wide text-gray-700 uppercase">
+                <p className="hidden text-[12px] font-medium tracking-wide text-gray-700 uppercase md:block">
                   {t("colQuantity")}
                 </p>
-                <p className="text-[12px] font-medium tracking-wide text-gray-700 uppercase">
+                <p className="hidden text-[12px] font-medium tracking-wide text-gray-700 uppercase md:block">
                   {t("colSubtotal")}
                 </p>
               </div>
@@ -318,6 +361,10 @@ export default function CartPage() {
                   <CartRow
                     key={item.lineId}
                     item={item}
+                    selected={isSelected(item.variantId)}
+                    onSelect={(selected) =>
+                      setSelected([item.variantId], selected)
+                    }
                     onUpdateQty={handleUpdateQty}
                     onRemove={handleRemove}
                   />
@@ -360,6 +407,12 @@ export default function CartPage() {
                   </h2>
                 </div>
                 <div className="flex flex-col gap-4 px-6 py-6">
+                  <TotalRow label={t("selected")}>
+                    {t("selectedCount", {
+                      count: selectedItems.length,
+                      total: items.length,
+                    })}
+                  </TotalRow>
                   <TotalRow label={t("subtotal")}>
                     {formatPrice(subtotal)}
                   </TotalRow>
@@ -378,29 +431,38 @@ export default function CartPage() {
                     {formatPrice(subtotal - discountAmount)}
                   </TotalRow>
 
-                  <Link
-                    href={
-                      isLoggedIn
-                        ? "/checkout"
-                        : { pathname: "/login", query: { from: "/checkout" } }
-                    }
-                    className="flex h-14 items-center justify-center gap-3 rounded-[3px] bg-[#fa8232] text-[16px] font-bold tracking-wide text-white uppercase no-underline transition-opacity hover:opacity-90"
-                  >
-                    {t("checkout")}
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                  {nothingSelected ? (
+                    <p
+                      role="status"
+                      className="flex min-h-14 items-center justify-center rounded-[3px] bg-gray-100 px-4 text-center text-[14px] font-medium text-gray-600"
                     >
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </Link>
+                      {t("selectToCheckout")}
+                    </p>
+                  ) : (
+                    <Link
+                      href={
+                        isLoggedIn
+                          ? "/checkout"
+                          : { pathname: "/login", query: { from: "/checkout" } }
+                      }
+                      className="flex h-14 items-center justify-center gap-3 rounded-[3px] bg-[#fa8232] text-[16px] font-bold tracking-wide text-white uppercase no-underline transition-opacity hover:opacity-90"
+                    >
+                      {t("checkout")}
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </Link>
+                  )}
                 </div>
               </div>
 
