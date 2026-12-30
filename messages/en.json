@@ -632,8 +632,13 @@
       "delivered": "Order has been delivered. Thank you for shopping with us!",
       "cancelled": "Order has been cancelled.",
       "partially_refunded": "Order has been partially refunded.",
-      "refunded": "Order has been refunded."
-    }
+      "refunded": "Order has been refunded.",
+      "delivery_failed": "Delivery failed. The carrier will try again or return the parcel.",
+      "returned_to_sender": "Order could not be delivered and was returned to our warehouse.",
+      "completed": "Order is complete."
+    },
+    "activityLoading": "Loading activity...",
+    "activityError": "Couldn't load the order activity."
   },
   "trackOrder": {
     "title": "Track Order",
@@ -644,17 +649,8 @@
     "orderIdHint": "The order ID we sent to your email address.",
     "billingEmail": "Billing Email",
     "emailPlaceholder": "Email address",
-    "expectedArrival": "Order expected arrival",
     "notFound": "Order not found",
-    "back": "Back to Track Order",
-    "activity": {
-      "delivered": "Your order has been delivered. Thank you for shopping!",
-      "pickedUp": "Our delivery man has picked up your order for delivery.",
-      "lastMileHub": "Your order has reached the last mile hub.",
-      "onTheWay": "Your order is on the way to the last mile hub.",
-      "verified": "Your order is successfully verified.",
-      "confirmed": "Your order has been confirmed."
-    }
+    "back": "Back to Track Order"
   },
   "pdp": {
     "starRating": "{rating} Star Rating",

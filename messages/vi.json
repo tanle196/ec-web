@@ -632,8 +632,13 @@
       "delivered": "Đơn hàng đã được giao. Cảm ơn bạn đã mua sắm!",
       "cancelled": "Đơn hàng đã bị hủy.",
       "partially_refunded": "Đơn hàng đã được hoàn tiền một phần.",
-      "refunded": "Đơn hàng đã được hoàn tiền."
-    }
+      "refunded": "Đơn hàng đã được hoàn tiền.",
+      "delivery_failed": "Giao hàng không thành công. Đơn vị vận chuyển sẽ giao lại hoặc trả hàng về kho.",
+      "returned_to_sender": "Đơn hàng không giao được và đã trả về kho.",
+      "completed": "Đơn hàng đã hoàn tất."
+    },
+    "activityLoading": "Đang tải hoạt động...",
+    "activityError": "Không tải được hoạt động đơn hàng."
   },
   "trackOrder": {
     "title": "Theo dõi đơn hàng",
@@ -644,17 +649,8 @@
     "orderIdHint": "Mã đơn hàng chúng tôi đã gửi tới email của bạn.",
     "billingEmail": "Email thanh toán",
     "emailPlaceholder": "Địa chỉ email",
-    "expectedArrival": "Dự kiến giao hàng",
     "notFound": "Không tìm thấy đơn hàng",
-    "back": "Quay lại theo dõi đơn hàng",
-    "activity": {
-      "delivered": "Đơn hàng đã được giao. Cảm ơn bạn đã mua sắm!",
-      "pickedUp": "Nhân viên giao hàng đã lấy đơn hàng của bạn.",
-      "lastMileHub": "Đơn hàng đã đến kho giao hàng cuối.",
-      "onTheWay": "Đơn hàng đang được chuyển đến kho giao hàng cuối.",
-      "verified": "Đơn hàng đã được xác minh thành công.",
-      "confirmed": "Đơn hàng đã được xác nhận."
-    }
+    "back": "Quay lại theo dõi đơn hàng"
   },
   "pdp": {
     "starRating": "{rating} sao",

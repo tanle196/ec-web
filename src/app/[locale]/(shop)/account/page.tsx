@@ -10,7 +10,12 @@ import { useAddresses } from "@/queries/addresses";
 import { useMyOrders } from "@/queries/orders";
 import { useMyPayments } from "@/queries/payments";
 import { useFormatters } from "@/hooks/use-formatters";
-import { orderStatusColor, useOrderStatusLabel } from "@/lib/order-status";
+import {
+  isOrderCompleted,
+  isOrderInProgress,
+  orderStatusColor,
+  useOrderStatusLabel,
+} from "@/lib/order-status";
 import { usePaymentLabels } from "@/lib/payment-status";
 import { useTranslations } from "next-intl";
 
@@ -152,11 +157,9 @@ export default function AccountDashboardPage() {
 
   const totalOrders = orders?.total ?? 0;
   const pendingOrders =
-    orders?.data.filter((o) =>
-      ["pending", "confirmed", "processing", "shipped"].includes(o.status),
-    ).length ?? 0;
+    orders?.data.filter((o) => isOrderInProgress(o.status)).length ?? 0;
   const completedOrders =
-    orders?.data.filter((o) => o.status === "delivered").length ?? 0;
+    orders?.data.filter((o) => isOrderCompleted(o.status)).length ?? 0;
 
   const recentOrders = orders?.data.slice(0, 7) ?? [];
 
