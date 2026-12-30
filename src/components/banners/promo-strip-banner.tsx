@@ -16,9 +16,10 @@ export function PromoStripBanner({ banner }: { banner: Banner }) {
   return (
     <BannerLink
       banner={banner}
-      className="group flex min-h-20 flex-1 items-center no-underline"
+      className="group flex min-h-20 min-w-0 flex-1 items-center no-underline"
     >
-      <Container className="flex items-center justify-between gap-4 py-3">
+      {/* Right padding keeps the text clear of the overlaid close button. */}
+      <Container className="flex items-center justify-between gap-4 py-3 max-lg:pr-14">
         <div className="flex min-w-0 flex-col">
           <span className="truncate text-body-xl font-semibold text-white">
             {banner.title}

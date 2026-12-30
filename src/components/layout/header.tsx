@@ -214,20 +214,20 @@ export function Header() {
 
         {/* MiddleBar: Logo + Search + Icons */}
         <Container>
-          <div className="flex items-center gap-6 lg:gap-10">
+          <div className="flex flex-wrap items-center justify-between gap-4 sm:flex-nowrap sm:gap-6 lg:gap-10">
             <ClIconLogo />
 
             <form
               action={`/${locale}/search`}
               method="GET"
-              className="flex flex-1 items-center gap-4 rounded-sm bg-white px-5 py-3.5 shadow-[0_8px_16px_rgba(0,0,0,0.08)]"
+              className="order-last flex w-full items-center gap-4 rounded-sm bg-white px-5 py-3.5 shadow-[0_8px_16px_rgba(0,0,0,0.08)] sm:order-0 sm:w-auto sm:flex-1"
               role="search"
             >
               <input
                 type="search"
                 name="q"
                 placeholder={t("searchPlaceholder")}
-                className="flex-1 border-0 bg-transparent text-body-sm text-gray-900 outline-none placeholder:text-gray-500"
+                className="min-w-0 flex-1 border-0 bg-transparent text-body-sm text-gray-900 outline-none placeholder:text-gray-500"
                 aria-label={t("searchAria")}
               />
               <button
