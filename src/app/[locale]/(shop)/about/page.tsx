@@ -1,4 +1,4 @@
-import { MiniLists } from "@/app/[locale]/(shop)/_sections/mini-lists";
+import { NewArrivals } from "@/app/[locale]/(shop)/_sections/new-arrivals";
 import { Container } from "@/components/commons/container";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
 import { useTranslations } from "next-intl";
@@ -215,8 +215,8 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Products mini lists */}
-      <MiniLists />
+      {/* Latest products */}
+      <NewArrivals />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/commons/container";
 import { useTranslations } from "next-intl";
+import { FooterCategories } from "./footer-categories";
 
 /* ── Social icons ────────────────────────────────────────────────── */
 
@@ -191,16 +192,6 @@ const FOOTER_LINKS = [
       { label: "contactUs", href: "/customer-support" },
     ],
   },
-  {
-    title: "categories",
-    links: [
-      { label: "phones", href: "/categories/phones" },
-      { label: "laptops", href: "/categories/laptops" },
-      { label: "audio", href: "/categories/audio" },
-      { label: "tv", href: "/categories/tv" },
-      { label: "cameras", href: "/categories/cameras" },
-    ],
-  },
 ] as const;
 
 const SOCIAL = [
@@ -275,6 +266,7 @@ export function Footer() {
                 </ul>
               </div>
             ))}
+            <FooterCategories />
           </div>
         </Container>
 

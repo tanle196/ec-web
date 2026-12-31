@@ -31,6 +31,11 @@ export function useProducts(params?: ProductsControllerFindAllData["query"]) {
   });
 }
 
+/** Products marked as featured in the admin, for the home page. */
+export function useFeaturedProducts() {
+  return useProducts({ isFeatured: true, status: "published", limit: 8 });
+}
+
 export function useProduct(id: string) {
   return useQuery({
     queryKey: productKeys.detail(id),
