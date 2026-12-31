@@ -140,7 +140,7 @@ export default function ForgotPasswordPage() {
             {t.rich("contactSupport", {
               link: (chunks) => (
                 <Link
-                  href="/contact"
+                  href="/customer-support"
                   className="font-medium text-[#fa8232] no-underline hover:underline"
                 >
                   {chunks}

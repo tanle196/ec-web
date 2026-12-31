@@ -8,8 +8,6 @@ import { ShopCategories } from "./_sections/shop-categories";
 import { FeaturedGrid } from "./_sections/featured-grid";
 import { PromoBanners } from "./_sections/promo-banners";
 import { MiniLists } from "./_sections/mini-lists";
-import { LatestNews } from "./_sections/latest-news";
-import { NewsletterSection } from "./_sections/newsletter-section";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -33,8 +31,6 @@ export default function HomePage() {
       <FeaturedGrid />
       <PromoBanners />
       <MiniLists />
-      <LatestNews />
-      <NewsletterSection />
       <BannerPopup />
     </div>
   );

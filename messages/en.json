@@ -658,8 +658,6 @@
     "orderId": "Order ID",
     "orderIdPlaceholder": "ID...",
     "orderIdHint": "The order ID we sent to your email address.",
-    "billingEmail": "Billing Email",
-    "emailPlaceholder": "Email address",
     "notFound": "Order not found",
     "back": "Back to Track Order"
   },
@@ -680,6 +678,7 @@
     "percentOff": "{percent}% OFF",
     "variant": "Variant:",
     "addToWishlist": "Add to Wishlist",
+    "inWishlist": "In your wishlist",
     "addToCompare": "Add to Compare",
     "share": "Share product:",
     "safeCheckout": "100% Guarantee Safe Checkout",

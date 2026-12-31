@@ -46,7 +46,7 @@ export interface ViewedProduct extends ViewedItem {
 }
 
 /** The API answers 404 for deleted and unpublished products. */
-function isNotFound(error: unknown) {
+export function isNotFound(error: unknown) {
   return (error as { response?: Response } | null)?.response?.status === 404;
 }
 

@@ -172,14 +172,13 @@ const FOOTER_LINKS = [
       { label: "loginRegister", href: "/login" },
       { label: "wishlist", href: "/wishlist" },
       { label: "myOrders", href: "/account/orders" },
-      { label: "returns", href: "/account/returns" },
     ],
   },
   {
     title: "helps",
     links: [
-      { label: "customerSupport", href: "/support" },
-      { label: "faqs", href: "/help" },
+      { label: "customerSupport", href: "/customer-support" },
+      { label: "faqs", href: "/faqs" },
       { label: "terms", href: "/terms" },
       { label: "privacy", href: "/privacy" },
       { label: "trackOrder", href: "/track-order" },
@@ -189,10 +188,7 @@ const FOOTER_LINKS = [
     title: "company",
     links: [
       { label: "aboutUs", href: "/about" },
-      { label: "careers", href: "/careers" },
-      { label: "contactUs", href: "/contact" },
-      { label: "latestNews", href: "/blog" },
-      { label: "affiliate", href: "/affiliate" },
+      { label: "contactUs", href: "/customer-support" },
     ],
   },
   {

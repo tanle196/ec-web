@@ -4,9 +4,11 @@ import { Link } from "@/i18n/navigation";
 import { useQueries } from "@tanstack/react-query";
 import { productsControllerFindOne } from "@/api/main";
 import { mainService } from "@/lib/api/client";
-import { productKeys } from "@/queries/products";
+import { isNotFound, productKeys } from "@/queries/products";
 import { useAddToCart } from "@/queries/cart";
-import { useWishlistStore } from "@/stores/wishlist-store";
+import { useAuth } from "@/hooks/use-auth";
+import { useGuestCart } from "@/hooks/use-guest-cart";
+import { useWishlist } from "@/hooks/use-wishlist";
 import { ProductImage } from "@/components/commons/product-image";
 import type { ProductResponseDto } from "@/api/main";
 import { Container } from "@/components/commons/container";
@@ -18,8 +20,18 @@ function getStockInfo(product: ProductResponseDto) {
   return product.variants.reduce((s, v) => s + v.stock, 0) > 0;
 }
 
+function getImage(product: ProductResponseDto) {
+  return (
+    product.images.find((img) => img.isPrimary)?.url ??
+    product.images[0]?.url ??
+    "/no-image.svg"
+  );
+}
+
 function AddToCartBtn({ product }: { product: ProductResponseDto }) {
   const addToCart = useAddToCart();
+  const { isLoggedIn } = useAuth();
+  const guestCart = useGuestCart();
   const t = useTranslations("wishlist");
   const inStock = getStockInfo(product);
   const firstVariant = product.variants[0];
@@ -28,9 +40,20 @@ function AddToCartBtn({ product }: { product: ProductResponseDto }) {
     <button
       disabled={!firstVariant || !inStock || addToCart.isPending}
       onClick={() => {
-        if (firstVariant) {
+        if (!firstVariant) return;
+        if (isLoggedIn) {
           addToCart.mutate({ variant_id: firstVariant.id, quantity: 1 });
+          return;
         }
+        guestCart.addItem({
+          variantId: firstVariant.id,
+          productSlug: product.slug,
+          name: product.name,
+          variantName: firstVariant.name,
+          price: firstVariant.price,
+          image: getImage(product),
+          stock: firstVariant.stock,
+        });
       }}
       className={`flex h-12 items-center gap-2 rounded-xs px-6 text-[13px] font-bold tracking-wide text-white uppercase transition-opacity ${
         inStock
@@ -94,11 +117,6 @@ function WishlistRow({
   const formatPrice = useFormatPrice();
   const inStock = getStockInfo(product);
   const firstVariant = product.variants[0];
-  const primaryImg =
-    product.images.find((img) => img.isPrimary)?.url ??
-    product.images[0]?.url ??
-    "/no-image.svg";
-
   const price = firstVariant?.price ?? product.basePrice;
 
   return (
@@ -107,7 +125,7 @@ function WishlistRow({
       <div className="flex min-w-0 flex-1 items-center gap-4 pr-4">
         <div className="h-18 w-18 flex-none overflow-hidden rounded-xs bg-[#f2f4f5]">
           <ProductImage
-            src={primaryImg}
+            src={getImage(product)}
             alt={product.name}
             width={72}
             height={72}
@@ -147,19 +165,24 @@ function WishlistRow({
 }
 
 export default function WishlistPage() {
-  const { productIds, removeProduct } = useWishlistStore();
+  const wishlist = useWishlist();
   const t = useTranslations("wishlist");
   const tCommon = useTranslations("common");
 
   const results = useQueries({
-    queries: productIds.map((id) => ({
+    queries: wishlist.productIds.map((id) => ({
       queryKey: productKeys.detail(id),
       queryFn: () =>
         mainService.request(productsControllerFindOne)({ path: { id } }),
+      retry: (failures: number, error: unknown) =>
+        !isNotFound(error) && failures < 1,
     })),
   });
 
-  const isLoading = results.some((r) => r.isLoading);
+  const isLoading = wishlist.isLoading || results.some((r) => r.isLoading);
+  // Products that are no longer sold are left out, without an error
+  const isError =
+    wishlist.isError || results.some((r) => r.isError && !isNotFound(r.error));
   const products = results
     .map((r) => r.data ?? null)
     .filter(Boolean) as ProductResponseDto[];
@@ -184,7 +207,11 @@ export default function WishlistPage() {
           <div className="flex h-80 items-center justify-center">
             <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#fa8232] border-t-transparent" />
           </div>
-        ) : productIds.length === 0 ? (
+        ) : isError && products.length === 0 ? (
+          <p className="py-20 text-center text-[14px] text-[#77878f]">
+            {tCommon("genericError")}
+          </p>
+        ) : products.length === 0 ? (
           <div className="flex h-80 flex-col items-center justify-center gap-5 text-center">
             <svg
               width="56"
@@ -214,7 +241,7 @@ export default function WishlistPage() {
             </div>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-[4px] border border-[#e4e7e9]">
+          <div className="overflow-x-auto rounded-[4px] border border-[#e4e7e9]">
             {/* Heading */}
             <div className="border-b border-[#e4e7e9] px-6 py-5">
               <h1 className="text-[18px] leading-6 font-medium text-[#191c1f]">
@@ -223,7 +250,7 @@ export default function WishlistPage() {
             </div>
 
             {/* Column headers */}
-            <div className="flex items-center gap-6 border-b border-[#e4e7e9] bg-[#f2f4f5] px-6 py-2.5">
+            <div className="flex min-w-225 items-center gap-6 border-b border-[#e4e7e9] bg-[#f2f4f5] px-6 py-2.5">
               <p className="flex-1 text-[12px] font-medium tracking-wide text-gray-700 uppercase">
                 {t("colProducts")}
               </p>
@@ -242,12 +269,12 @@ export default function WishlistPage() {
             </div>
 
             {/* Rows */}
-            <div className="px-6">
+            <div className="min-w-225 px-6">
               {products.map((product) => (
                 <WishlistRow
                   key={product.id}
                   product={product}
-                  onRemove={() => removeProduct(product.id)}
+                  onRemove={() => wishlist.toggle(product.id)}
                 />
               ))}
             </div>

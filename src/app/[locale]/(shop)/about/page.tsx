@@ -1,4 +1,3 @@
-import { NewsletterSection } from "@/app/[locale]/(shop)/_sections/newsletter-section";
 import { MiniLists } from "@/app/[locale]/(shop)/_sections/mini-lists";
 import { Container } from "@/components/commons/container";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
@@ -218,9 +217,6 @@ export default function AboutPage() {
 
       {/* Products mini lists */}
       <MiniLists />
-
-      {/* Newsletter */}
-      <NewsletterSection />
     </div>
   );
 }

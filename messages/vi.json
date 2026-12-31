@@ -658,8 +658,6 @@
     "orderId": "Mã đơn hàng",
     "orderIdPlaceholder": "Mã...",
     "orderIdHint": "Mã đơn hàng chúng tôi đã gửi tới email của bạn.",
-    "billingEmail": "Email thanh toán",
-    "emailPlaceholder": "Địa chỉ email",
     "notFound": "Không tìm thấy đơn hàng",
     "back": "Quay lại theo dõi đơn hàng"
   },
@@ -680,6 +678,7 @@
     "percentOff": "GIẢM {percent}%",
     "variant": "Phiên bản:",
     "addToWishlist": "Thêm vào yêu thích",
+    "inWishlist": "Đã lưu vào yêu thích",
     "addToCompare": "Thêm vào so sánh",
     "share": "Chia sẻ:",
     "safeCheckout": "Đảm bảo thanh toán an toàn 100%",
