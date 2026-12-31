@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { ACCESS_TOKEN } from "@/constants/cookies";
 import { routing } from "@/i18n/routing";
 
-const PROTECTED_ROUTES = ["/account"];
+const PROTECTED_ROUTES = ["/account", "/track-order"];
 
 const handleI18nRouting = createMiddleware(routing);
 

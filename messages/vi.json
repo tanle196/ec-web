@@ -34,12 +34,7 @@
     "cartAria": "Giỏ hàng, {count} sản phẩm"
   },
   "promoBanner": {
-    "close": "Đóng khuyến mãi",
-    "black": "Black",
-    "friday": "Friday",
-    "upTo": "Giảm đến",
-    "off": "",
-    "shopNow": "Mua ngay"
+    "close": "Đóng khuyến mãi"
   },
   "footer": {
     "about": "Clicon mang đến cho bạn điện thoại, laptop và đồ điện tử mới nhất cùng dịch vụ giao hàng nhanh, uy tín.",
@@ -66,22 +61,13 @@
       "careers": "Tuyển dụng",
       "contactUs": "Liên hệ",
       "latestNews": "Tin tức mới nhất",
-      "affiliate": "Chương trình liên kết",
-      "phones": "Điện thoại & Máy tính bảng",
-      "laptops": "Máy tính & Laptop",
-      "audio": "Âm thanh",
-      "tv": "TV & Rạp hát tại gia",
-      "cameras": "Máy ảnh"
+      "affiliate": "Chương trình liên kết"
     }
   },
   "categoryMenu": {
     "allCategory": "Tất cả danh mục",
     "featuredProducts": "Sản phẩm nổi bật",
-    "noFeaturedProducts": "Chưa có sản phẩm nổi bật.",
-    "promoDiscount": "Giảm {percent}%",
-    "promoText": "Tạm biệt tiếng ồn, đã đến lúc tận hưởng âm thanh kỳ diệu cùng tai nghe Xiaomi.",
-    "startingPrice": "Giá chỉ từ:",
-    "shopNow": "Mua ngay"
+    "noFeaturedProducts": "Chưa có sản phẩm nổi bật."
   },
   "newsletter": {
     "emailLabel": "Địa chỉ email",
@@ -312,13 +298,6 @@
     },
     "heroWidgets": {
       "shopNow": "Mua ngay",
-      "xboxEyebrow": "Nơi tuyệt nhất để chơi game",
-      "xboxText": "Giảm đến 50% cho các tựa game Xbox chọn lọc. Nhận 3 tháng PC Game Pass chỉ với $2 USD.",
-      "priceAria": "Giá: {price}",
-      "slides": "Trình chiếu",
-      "slide": "Trang {index}",
-      "percentOff": "GIẢM {percent}%",
-      "summerSales": "Khuyến mãi hè",
       "sectionAria": "Sản phẩm nổi bật"
     },
     "hero": {
@@ -334,32 +313,8 @@
       "title": "Tin tức mới nhất",
       "readMore": "Đọc thêm"
     },
-    "miniLists": {
-      "flashSale": "FLASH SALE HÔM NAY",
-      "bestSellers": "BÁN CHẠY NHẤT",
-      "topRated": "ĐÁNH GIÁ CAO",
-      "newArrival": "HÀNG MỚI VỀ"
-    },
-    "promo": {
-      "introducing": "GIỚI THIỆU",
-      "introducingNew": "GIỚI THIỆU MỚI",
-      "newApple": "Apple mới",
-      "homepodText": "Đầy ắp công nghệ đổi mới, HomePod mini mang đến trải nghiệm bất ngờ.",
-      "xiaomiNote": "*Dữ liệu từ phòng thí nghiệm nội bộ. Đo lường theo tiêu chuẩn ngành.",
-      "shopNow": "Mua ngay"
-    },
     "shopCategories": {
-      "title": "Mua sắm theo danh mục",
-      "previous": "Trước",
-      "next": "Tiếp",
-      "items": {
-        "computer": "Máy tính & Laptop",
-        "smartphone": "Điện thoại",
-        "headphones": "Tai nghe",
-        "accessories": "Phụ kiện",
-        "camera": "Máy ảnh",
-        "tv": "TV & Gia dụng"
-      }
+      "title": "Mua sắm theo danh mục"
     },
     "featuredProducts": {
       "featuredEyebrow": "Ưu đãi hôm nay · kết thúc sau 4 giờ",
@@ -370,42 +325,14 @@
       "latestTitle": "Sản phẩm mới",
       "viewMore": "Xem thêm",
       "noProducts": "Chưa có sản phẩm nào."
-    }
-  },
-  "deals": {
-    "title": "Ưu đãi tốt nhất",
-    "endsIn": "Kết thúc sau",
-    "browseAll": "Xem tất cả sản phẩm",
-    "addToWishlist": "Thêm vào yêu thích",
-    "addToCart": "Thêm vào giỏ",
-    "addToCartLabel": "Thêm vào giỏ",
-    "quickView": "Xem nhanh",
-    "wishlist": "Yêu thích",
-    "xboxDescription": "Các trò chơi phát triển trên bộ công cụ Xbox Series X|S có tốc độ tải và hình ảnh vượt trội.",
-    "badge": {
-      "soldOut": "HẾT HÀNG",
-      "hot": "HOT",
-      "bestDeals": "GIÁ TỐT",
-      "sale": "GIẢM GIÁ",
-      "percentOff": "GIẢM {percent}%"
+    },
+    "newArrivals": {
+      "title": "Hàng mới về"
     }
   },
   "featured": {
     "title": "Sản phẩm nổi bật",
-    "browseAll": "Xem tất cả sản phẩm",
-    "shopNow": "Mua ngay",
-    "bannerEyebrow": "Máy tính & Phụ kiện",
-    "bannerDiscount": "Giảm {percent}%",
-    "bannerText": "Cho tất cả sản phẩm điện tử",
-    "offerEndsIn": "Ưu đãi kết thúc:",
-    "endsOfChristmas": "HẾT GIÁNG SINH",
-    "tabs": {
-      "all": "Tất cả",
-      "smartPhone": "Điện thoại",
-      "laptop": "Laptop",
-      "headphone": "Tai nghe",
-      "tv": "TV"
-    }
+    "browseAll": "Xem tất cả sản phẩm"
   },
   "homeCategories": {
     "phones": "Điện thoại",
@@ -658,8 +585,6 @@
     "orderId": "Mã đơn hàng",
     "orderIdPlaceholder": "Mã...",
     "orderIdHint": "Mã đơn hàng chúng tôi đã gửi tới email của bạn.",
-    "billingEmail": "Email thanh toán",
-    "emailPlaceholder": "Địa chỉ email",
     "notFound": "Không tìm thấy đơn hàng",
     "back": "Quay lại theo dõi đơn hàng"
   },
@@ -680,6 +605,7 @@
     "percentOff": "GIẢM {percent}%",
     "variant": "Phiên bản:",
     "addToWishlist": "Thêm vào yêu thích",
+    "inWishlist": "Đã lưu vào yêu thích",
     "addToCompare": "Thêm vào so sánh",
     "share": "Chia sẻ:",
     "safeCheckout": "Đảm bảo thanh toán an toàn 100%",

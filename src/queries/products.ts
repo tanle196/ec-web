@@ -31,6 +31,11 @@ export function useProducts(params?: ProductsControllerFindAllData["query"]) {
   });
 }
 
+/** Products marked as featured in the admin, for the home page. */
+export function useFeaturedProducts() {
+  return useProducts({ isFeatured: true, status: "published", limit: 8 });
+}
+
 export function useProduct(id: string) {
   return useQuery({
     queryKey: productKeys.detail(id),
@@ -46,7 +51,7 @@ export interface ViewedProduct extends ViewedItem {
 }
 
 /** The API answers 404 for deleted and unpublished products. */
-function isNotFound(error: unknown) {
+export function isNotFound(error: unknown) {
   return (error as { response?: Response } | null)?.response?.status === 404;
 }
 

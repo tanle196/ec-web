@@ -41,6 +41,23 @@ export function useMyOrder(id: string) {
   });
 }
 
+/** Finds one of my orders by its full number; null when there is none. */
+export function useFindMyOrder() {
+  return useMutation({
+    mutationFn: async (input: string) => {
+      const orderNumber = input.trim().replace(/^#/, "").toUpperCase();
+      if (!orderNumber) return null;
+      // The API matches parts of a number, so check for the exact one
+      const { data } = await mainService.request(ordersControllerFindMine)({
+        query: { order_number: orderNumber },
+      });
+      return (
+        data.find((o) => o.orderNumber.toUpperCase() === orderNumber) ?? null
+      );
+    },
+  });
+}
+
 export function useOrderHistory(id: string) {
   return useQuery({
     queryKey: orderKeys.history(id),

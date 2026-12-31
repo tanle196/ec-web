@@ -1,34 +1,29 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+"use client";
+
+import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/commons/container";
+import { ProductImage } from "@/components/commons/product-image";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { getLeafCategories, useCategoryTree } from "@/queries/categories";
 import { useTranslations } from "next-intl";
 
-/* Placeholder images, see public/images/CREDITS.md */
-const IMG_COMPUTER = "/images/laptop.webp";
-const IMG_SMARTPHONE = "/images/iphone.webp";
-const IMG_HEADPHONES = "/images/headphones.webp";
-const IMG_ACCESSORIES = "/images/keyboard.webp";
-const IMG_CAMERA = "/images/camera.webp";
-const IMG_TV = "/images/tv.webp";
-
-const CATEGORIES = [
-  {
-    name: "computer",
-    img: IMG_COMPUTER,
-    href: "/categories/computer",
-  },
-  { name: "smartphone", img: IMG_SMARTPHONE, href: "/categories/smartphone" },
-  { name: "headphones", img: IMG_HEADPHONES, href: "/categories/headphones" },
-  {
-    name: "accessories",
-    img: IMG_ACCESSORIES,
-    href: "/categories/accessories",
-  },
-  { name: "camera", img: IMG_CAMERA, href: "/categories/camera" },
-  { name: "tv", img: IMG_TV, href: "/categories/tv" },
-] as const;
+const ITEM_CLS = "basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6";
+const ARROW_CLS =
+  "h-12 w-12 border-0 bg-primary-500 text-white hover:bg-primary-600 hover:text-white disabled:hidden";
 
 export function ShopCategories() {
   const t = useTranslations("home.shopCategories");
+  const { data: tree, isPending } = useCategoryTree();
+  const categories = getLeafCategories(tree ?? []);
+
+  if (!isPending && categories.length === 0) return null;
+
   return (
     <section className="bg-white py-18">
       <Container>
@@ -36,46 +31,37 @@ export function ShopCategories() {
           {t("title")}
         </h2>
 
-        <div className="relative">
-          {/* Left arrow */}
-          <button
-            aria-label={t("previous")}
-            className="absolute top-1/2 -left-6 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-primary-500 transition-colors hover:bg-primary-600"
-          >
-            <ChevronLeft size={24} className="text-white" aria-hidden />
-          </button>
-
-          {/* Categories row */}
-          <div className="grid grid-cols-6 gap-[18px]">
-            {CATEGORIES.map(({ name, img, href }) => (
-              <a
-                key={name}
-                href={href}
-                className="flex flex-col items-center justify-center gap-4 rounded-sm border border-gray-100 bg-white px-3 py-6 no-underline transition-shadow hover:shadow-card-md"
-              >
-                <div className="relative h-[148px] w-[148px] shrink-0">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={img}
-                    alt={t(`items.${name}`)}
-                    className="absolute inset-0 h-full w-full object-contain"
-                  />
-                </div>
-                <span className="text-center text-body-md leading-6 font-medium text-gray-900">
-                  {t(`items.${name}`)}
-                </span>
-              </a>
-            ))}
-          </div>
-
-          {/* Right arrow */}
-          <button
-            aria-label={t("next")}
-            className="absolute top-1/2 -right-6 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-primary-500 transition-colors hover:bg-primary-600"
-          >
-            <ChevronRight size={24} className="text-white" aria-hidden />
-          </button>
-        </div>
+        {isPending ? (
+          <div className="h-[238px] animate-pulse rounded-sm bg-gray-100" />
+        ) : (
+          <Carousel opts={{ align: "start" }}>
+            <CarouselContent>
+              {categories.map(({ id, name, slug, image }) => (
+                <CarouselItem key={id} className={ITEM_CLS}>
+                  <Link
+                    href={`/categories/${slug}`}
+                    className="flex h-full flex-col items-center gap-4 rounded-sm border border-gray-100 bg-white px-3 py-6 no-underline transition-shadow hover:shadow-card-md"
+                  >
+                    <div className="relative aspect-square w-full max-w-[148px]">
+                      <ProductImage
+                        // Typed as an object by the generator, but a string
+                        src={typeof image === "string" ? image : ""}
+                        alt=""
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                    <span className="text-center text-body-md leading-6 font-medium text-gray-900">
+                      {name}
+                    </span>
+                  </Link>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className={`${ARROW_CLS} -left-3 lg:-left-6`} />
+            <CarouselNext className={`${ARROW_CLS} -right-3 lg:-right-6`} />
+          </Carousel>
+        )}
       </Container>
     </section>
   );

@@ -278,14 +278,14 @@ export function Header() {
                   {t("compare")}
                 </Link>
                 <Link
-                  href="/support"
+                  href="/customer-support"
                   className="flex items-center gap-1.5 text-body-sm text-gray-600 no-underline transition-colors hover:text-gray-900"
                 >
                   <Headphones size={22} strokeWidth={1.5} aria-hidden />{" "}
                   {t("customerSupport")}
                 </Link>
                 <Link
-                  href="/help"
+                  href="/faqs"
                   className="flex items-center gap-1.5 text-body-sm text-gray-600 no-underline transition-colors hover:text-gray-900"
                 >
                   <Info size={22} strokeWidth={1.5} aria-hidden />{" "}

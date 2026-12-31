@@ -34,12 +34,7 @@
     "cartAria": "Cart, {count, plural, one {# item} other {# items}}"
   },
   "promoBanner": {
-    "close": "Close promotion",
-    "black": "Black",
-    "friday": "Friday",
-    "upTo": "Up to",
-    "off": "OFF",
-    "shopNow": "Shop now"
+    "close": "Close promotion"
   },
   "footer": {
     "about": "Clicon brings you the latest phones, laptops and electronics with fast delivery and trusted service.",
@@ -66,22 +61,13 @@
       "careers": "Careers",
       "contactUs": "Contact Us",
       "latestNews": "Latest News",
-      "affiliate": "Affiliate Program",
-      "phones": "Phones & Tablets",
-      "laptops": "Computers & Laptops",
-      "audio": "Audio",
-      "tv": "TV & Home Theater",
-      "cameras": "Cameras"
+      "affiliate": "Affiliate Program"
     }
   },
   "categoryMenu": {
     "allCategory": "All Category",
     "featuredProducts": "Featured Products",
-    "noFeaturedProducts": "No featured products.",
-    "promoDiscount": "{percent}% Discount",
-    "promoText": "Escape the noise, it's time to hear the magic with Xiaomi Earbuds.",
-    "startingPrice": "Starting price:",
-    "shopNow": "Shop now"
+    "noFeaturedProducts": "No featured products."
   },
   "newsletter": {
     "emailLabel": "Email address",
@@ -312,13 +298,6 @@
     },
     "heroWidgets": {
       "shopNow": "Shop Now",
-      "xboxEyebrow": "The best place to play",
-      "xboxText": "Save up to 50% on select Xbox games. Get 3 months of PC Game Pass for $2 USD.",
-      "priceAria": "Price: {price}",
-      "slides": "Slides",
-      "slide": "Slide {index}",
-      "percentOff": "{percent}% OFF",
-      "summerSales": "Summer Sales",
       "sectionAria": "Featured products"
     },
     "hero": {
@@ -334,32 +313,8 @@
       "title": "Latest News",
       "readMore": "Read more"
     },
-    "miniLists": {
-      "flashSale": "FLASH SALE TODAY",
-      "bestSellers": "BEST SELLERS",
-      "topRated": "TOP RATED",
-      "newArrival": "NEW ARRIVAL"
-    },
-    "promo": {
-      "introducing": "INTRODUCING",
-      "introducingNew": "INTRODUCING NEW",
-      "newApple": "New Apple",
-      "homepodText": "Jam-packed with innovation, HomePod mini delivers unexpectedly.",
-      "xiaomiNote": "*Data provided by internal laboratories. Industry measurement.",
-      "shopNow": "Shop now"
-    },
     "shopCategories": {
-      "title": "Shop with Categories",
-      "previous": "Previous",
-      "next": "Next",
-      "items": {
-        "computer": "Computer & Laptop",
-        "smartphone": "SmartPhone",
-        "headphones": "Headphones",
-        "accessories": "Accessories",
-        "camera": "Camera & Photo",
-        "tv": "TV & Homes"
-      }
+      "title": "Shop with Categories"
     },
     "featuredProducts": {
       "featuredEyebrow": "Today's deals · ends in 4 hours",
@@ -370,42 +325,14 @@
       "latestTitle": "New products",
       "viewMore": "View more",
       "noProducts": "No products yet."
-    }
-  },
-  "deals": {
-    "title": "Best Deals",
-    "endsIn": "Deals ends in",
-    "browseAll": "Browse All Product",
-    "addToWishlist": "Add to wishlist",
-    "addToCart": "Add to cart",
-    "addToCartLabel": "Add to Cart",
-    "quickView": "Quick view",
-    "wishlist": "Wishlist",
-    "xboxDescription": "Games built using the Xbox Series X|S development kit showcase unparalleled load times, visuals.",
-    "badge": {
-      "soldOut": "SOLD OUT",
-      "hot": "HOT",
-      "bestDeals": "BEST DEALS",
-      "sale": "SALE",
-      "percentOff": "{percent}% OFF"
+    },
+    "newArrivals": {
+      "title": "New arrivals"
     }
   },
   "featured": {
     "title": "Featured Products",
-    "browseAll": "Browse All Product",
-    "shopNow": "Shop now",
-    "bannerEyebrow": "Computer & Accessories",
-    "bannerDiscount": "{percent}% Discount",
-    "bannerText": "For all electronics products",
-    "offerEndsIn": "Offers ends in:",
-    "endsOfChristmas": "ENDS OF CHRISTMAS",
-    "tabs": {
-      "all": "All Product",
-      "smartPhone": "Smart Phone",
-      "laptop": "Laptop",
-      "headphone": "Headphone",
-      "tv": "TV"
-    }
+    "browseAll": "Browse All Product"
   },
   "homeCategories": {
     "phones": "Phones",
@@ -658,8 +585,6 @@
     "orderId": "Order ID",
     "orderIdPlaceholder": "ID...",
     "orderIdHint": "The order ID we sent to your email address.",
-    "billingEmail": "Billing Email",
-    "emailPlaceholder": "Email address",
     "notFound": "Order not found",
     "back": "Back to Track Order"
   },
@@ -680,6 +605,7 @@
     "percentOff": "{percent}% OFF",
     "variant": "Variant:",
     "addToWishlist": "Add to Wishlist",
+    "inWishlist": "In your wishlist",
     "addToCompare": "Add to Compare",
     "share": "Share product:",
     "safeCheckout": "100% Guarantee Safe Checkout",

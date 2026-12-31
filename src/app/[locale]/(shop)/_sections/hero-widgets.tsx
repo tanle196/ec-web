@@ -1,207 +1,116 @@
+"use client";
+
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import { HeroBannerCarousel } from "@/components/banners/hero-banner-carousel";
 import { Container } from "@/components/commons/container";
+import { ProductImage } from "@/components/commons/product-image";
+import type { Product } from "@/components/commons/product-card";
+import { useFormatPrice } from "@/hooks/use-formatters";
+import { mapProductListItem } from "@/lib/api/mappers";
+import { cn } from "@/lib/utils";
+import { useBanners } from "@/queries/banners";
+import { useFeaturedProducts } from "@/queries/products";
 import { useTranslations } from "next-intl";
 
-/* Placeholder images, see public/images/CREDITS.md */
-const IMG_XBOX = "/images/xbox.webp";
-const IMG_PIXEL = "/images/phone.webp";
-const IMG_XIAOMI = "/images/earbuds-colors.webp";
-
-/* ── Shared Button ───────────────────────────────────────────────── */
-
-type ButtonSize = "lg" | "sm";
-
-function ShopNowButton({
-  href = "#",
-  size = "sm",
+/** One featured product; `large` when it stands in for the hero banners. */
+function ProductWidget({
+  product,
+  large = false,
+  dark = false,
 }: {
-  href?: string;
-  size?: ButtonSize;
+  product: Product;
+  large?: boolean;
+  dark?: boolean;
 }) {
   const t = useTranslations("home.heroWidgets");
-  const cls =
-    size === "lg"
-      ? "px-8 h-14 gap-3 text-body-md tracking-[0.192px]"
-      : "px-6 h-12 gap-2 text-body-sm tracking-[0.168px]";
-
+  const formatPrice = useFormatPrice();
   return (
     <Link
-      href={href}
-      className={`inline-flex shrink-0 items-center rounded-sm bg-primary-500 font-bold text-white uppercase no-underline transition-colors hover:bg-primary-600 ${cls}`}
+      href={`/products/${product.slug}`}
+      className={cn(
+        "group flex min-w-0 flex-1 items-center gap-5 overflow-hidden rounded-md p-6 no-underline lg:p-8",
+        large ? "h-64 lg:h-[520px] lg:p-14" : "min-h-[200px] lg:min-h-0",
+        dark ? "bg-gray-900" : "bg-gray-50",
+      )}
     >
-      {t("shopNow")}
-      <ArrowRight size={size === "lg" ? 22 : 18} strokeWidth={2} aria-hidden />
+      <div className="flex min-w-0 flex-1 flex-col gap-4">
+        <h3
+          className={cn(
+            "line-clamp-3 leading-tight font-semibold",
+            large ? "text-[clamp(28px,4vw,48px)]" : "text-heading-3",
+            dark ? "text-white" : "text-gray-900",
+          )}
+        >
+          {product.name}
+        </h3>
+        <p
+          className={cn(
+            "text-body-lg font-semibold",
+            dark ? "text-warning-500" : "text-secondary-500",
+          )}
+        >
+          {formatPrice(product.price)}
+        </p>
+        <span className="inline-flex h-12 w-fit items-center gap-2 rounded-sm bg-primary-500 px-6 text-body-sm font-bold tracking-[0.168px] whitespace-nowrap text-white uppercase transition-colors group-hover:bg-primary-600">
+          {t("shopNow")}
+          <ArrowRight size={18} strokeWidth={2} aria-hidden />
+        </span>
+      </div>
+      <div
+        className={cn(
+          "relative shrink-0 overflow-hidden rounded-sm",
+          large ? "h-full w-2/5" : "h-32 w-32 lg:h-36 lg:w-36",
+        )}
+      >
+        <ProductImage
+          src={product.img}
+          alt=""
+          fill
+          className="object-contain"
+          priority={large}
+        />
+      </div>
     </Link>
   );
 }
 
-/* ── Large hero widget (Xbox Consoles) ───────────────────────────── */
-
-function HeroSlide() {
-  const t = useTranslations("home.heroWidgets");
-  return (
-    <article className="relative h-64 min-w-0 flex-1 overflow-hidden rounded-md bg-gray-50 lg:h-[520px]">
-      {/* Grid: left content | right image */}
-      <div className="grid h-full grid-cols-2">
-        {/* Left: text + CTA */}
-        <div className="flex flex-col justify-center gap-4 py-8 pr-4 pl-8 lg:gap-6 lg:pl-14">
-          {/* Caption */}
-          <div className="flex items-center gap-2">
-            <span
-              className="block h-0.5 w-6 shrink-0 bg-secondary-600"
-              aria-hidden
-            />
-            <span className="text-body-sm font-semibold whitespace-nowrap text-secondary-600 uppercase">
-              {t("xboxEyebrow")}
-            </span>
-          </div>
-
-          {/* Heading + body */}
-          <div className="flex flex-col gap-3 lg:gap-4">
-            <h2 className="text-[clamp(28px,4vw,48px)] leading-tight font-semibold text-gray-900">
-              Xbox Consoles
-            </h2>
-            <p className="hidden max-w-[356px] text-body-sm text-gray-700 lg:block lg:text-body-lg">
-              {t("xboxText")}
-            </p>
-          </div>
-
-          <ShopNowButton href="/products/xbox" size="lg" />
-        </div>
-
-        {/* Right: product image */}
-        <div className="relative p-6 lg:p-8">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={IMG_XBOX}
-            alt="Xbox Console"
-            className="absolute inset-0 h-full w-full object-contain p-6 lg:p-8"
-          />
-        </div>
-      </div>
-
-      {/* Price badge */}
-      <div
-        className="absolute top-10 right-10 flex h-[72px] w-[72px] items-center justify-center rounded-full border-4 border-white bg-secondary-500 lg:h-[88px] lg:w-[88px]"
-        aria-label={t("priceAria", { price: "$299" })}
-      >
-        <span className="text-[18px] leading-none font-semibold text-white lg:text-[22px]">
-          $299
-        </span>
-      </div>
-
-      {/* Slide indicators */}
-      <div
-        className="absolute bottom-10 left-8 flex items-center gap-2 lg:left-14"
-        role="tablist"
-        aria-label={t("slides")}
-      >
-        <button
-          role="tab"
-          aria-selected="true"
-          aria-label={t("slide", { index: 1 })}
-          className="h-2.5 w-2.5 rounded-full bg-primary-500"
-        />
-        <button
-          role="tab"
-          aria-selected="false"
-          aria-label={t("slide", { index: 2 })}
-          className="h-2.5 w-2.5 rounded-full bg-gray-300"
-        />
-        <button
-          role="tab"
-          aria-selected="false"
-          aria-label={t("slide", { index: 3 })}
-          className="h-2.5 w-2.5 rounded-full bg-gray-300"
-        />
-      </div>
-    </article>
-  );
-}
-
-/* ── Dark mini widget (Google Pixel 6 Pro) ───────────────────────── */
-
-function DarkWidget() {
-  const t = useTranslations("home.heroWidgets");
-  return (
-    <article className="relative h-[248px] overflow-hidden rounded-md bg-gray-900">
-      {/* Product image — bleeds from right side */}
-      <div className="absolute inset-y-0 right-0 w-[60%]" aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={IMG_PIXEL}
-          alt=""
-          className="h-full w-full object-cover object-left-top"
-        />
-      </div>
-
-      {/* Discount badge */}
-      <div className="absolute top-6 right-6 z-10 rounded-sm bg-warning-400 px-4 py-2 text-body-md font-semibold text-gray-900">
-        {t("percentOff", { percent: 29 })}
-      </div>
-
-      {/* Content */}
-      <div className="absolute top-[46px] left-10 z-10 flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <span className="text-body-sm font-medium text-warning-500 uppercase">
-            {t("summerSales")}
-          </span>
-          <h3 className="w-40 text-heading-3 leading-tight font-semibold text-white">
-            New Google Pixel 6 Pro
-          </h3>
-        </div>
-        <ShopNowButton href="/products/pixel-6-pro" size="sm" />
-      </div>
-    </article>
-  );
-}
-
-/* ── Light mini widget (Xiaomi FlipBuds Pro) ─────────────────────── */
-
-function LightWidget() {
-  return (
-    <article className="flex items-center gap-5 overflow-hidden rounded-md bg-gray-50 py-10 pr-10 pl-8">
-      {/* Product image */}
-      <div className="h-40 w-40 shrink-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={IMG_XIAOMI}
-          alt="Xiaomi FlipBuds Pro"
-          className="h-full w-full object-cover"
-        />
-      </div>
-
-      {/* Content */}
-      <div className="flex flex-col gap-5">
-        <div className="flex flex-col gap-3">
-          <h3 className="w-[172px] text-heading-3 leading-tight font-semibold text-gray-900">
-            Xiaomi FlipBuds Pro
-          </h3>
-          <p className="text-body-lg font-semibold text-secondary-500">
-            $299 USD
-          </p>
-        </div>
-        <ShopNowButton href="/products/xiaomi-flipbuds-pro" size="sm" />
-      </div>
-    </article>
-  );
-}
-
-/* ── Section export ──────────────────────────────────────────────── */
-
+/** Hero banners from the admin next to two featured products. */
 export function HeroWidgets() {
   const t = useTranslations("home.heroWidgets");
+  const banners = useBanners("hero");
+  const featured = useFeaturedProducts();
+
+  const products = (featured.data?.data ?? []).map(mapProductListItem);
+  // Without banners the first featured product takes their place
+  const hasBanners = banners.isPending || !!banners.data?.length;
+  const main = hasBanners ? undefined : products[0];
+  const side = hasBanners ? products.slice(0, 2) : products.slice(1, 3);
+
+  if (!hasBanners && !featured.isPending && !main) return null;
+
   return (
     <section aria-label={t("sectionAria")}>
       <Container className="py-6">
         <div className="flex flex-col gap-6 lg:flex-row">
-          <HeroBannerCarousel fallback={<HeroSlide />} />
-          <div className="flex shrink-0 flex-col gap-6 lg:w-[424px]">
-            <DarkWidget />
-            <LightWidget />
-          </div>
+          <HeroBannerCarousel
+            fallback={main && <ProductWidget product={main} large />}
+          />
+          {featured.isPending ? (
+            <div className="h-[424px] shrink-0 animate-pulse rounded-md bg-gray-100 lg:h-[520px] lg:w-[424px]" />
+          ) : (
+            side.length > 0 && (
+              <div className="flex shrink-0 flex-col gap-6 lg:h-[520px] lg:w-[424px]">
+                {side.map((product, i) => (
+                  <ProductWidget
+                    key={product.id}
+                    product={product}
+                    dark={i === 0}
+                  />
+                ))}
+              </div>
+            )
+          )}
         </div>
       </Container>
     </section>

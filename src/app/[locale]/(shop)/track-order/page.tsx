@@ -3,17 +3,24 @@
 import { useState } from "react";
 import { Container } from "@/components/commons/container";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
+import { useFindMyOrder } from "@/queries/orders";
+import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
 export default function TrackOrderPage() {
   const t = useTranslations("trackOrder");
   const tCommon = useTranslations("common");
   const [orderId, setOrderId] = useState("");
-  const [email, setEmail] = useState("");
+  const router = useRouter();
+  const findOrder = useFindMyOrder();
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // TODO: wire up tracking API
+    findOrder.mutate(orderId, {
+      onSuccess: (order) => {
+        if (order) router.push(`/track-order/${order.id}`);
+      },
+    });
   }
 
   return (
@@ -46,7 +53,7 @@ export default function TrackOrderPage() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-8">
             <div className="flex gap-6">
               {/* Order ID */}
-              <div className="flex w-106 flex-col gap-4">
+              <div className="flex w-full max-w-106 flex-col gap-4">
                 <div className="flex flex-col gap-2">
                   <label
                     htmlFor="order-id"
@@ -57,6 +64,7 @@ export default function TrackOrderPage() {
                   <input
                     id="order-id"
                     type="text"
+                    required
                     placeholder={t("orderIdPlaceholder")}
                     value={orderId}
                     onChange={(e) => setOrderId(e.target.value)}
@@ -81,30 +89,20 @@ export default function TrackOrderPage() {
                   </svg>
                   {t("orderIdHint")}
                 </div>
-              </div>
-
-              {/* Billing Email */}
-              <div className="flex w-106 flex-col gap-2">
-                <label
-                  htmlFor="billing-email"
-                  className="text-[14px] leading-5 text-[#191c1f]"
-                >
-                  {t("billingEmail")}
-                </label>
-                <input
-                  id="billing-email"
-                  type="email"
-                  placeholder={t("emailPlaceholder")}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="h-11 w-full rounded-xs border border-[#e4e7e9] bg-white px-3.75 text-[14px] leading-5 text-[#191c1f] transition-colors outline-none placeholder:text-[#77878f] focus:border-[#191c1f]"
-                />
+                {(findOrder.isError || findOrder.data === null) && (
+                  <p role="alert" className="text-[14px] text-[#ee5858]">
+                    {findOrder.isError
+                      ? tCommon("genericError")
+                      : t("notFound")}
+                  </p>
+                )}
               </div>
             </div>
 
             <button
               type="submit"
-              className="inline-flex h-14 cursor-pointer items-center gap-3 self-start rounded-[3px] border-0 bg-[#fa8232] px-8 text-[16px] font-bold tracking-[0.012em] text-white uppercase transition-opacity duration-150 hover:opacity-90"
+              disabled={findOrder.isPending}
+              className="inline-flex h-14 cursor-pointer items-center gap-3 self-start rounded-[3px] border-0 bg-[#fa8232] px-8 text-[16px] font-bold tracking-[0.012em] text-white uppercase transition-opacity duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {t("title")}
               <svg

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { useWishlist } from "@/hooks/use-wishlist";
 import { Badge } from "./badge";
 import { Price } from "./price";
 import { Stars } from "./stars";
@@ -33,7 +33,8 @@ export function ProductCard({
   product: Product;
   className?: string;
 }) {
-  const [saved, setSaved] = useState(false);
+  const { isSaved, toggle } = useWishlist();
+  const saved = isSaved(product.id);
   const t = useTranslations("productCard");
 
   return (
@@ -57,9 +58,10 @@ export function ProductCard({
       <button
         className="absolute top-4 right-4 z-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-background/92 transition-colors duration-150 hover:bg-muted"
         aria-label={saved ? t("saved") : t("save")}
+        aria-pressed={saved}
         onClick={(e) => {
           e.preventDefault();
-          setSaved((s) => !s);
+          toggle(product.id);
         }}
       >
         <svg

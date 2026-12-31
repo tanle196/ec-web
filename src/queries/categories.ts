@@ -4,6 +4,7 @@ import {
   categoriesControllerFindBySlug,
   categoriesControllerFindOne,
   categoriesControllerFindTree,
+  type CategoryTreeNodeDto,
 } from "@/api/main";
 import { mainService } from "@/lib/api/client";
 
@@ -28,6 +29,18 @@ export function useCategoryTree() {
     queryFn: () => mainService.request(categoriesControllerFindTree)({}),
     staleTime: 5 * 60 * 1000,
   });
+}
+
+/**
+ * Categories without subcategories. Products belong to exactly one category,
+ * and a parent's page doesn't list the products of its subcategories.
+ */
+export function getLeafCategories(
+  tree: CategoryTreeNodeDto[],
+): CategoryTreeNodeDto[] {
+  return tree.flatMap((c) =>
+    c.children?.length ? getLeafCategories(c.children) : [c],
+  );
 }
 
 export function useCategory(id: string) {
