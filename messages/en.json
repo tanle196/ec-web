@@ -197,6 +197,7 @@
     "lastFailed": "Your last payment attempt failed. Please try again.",
     "notPaid": "This order hasn't been paid yet.",
     "retry": "Retry Payment",
+    "continuePayment": "Continue Payment",
     "payNow": "Pay Now"
   },
   "orderRefund": {
@@ -461,8 +462,8 @@
   "checkoutResult": {
     "successTitle": "Payment received",
     "successText": "We're confirming your payment now — this usually only takes a few seconds. Your order status will update automatically once it's done.",
-    "cancelTitle": "Checkout cancelled",
-    "cancelText": "No charge was made. Your order is still saved — you can retry payment or choose a different payment method any time.",
+    "cancelTitle": "Payment not completed",
+    "cancelText": "You haven't been charged. We'll hold your order for a short while, so you can try again or choose another way to pay.",
     "continueShopping": "Continue Shopping",
     "viewOrder": "View Order",
     "retryPayment": "Retry Payment"

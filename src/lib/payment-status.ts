@@ -4,14 +4,15 @@ import type { PaymentResponseDto } from "@/api/main";
 export type PaymentMethod = PaymentResponseDto["method"];
 export type PaymentStatus = PaymentResponseDto["status"];
 
-export const PAYMENT_METHODS: PaymentMethod[] = [
+/**
+ * Methods customers can choose. The API also knows Stripe, bank transfer,
+ * MoMo and ZaloPay; offer one only once customers can really pay with it,
+ * because the order is placed before the payment is tried.
+ */
+export const PAYMENT_METHODS = [
   "cod",
   "vnpay",
-  "momo",
-  "zalopay",
-  "stripe",
-  "bank_transfer",
-];
+] as const satisfies PaymentMethod[];
 
 /** Translators for payment method names, descriptions and statuses. */
 export function usePaymentLabels() {
@@ -24,6 +25,13 @@ export function usePaymentLabels() {
       t(`option.${method}.description`),
     statusLabel: (status: PaymentStatus) => t(`status.${status}`),
   };
+}
+
+export function getLatestPayment(payments: PaymentResponseDto[] = []) {
+  return payments.reduce<PaymentResponseDto | null>(
+    (latest, p) => (!latest || p.createdAt > latest.createdAt ? p : latest),
+    null,
+  );
 }
 
 export function paymentStatusColor(status: PaymentStatus) {

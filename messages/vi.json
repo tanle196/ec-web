@@ -197,6 +197,7 @@
     "lastFailed": "Lần thanh toán gần nhất thất bại. Vui lòng thử lại.",
     "notPaid": "Đơn hàng này chưa được thanh toán.",
     "retry": "Thanh toán lại",
+    "continuePayment": "Tiếp tục thanh toán",
     "payNow": "Thanh toán ngay"
   },
   "orderRefund": {
@@ -461,8 +462,8 @@
   "checkoutResult": {
     "successTitle": "Đã nhận thanh toán",
     "successText": "Chúng tôi đang xác nhận thanh toán của bạn — thường chỉ mất vài giây. Trạng thái đơn hàng sẽ tự động cập nhật khi hoàn tất.",
-    "cancelTitle": "Đã hủy thanh toán",
-    "cancelText": "Bạn chưa bị trừ tiền. Đơn hàng vẫn được lưu — bạn có thể thanh toán lại hoặc chọn phương thức khác bất cứ lúc nào.",
+    "cancelTitle": "Thanh toán chưa hoàn tất",
+    "cancelText": "Bạn chưa bị trừ tiền. Chúng tôi giữ đơn hàng trong thời gian ngắn để bạn thanh toán lại hoặc chọn phương thức khác.",
     "continueShopping": "Tiếp tục mua sắm",
     "viewOrder": "Xem đơn hàng",
     "retryPayment": "Thanh toán lại"

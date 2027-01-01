@@ -7,3 +7,5 @@ next-env.d.ts
 src/api/main
 src/components/ui
 design
+test-results
+playwright-report

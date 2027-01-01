@@ -12,6 +12,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import { getLatestPayment } from "@/lib/payment-status";
 import { useOrderPayments } from "@/queries/payments";
 import {
   useOrderRefundRequests,
@@ -232,13 +233,7 @@ export function OrderRefundPanel({ order }: { order: OrderResponseDto }) {
   const statusLabel = useRefundRequestStatusLabel();
   const { price: formatCurrency, dateTime: formatDate } = useFormatters();
 
-  const latestPayment = useMemo(() => {
-    if (!payments?.data.length) return null;
-    return [...payments.data].sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-    )[0];
-  }, [payments]);
+  const latestPayment = getLatestPayment(payments?.data);
 
   const requests = useMemo(
     () =>
