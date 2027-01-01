@@ -1,33 +1,14 @@
 "use client";
 
-import {
-  BanknoteIcon,
-  CreditCardIcon,
-  LandmarkIcon,
-  QrCodeIcon,
-  type LucideIcon,
-} from "lucide-react";
+import { BanknoteIcon, QrCodeIcon, type LucideIcon } from "lucide-react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 import { useTranslations } from "next-intl";
-import { usePaymentLabels } from "@/lib/payment-status";
+import { PAYMENT_METHODS, usePaymentLabels } from "@/lib/payment-status";
 import { CheckoutSection, optionCardClass } from "./checkout-section";
 
-/**
- * Methods the API can take money with. MoMo and ZaloPay have no gateway yet:
- * the API rejects them, but only after the order has been placed.
- */
-export const CHECKOUT_PAYMENT_METHODS = [
-  "cod",
-  "vnpay",
-  "stripe",
-  "bank_transfer",
-] as const;
-
-const ICONS: Record<(typeof CHECKOUT_PAYMENT_METHODS)[number], LucideIcon> = {
+const ICONS: Record<(typeof PAYMENT_METHODS)[number], LucideIcon> = {
   cod: BanknoteIcon,
   vnpay: QrCodeIcon,
-  stripe: CreditCardIcon,
-  bank_transfer: LandmarkIcon,
 };
 
 export function PaymentPicker({ field }: { field: UseFormRegisterReturn }) {
@@ -40,7 +21,7 @@ export function PaymentPicker({ field }: { field: UseFormRegisterReturn }) {
         aria-label={t("paymentOption")}
         className="grid gap-3 sm:grid-cols-2"
       >
-        {CHECKOUT_PAYMENT_METHODS.map((method) => {
+        {PAYMENT_METHODS.map((method) => {
           const Icon = ICONS[method];
           return (
             <label key={method} className={optionCardClass}>

@@ -72,12 +72,20 @@ export function useLogin() {
 
       const guestItems = useGuestCartStore.getState().items;
       if (guestItems.length > 0) {
+        const { removeItem } = useGuestCartStore.getState();
         for (const item of guestItems) {
-          await mainService.request(cartsControllerAddItem)({
-            body: { variant_id: item.variantId, quantity: item.quantity },
-          });
+          try {
+            await mainService.request(cartsControllerAddItem)({
+              body: { variant_id: item.variantId, quantity: item.quantity },
+            });
+          } catch (error) {
+            // Drop what can no longer be bought; keep the rest for the next
+            // sign-in. Neither may fail this one.
+            const { response } = error as { response?: Response };
+            if (![404, 422].includes(response?.status ?? 0)) continue;
+          }
+          removeItem(item.variantId);
         }
-        useGuestCartStore.getState().clearCart();
         queryClient.invalidateQueries({ queryKey: cartKeys.all });
       }
     },

@@ -34,6 +34,12 @@ export function useOrderPayments(orderId: string) {
         query: { order_id: orderId },
       }),
     enabled: !!orderId,
+    // An online payment is confirmed by the provider, moments after the
+    // customer comes back from it
+    refetchInterval: ({ state }) =>
+      state.data?.data.some((p) => p.status === "pending" && p.method !== "cod")
+        ? 5000
+        : false,
   });
 }
 

@@ -912,6 +912,7 @@ export type CartItemResponseDto = {
     id: string;
     cart_id: string;
     variant_id: string;
+    productName: string;
     variant: CartItemVariantDto;
     /**
      * Image of the variant, else of the product, or null when there is none

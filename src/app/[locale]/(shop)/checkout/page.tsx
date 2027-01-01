@@ -21,16 +21,13 @@ import {
   type OrderLine,
 } from "@/components/checkout/order-lines";
 import { OrderReceipt } from "@/components/checkout/order-receipt";
-import {
-  CHECKOUT_PAYMENT_METHODS,
-  PaymentPicker,
-} from "@/components/checkout/payment-picker";
+import { PaymentPicker } from "@/components/checkout/payment-picker";
 import { useFormatPrice } from "@/hooks/use-formatters";
 import { useGuestCart } from "@/hooks/use-guest-cart";
 import { Link } from "@/i18n/navigation";
 import { getErrorMessage } from "@/lib/api/error-message";
 import { mapCartItem } from "@/lib/api/mappers";
-import { getPaymentRedirectUrl } from "@/lib/payment-status";
+import { PAYMENT_METHODS, getPaymentRedirectUrl } from "@/lib/payment-status";
 import { useAddresses } from "@/queries/addresses";
 import { useGetProfile } from "@/queries/auth";
 import { useCart } from "@/queries/cart";
@@ -46,7 +43,7 @@ type T = ReturnType<typeof useTranslations<"checkout">>;
 
 function makeCheckoutSchema(t: T) {
   return z.object({
-    payment: z.enum(CHECKOUT_PAYMENT_METHODS),
+    payment: z.enum(PAYMENT_METHODS),
     note: z
       .string()
       .trim()
@@ -384,7 +381,7 @@ function Checkout() {
   const isWholeCart = items.length === cart.data.items.length;
 
   const lines: OrderLine[] = items.map((item) => {
-    const { lineId, name, img, price, qty } = mapCartItem(item);
+    const { lineId, name, variant, img, price, qty } = mapCartItem(item);
     const { sku, stock } = item.variant;
     return {
       id: lineId,
@@ -392,7 +389,7 @@ function Checkout() {
       img,
       price,
       qty,
-      detail: t("sku", { sku }),
+      detail: `${variant} · ${t("sku", { sku })}`,
       warning:
         stock >= qty
           ? undefined
