@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { useCartSelectionStore } from "@/stores/cart-selection-store";
 
 export interface GuestCartItem {
   variantId: string;
@@ -8,6 +9,8 @@ export interface GuestCartItem {
   variantName: string;
   price: number;
   image: string;
+  /** Stock when last added; missing on carts saved before this field existed. */
+  stock?: number;
   quantity: number;
 }
 
@@ -23,7 +26,9 @@ export const useGuestCartStore = create<GuestCartStore>()(
   persist(
     (set) => ({
       items: [],
-      addItem: (item, quantity = 1) =>
+      addItem: (item, quantity = 1) => {
+        // Adding an item means wanting it, even if it was unticked before
+        useCartSelectionStore.getState().setSelected([item.variantId], true);
         set((state) => {
           const existing = state.items.find(
             (i) => i.variantId === item.variantId,
@@ -32,13 +37,14 @@ export const useGuestCartStore = create<GuestCartStore>()(
             return {
               items: state.items.map((i) =>
                 i.variantId === item.variantId
-                  ? { ...i, quantity: i.quantity + quantity }
+                  ? { ...i, ...item, quantity: i.quantity + quantity }
                   : i,
               ),
             };
           }
           return { items: [...state.items, { ...item, quantity }] };
-        }),
+        });
+      },
       updateQuantity: (variantId, quantity) =>
         set((state) => ({
           items: state.items.map((i) =>

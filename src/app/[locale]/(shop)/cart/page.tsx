@@ -1,41 +1,75 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { Link } from "@/i18n/navigation";
+import { Checkbox } from "@/components/ui/checkbox";
 import { ProductImage } from "@/components/commons/product-image";
 import { useCart, useUpdateCartItem, useRemoveCartItem } from "@/queries/cart";
 import { mapCartItem, type CartLine } from "@/lib/api/mappers";
+import { getErrorMessage } from "@/lib/api/error-message";
 import { useAuth } from "@/hooks/use-auth";
 import { useGuestCart } from "@/hooks/use-guest-cart";
 import { Container } from "@/components/commons/container";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
 import { useTranslations } from "next-intl";
-import { useFormatters } from "@/hooks/use-formatters";
+import { CouponForm } from "@/components/checkout/coupon-form";
+import { useCoupon } from "@/queries/discounts";
+import { TotalRow } from "@/components/checkout/order-lines";
+import { useFormatPrice } from "@/hooks/use-formatters";
 import { cn } from "@/lib/utils";
-
-/** Cart amounts are in cents. */
-function useFormatUSD() {
-  const { usd } = useFormatters();
-  return (cents: number) => usd(cents / 100);
-}
+import { useCartSelectionStore } from "@/stores/cart-selection-store";
 
 /** Shared by the header and the rows so their columns always line up. */
 const CART_GRID =
   "md:grid md:grid-cols-[minmax(0,1fr)_96px_148px_120px] md:items-center md:gap-x-6";
 
+const CHECKBOX = "size-5 cursor-pointer border-gray-300";
+
 function QtyStepper({
+  name,
   value,
+  max,
   onChange,
 }: {
+  /** Product name, for screen readers. */
+  name: string;
   value: number;
+  /** Stock left; undefined when unknown. */
+  max?: number;
   onChange: (v: number) => void;
 }) {
   const t = useTranslations("cart");
+  const limit = max ?? Infinity;
+  // What is being typed; null when the field just shows `value`
+  const [draft, setDraft] = useState<string | null>(null);
+
+  // The typed number, within stock. Empty or 0 keeps the old one.
+  const typed = Number(draft);
+  const current = typed ? Math.max(1, Math.min(typed, limit)) : value;
+
+  function commitDraft() {
+    setDraft(null);
+    if (current !== value) onChange(current);
+  }
+
+  /** The buttons count from the typed number, if there is one. */
+  function step(next: number) {
+    setDraft(null);
+    onChange(next);
+  }
+
+  // Otherwise the press would blur the field and apply the typed number first
+  const keepFocus = (e: MouseEvent) => e.preventDefault();
+
   return (
-    <div className="flex w-37 items-center justify-between rounded-[3px] border border-[#e4e7e9] bg-white px-5 py-3">
+    <div className="flex w-37 items-center justify-between rounded-[3px] border border-[#e4e7e9] bg-white px-5 py-3 focus-within:border-primary-500">
       <button
-        onClick={() => onChange(Math.max(1, value - 1))}
-        className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f]"
+        type="button"
+        // Drops straight to the stock limit when stock fell below the quantity
+        onMouseDown={keepFocus}
+        onClick={() => step(Math.max(1, Math.min(current - 1, limit)))}
+        disabled={current <= 1}
+        className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f] disabled:cursor-not-allowed disabled:opacity-40"
         aria-label={t("decrease")}
       >
         <svg
@@ -50,12 +84,28 @@ function QtyStepper({
           <line x1="5" y1="12" x2="19" y2="12" />
         </svg>
       </button>
-      <span className="text-[16px] leading-6 font-normal text-gray-700 tabular-nums">
-        {String(value).padStart(2, "0")}
-      </span>
+      <input
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        maxLength={5}
+        aria-label={t("quantityOf", { name })}
+        value={draft ?? value}
+        onFocus={(e) => e.target.select()}
+        onChange={(e) => setDraft(e.target.value.replace(/\D/g, ""))}
+        onBlur={commitDraft}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") e.currentTarget.blur();
+          if (e.key === "Escape") setDraft(null);
+        }}
+        className="w-14 min-w-0 border-0 bg-transparent text-center text-[16px] leading-6 text-gray-700 tabular-nums outline-none"
+      />
       <button
-        onClick={() => onChange(value + 1)}
-        className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f]"
+        type="button"
+        onMouseDown={keepFocus}
+        onClick={() => step(current + 1)}
+        disabled={current >= limit}
+        className="flex h-4 w-4 cursor-pointer items-center justify-center border-0 bg-transparent text-gray-700 transition-colors hover:text-[#191c1f] disabled:cursor-not-allowed disabled:opacity-40"
         aria-label={t("increase")}
       >
         <svg
@@ -77,15 +127,19 @@ function QtyStepper({
 
 function CartRow({
   item,
+  selected,
+  onSelect,
   onUpdateQty,
   onRemove,
 }: {
   item: CartLine;
+  selected: boolean;
+  onSelect: (selected: boolean) => void;
   onUpdateQty: (id: string, qty: number) => void;
   onRemove: (id: string) => void;
 }) {
   const t = useTranslations("cart");
-  const formatUSD = useFormatUSD();
+  const formatPrice = useFormatPrice();
   const subtotal = item.price * item.qty;
   return (
     <div
@@ -96,6 +150,12 @@ function CartRow({
     >
       {/* Remove + image + name */}
       <div className="flex w-full min-w-0 items-center gap-3">
+        <Checkbox
+          checked={selected}
+          onCheckedChange={(checked) => onSelect(checked === true)}
+          aria-label={t("selectItem", { name: item.name })}
+          className={CHECKBOX}
+        />
         <button
           onClick={() => onRemove(item.lineId)}
           className="flex h-6 w-6 flex-none cursor-pointer items-center justify-center border-0 bg-transparent text-[#adb7bc] transition-colors hover:text-[#ee5858]"
@@ -130,7 +190,7 @@ function CartRow({
             {item.name}
           </p>
           <p className="mt-1 text-gray-700 md:hidden">
-            {formatUSD(item.price)}
+            {formatPrice(item.price)}
           </p>
         </div>
       </div>
@@ -138,22 +198,31 @@ function CartRow({
       {/* Price */}
       <div className="hidden md:block">
         <span className="text-[14px] leading-5 text-gray-700">
-          {formatUSD(item.price)}
+          {formatPrice(item.price)}
         </span>
       </div>
 
       {/* Quantity */}
       <div>
         <QtyStepper
+          name={item.name}
           value={item.qty}
+          max={item.stock}
           onChange={(v) => onUpdateQty(item.lineId, v)}
         />
+        {item.stock !== undefined && item.qty >= item.stock && (
+          <p className="mt-1 text-[12px] text-danger-500">
+            {item.stock > 0
+              ? t("onlyLeft", { stock: item.stock })
+              : t("outOfStock")}
+          </p>
+        )}
       </div>
 
       {/* Sub-total */}
       <div>
         <span className="text-[14px] font-medium text-[#191c1f]">
-          {formatUSD(subtotal)}
+          {formatPrice(subtotal)}
         </span>
       </div>
     </div>
@@ -161,15 +230,23 @@ function CartRow({
 }
 
 export default function CartPage() {
-  const [coupon, setCoupon] = useState("");
   const t = useTranslations("cart");
   const tCommon = useTranslations("common");
-  const formatUSD = useFormatUSD();
+  const formatPrice = useFormatPrice();
 
   const { isLoggedIn } = useAuth();
   const { data: cart, isLoading: isCartLoading } = useCart({
     enabled: isLoggedIn,
   });
+  const unselected = useCartSelectionStore((s) => s.unselected);
+  const setSelected = useCartSelectionStore((s) => s.setSelected);
+  const isSelected = (variantId: string) => !unselected.includes(variantId);
+  // Codes are checked per customer, so guests enter theirs after login
+  const coupon = useCoupon(
+    isLoggedIn
+      ? (cart?.items ?? []).filter((i) => isSelected(i.variant_id))
+      : [],
+  );
   const updateItem = useUpdateCartItem();
   const removeItem = useRemoveCartItem();
   const guestCart = useGuestCart();
@@ -180,19 +257,22 @@ export default function CartPage() {
     ? (cart?.items ?? []).map(mapCartItem)
     : guestCart.items.map((i) => ({
         lineId: i.variantId,
+        variantId: i.variantId,
         img: i.image,
         name: i.name,
         seller: "Marlo",
         variant: i.variantName,
         price: i.price,
         qty: i.quantity,
+        stock: i.stock,
       }));
 
-  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
-  const shipping = subtotal > 0 && subtotal < 5000 ? 999 : 0;
-  const discount = 0;
-  const tax = Math.round(subtotal * 0.1);
-  const total = subtotal + shipping - discount + tax;
+  const selectedItems = items.filter((i) => isSelected(i.variantId));
+  const nothingSelected = selectedItems.length === 0;
+  const discountAmount = nothingSelected
+    ? 0
+    : (coupon.discount?.discountAmount ?? 0);
+  const subtotal = selectedItems.reduce((s, i) => s + i.price * i.qty, 0);
 
   function handleUpdateQty(itemId: string, quantity: number) {
     if (isLoggedIn) {
@@ -279,23 +359,49 @@ export default function CartPage() {
               {/* Column headers */}
               <div
                 className={cn(
-                  "hidden border-b border-[#e4e7e9] bg-[#f2f4f5] px-6 py-2.5",
+                  "border-b border-[#e4e7e9] bg-[#f2f4f5] px-4 py-2.5 sm:px-6",
                   CART_GRID,
                 )}
               >
-                <p className="text-[12px] font-medium tracking-wide text-gray-700 uppercase">
-                  {t("colProducts")}
-                </p>
-                <p className="text-[12px] font-medium tracking-wide text-gray-700 uppercase">
+                <label className="flex w-fit cursor-pointer items-center gap-3 text-[14px] font-medium text-gray-900">
+                  <Checkbox
+                    checked={
+                      selectedItems.length === items.length
+                        ? true
+                        : nothingSelected
+                          ? false
+                          : "indeterminate"
+                    }
+                    // From "some" to "all", like most shops
+                    onCheckedChange={(checked) =>
+                      setSelected(
+                        items.map((i) => i.variantId),
+                        checked === true,
+                      )
+                    }
+                    className={cn(CHECKBOX, "bg-white")}
+                  />
+                  {t("selectAll", { count: items.length })}
+                </label>
+                <p className="hidden text-[12px] font-medium tracking-wide text-gray-700 uppercase md:block">
                   {t("colPrice")}
                 </p>
-                <p className="text-[12px] font-medium tracking-wide text-gray-700 uppercase">
+                <p className="hidden text-[12px] font-medium tracking-wide text-gray-700 uppercase md:block">
                   {t("colQuantity")}
                 </p>
-                <p className="text-[12px] font-medium tracking-wide text-gray-700 uppercase">
+                <p className="hidden text-[12px] font-medium tracking-wide text-gray-700 uppercase md:block">
                   {t("colSubtotal")}
                 </p>
               </div>
+
+              {updateItem.isError && (
+                <p
+                  role="alert"
+                  className="px-4 pt-4 text-[14px] text-[#ee5858] sm:px-6"
+                >
+                  {getErrorMessage(updateItem.error) ?? t("updateError")}
+                </p>
+              )}
 
               {/* Rows */}
               <div className="flex flex-col gap-6 px-4 py-6 sm:px-6 md:gap-4">
@@ -303,6 +409,10 @@ export default function CartPage() {
                   <CartRow
                     key={item.lineId}
                     item={item}
+                    selected={isSelected(item.variantId)}
+                    onSelect={(selected) =>
+                      setSelected([item.variantId], selected)
+                    }
                     onUpdateQty={handleUpdateQty}
                     onRemove={handleRemove}
                   />
@@ -332,9 +442,6 @@ export default function CartPage() {
                   </svg>
                   {t("returnToShop")}
                 </Link>
-                <button className="h-12 cursor-pointer rounded-xs border-2 border-[#2da5f3] bg-transparent px-6 text-[14px] font-bold tracking-wide text-[#2da5f3] uppercase transition-colors hover:bg-[#2da5f3] hover:text-white">
-                  {t("updateCart")}
-                </button>
               </div>
             </div>
 
@@ -348,61 +455,62 @@ export default function CartPage() {
                   </h2>
                 </div>
                 <div className="flex flex-col gap-4 px-6 py-6">
-                  <div className="flex flex-col gap-3 text-[14px] leading-5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#5f6c72]">{t("subtotal")}</span>
-                      <span className="font-medium text-[#191c1f]">
-                        {formatUSD(subtotal)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#5f6c72]">{t("shipping")}</span>
-                      <span className="font-medium text-[#191c1f]">
-                        {shipping === 0 ? t("free") : formatUSD(shipping)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#5f6c72]">{t("discount")}</span>
-                      <span className="font-medium text-[#191c1f]">
-                        {formatUSD(discount)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#5f6c72]">{t("tax")}</span>
-                      <span className="font-medium text-[#191c1f]">
-                        {formatUSD(tax)}
-                      </span>
-                    </div>
-                  </div>
-
+                  <TotalRow label={t("selected")}>
+                    {t("selectedCount", {
+                      count: selectedItems.length,
+                      total: items.length,
+                    })}
+                  </TotalRow>
+                  <TotalRow label={t("subtotal")}>
+                    {formatPrice(subtotal)}
+                  </TotalRow>
+                  <TotalRow label={t("shipping")}>
+                    {coupon.discount?.freeShipping
+                      ? t("free")
+                      : t("shippingAtCheckout")}
+                  </TotalRow>
+                  {discountAmount > 0 && (
+                    <TotalRow label={t("discount")}>
+                      -{formatPrice(discountAmount)}
+                    </TotalRow>
+                  )}
                   <div className="border-t border-[#e4e7e9]" />
+                  <TotalRow label={t("total")} strong>
+                    {formatPrice(subtotal - discountAmount)}
+                  </TotalRow>
 
-                  <div className="flex items-center justify-between text-[16px] leading-6">
-                    <span className="text-[#191c1f]">{t("total")}</span>
-                    <span className="font-semibold text-[#191c1f]">
-                      {formatUSD(total)}
-                    </span>
-                  </div>
-
-                  <Link
-                    href={isLoggedIn ? "/checkout" : "/login"}
-                    className="flex h-14 items-center justify-center gap-3 rounded-[3px] bg-[#fa8232] text-[16px] font-bold tracking-wide text-white uppercase no-underline transition-opacity hover:opacity-90"
-                  >
-                    {t("checkout")}
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                  {nothingSelected ? (
+                    <p
+                      role="status"
+                      className="flex min-h-14 items-center justify-center rounded-[3px] bg-gray-100 px-4 text-center text-[14px] font-medium text-gray-600"
                     >
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </Link>
+                      {t("selectToCheckout")}
+                    </p>
+                  ) : (
+                    <Link
+                      href={
+                        isLoggedIn
+                          ? "/checkout"
+                          : { pathname: "/login", query: { from: "/checkout" } }
+                      }
+                      className="flex h-14 items-center justify-center gap-3 rounded-[3px] bg-[#fa8232] text-[16px] font-bold tracking-wide text-white uppercase no-underline transition-opacity hover:opacity-90"
+                    >
+                      {t("checkout")}
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </Link>
+                  )}
                 </div>
               </div>
 
@@ -413,17 +521,14 @@ export default function CartPage() {
                     {t("couponTitle")}
                   </h2>
                 </div>
-                <div className="flex flex-col gap-4 px-6 py-6">
-                  <input
-                    type="text"
-                    value={coupon}
-                    onChange={(e) => setCoupon(e.target.value)}
-                    placeholder={t("couponPlaceholder")}
-                    className="h-11 w-full rounded-xs border border-[#e4e7e9] px-4 text-[14px] text-[#191c1f] transition-colors outline-none placeholder:text-[#77878f] focus:border-[#2da5f3]"
-                  />
-                  <button className="h-12 cursor-pointer rounded-xs border-0 bg-[#2da5f3] text-[14px] font-bold tracking-wide text-white uppercase transition-opacity hover:opacity-90">
-                    {t("applyCoupon")}
-                  </button>
+                <div className="px-6 py-6">
+                  {isLoggedIn ? (
+                    <CouponForm coupon={coupon} />
+                  ) : (
+                    <p className="text-[14px] leading-5 text-gray-600">
+                      {t("couponLogin")}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import Image from "next/image";
+import { ProductImage } from "@/components/commons/product-image";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useFormatPrice } from "@/hooks/use-formatters";
@@ -73,8 +73,8 @@ function SubMenu({
                   className="flex items-center gap-3 rounded-sm border border-gray-100 p-3 transition-colors hover:border-gray-200"
                 >
                   <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-sm bg-gray-50">
-                    <Image
-                      src="/no-image.svg"
+                    <ProductImage
+                      src={product.image?.url ?? ""}
                       alt={product.name}
                       fill
                       className="object-contain"
@@ -96,46 +96,6 @@ function SubMenu({
             </p>
           )}
         </div>
-      </div>
-
-      {/* Promo banner */}
-      <div className="flex w-78 shrink-0 flex-col items-center justify-center gap-6 rounded-sm bg-warning-200 p-8">
-        <div className="flex flex-col items-center gap-3 text-center">
-          <div className="relative h-24 w-62">
-            <Image
-              src="/images/promo/earbuds.png"
-              alt="Xiaomi Earbuds"
-              fill
-              className="object-contain"
-            />
-          </div>
-          <div className="flex flex-col items-center gap-4">
-            <div className="flex flex-col gap-2">
-              <p className="text-[28px] leading-8 font-semibold text-gray-900">
-                {t("promoDiscount", { percent: 21 })}
-              </p>
-              <p className="w-62 text-body-md text-gray-700">
-                {t("promoText")}
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-body-sm text-gray-700">
-                {t("startingPrice")}
-              </span>
-              <span className="rounded-sm bg-white px-3 py-1.5 text-body-md font-semibold text-gray-900">
-                {formatPrice(99)}
-              </span>
-            </div>
-          </div>
-        </div>
-        <Link
-          href={`/categories/${cat.slug}`}
-          onClick={onNavigate}
-          className="flex w-62 items-center justify-center gap-2 rounded-sm bg-primary-500 py-3 text-body-sm font-bold tracking-wide text-white uppercase transition-colors hover:bg-primary-600"
-        >
-          {t("shopNow")}
-          <ChevronRight size={16} aria-hidden />
-        </Link>
       </div>
     </div>
   );

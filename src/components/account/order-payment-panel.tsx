@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -11,6 +11,7 @@ import {
 import { useOrderPayments, useCreatePayment } from "@/queries/payments";
 import {
   PAYMENT_METHODS,
+  getLatestPayment,
   getPaymentRedirectUrl,
   paymentStatusColor,
   usePaymentLabels,
@@ -56,7 +57,7 @@ function PayNowDialog({
   const t = useTranslations("orderPayment");
   const tCommon = useTranslations("common");
   const labels = usePaymentLabels();
-  const { usd: formatCurrency } = useFormatters();
+  const { price: formatCurrency } = useFormatters();
 
   function handleOpenChange(next: boolean) {
     if (createPayment.isPending || redirecting) return;
@@ -159,15 +160,14 @@ export function OrderPaymentPanel({ order }: { order: OrderResponseDto }) {
   const { data: payments, isPending } = useOrderPayments(order.id);
   const t = useTranslations("orderPayment");
   const labels = usePaymentLabels();
-  const { usd: formatCurrency, dateTime: formatDate } = useFormatters();
+  const { price: formatCurrency, dateTime: formatDate } = useFormatters();
 
-  const latestPayment = useMemo(() => {
-    if (!payments?.data.length) return null;
-    return [...payments.data].sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-    )[0];
-  }, [payments]);
+  const latestPayment = getLatestPayment(payments?.data);
+  // Sent to the payment page, but came back without paying
+  const continueUrl =
+    latestPayment?.status === "pending" && order.status === "pending"
+      ? getPaymentRedirectUrl(latestPayment)
+      : null;
 
   const isPaid = latestPayment?.status === "completed";
   const canPay =
@@ -230,6 +230,15 @@ export function OrderPaymentPanel({ order }: { order: OrderResponseDto }) {
         !NOT_PAYABLE_STATUSES.has(order.status) && (
           <p className="text-[14px] text-gray-600">{t("notPaid")}</p>
         )}
+
+      {continueUrl && (
+        <a
+          href={continueUrl}
+          className="flex h-11 items-center self-start rounded-[2px] bg-primary-500 px-6 text-[14px] font-bold tracking-[0.04em] text-white uppercase no-underline transition-colors hover:bg-primary-600"
+        >
+          {t("continuePayment")}
+        </a>
+      )}
 
       {!isPending && canPay && (
         <PayNowDialog

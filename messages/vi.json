@@ -34,12 +34,7 @@
     "cartAria": "Giỏ hàng, {count} sản phẩm"
   },
   "promoBanner": {
-    "close": "Đóng khuyến mãi",
-    "black": "Black",
-    "friday": "Friday",
-    "upTo": "Giảm đến",
-    "off": "",
-    "shopNow": "Mua ngay"
+    "close": "Đóng khuyến mãi"
   },
   "footer": {
     "about": "Clicon mang đến cho bạn điện thoại, laptop và đồ điện tử mới nhất cùng dịch vụ giao hàng nhanh, uy tín.",
@@ -66,22 +61,13 @@
       "careers": "Tuyển dụng",
       "contactUs": "Liên hệ",
       "latestNews": "Tin tức mới nhất",
-      "affiliate": "Chương trình liên kết",
-      "phones": "Điện thoại & Máy tính bảng",
-      "laptops": "Máy tính & Laptop",
-      "audio": "Âm thanh",
-      "tv": "TV & Rạp hát tại gia",
-      "cameras": "Máy ảnh"
+      "affiliate": "Chương trình liên kết"
     }
   },
   "categoryMenu": {
     "allCategory": "Tất cả danh mục",
     "featuredProducts": "Sản phẩm nổi bật",
-    "noFeaturedProducts": "Chưa có sản phẩm nổi bật.",
-    "promoDiscount": "Giảm {percent}%",
-    "promoText": "Tạm biệt tiếng ồn, đã đến lúc tận hưởng âm thanh kỳ diệu cùng tai nghe Xiaomi.",
-    "startingPrice": "Giá chỉ từ:",
-    "shopNow": "Mua ngay"
+    "noFeaturedProducts": "Chưa có sản phẩm nổi bật."
   },
   "newsletter": {
     "emailLabel": "Địa chỉ email",
@@ -189,7 +175,10 @@
       "phone": "Vui lòng nhập số điện thoại",
       "addressLine1": "Vui lòng nhập địa chỉ",
       "city": "Vui lòng nhập quận/huyện",
-      "province": "Vui lòng nhập tỉnh/thành phố"
+      "province": "Vui lòng nhập tỉnh/thành phố",
+      "tooLong": "Tối đa {max} ký tự",
+      "phoneInvalid": "Số điện thoại không hợp lệ (VD: 0901234567)",
+      "postalCode": "Mã bưu chính gồm 5–6 chữ số"
     }
   },
   "orderPayment": {
@@ -208,6 +197,7 @@
     "lastFailed": "Lần thanh toán gần nhất thất bại. Vui lòng thử lại.",
     "notPaid": "Đơn hàng này chưa được thanh toán.",
     "retry": "Thanh toán lại",
+    "continuePayment": "Tiếp tục thanh toán",
     "payNow": "Thanh toán ngay"
   },
   "orderRefund": {
@@ -309,13 +299,6 @@
     },
     "heroWidgets": {
       "shopNow": "Mua ngay",
-      "xboxEyebrow": "Nơi tuyệt nhất để chơi game",
-      "xboxText": "Giảm đến 50% cho các tựa game Xbox chọn lọc. Nhận 3 tháng PC Game Pass chỉ với $2 USD.",
-      "priceAria": "Giá: {price}",
-      "slides": "Trình chiếu",
-      "slide": "Trang {index}",
-      "percentOff": "GIẢM {percent}%",
-      "summerSales": "Khuyến mãi hè",
       "sectionAria": "Sản phẩm nổi bật"
     },
     "hero": {
@@ -331,32 +314,8 @@
       "title": "Tin tức mới nhất",
       "readMore": "Đọc thêm"
     },
-    "miniLists": {
-      "flashSale": "FLASH SALE HÔM NAY",
-      "bestSellers": "BÁN CHẠY NHẤT",
-      "topRated": "ĐÁNH GIÁ CAO",
-      "newArrival": "HÀNG MỚI VỀ"
-    },
-    "promo": {
-      "introducing": "GIỚI THIỆU",
-      "introducingNew": "GIỚI THIỆU MỚI",
-      "newApple": "Apple mới",
-      "homepodText": "Đầy ắp công nghệ đổi mới, HomePod mini mang đến trải nghiệm bất ngờ.",
-      "xiaomiNote": "*Dữ liệu từ phòng thí nghiệm nội bộ. Đo lường theo tiêu chuẩn ngành.",
-      "shopNow": "Mua ngay"
-    },
     "shopCategories": {
-      "title": "Mua sắm theo danh mục",
-      "previous": "Trước",
-      "next": "Tiếp",
-      "items": {
-        "computer": "Máy tính & Laptop",
-        "smartphone": "Điện thoại",
-        "headphones": "Tai nghe",
-        "accessories": "Phụ kiện",
-        "camera": "Máy ảnh",
-        "tv": "TV & Gia dụng"
-      }
+      "title": "Mua sắm theo danh mục"
     },
     "featuredProducts": {
       "featuredEyebrow": "Ưu đãi hôm nay · kết thúc sau 4 giờ",
@@ -367,42 +326,14 @@
       "latestTitle": "Sản phẩm mới",
       "viewMore": "Xem thêm",
       "noProducts": "Chưa có sản phẩm nào."
-    }
-  },
-  "deals": {
-    "title": "Ưu đãi tốt nhất",
-    "endsIn": "Kết thúc sau",
-    "browseAll": "Xem tất cả sản phẩm",
-    "addToWishlist": "Thêm vào yêu thích",
-    "addToCart": "Thêm vào giỏ",
-    "addToCartLabel": "Thêm vào giỏ",
-    "quickView": "Xem nhanh",
-    "wishlist": "Yêu thích",
-    "xboxDescription": "Các trò chơi phát triển trên bộ công cụ Xbox Series X|S có tốc độ tải và hình ảnh vượt trội.",
-    "badge": {
-      "soldOut": "HẾT HÀNG",
-      "hot": "HOT",
-      "bestDeals": "GIÁ TỐT",
-      "sale": "GIẢM GIÁ",
-      "percentOff": "GIẢM {percent}%"
+    },
+    "newArrivals": {
+      "title": "Hàng mới về"
     }
   },
   "featured": {
     "title": "Sản phẩm nổi bật",
-    "browseAll": "Xem tất cả sản phẩm",
-    "shopNow": "Mua ngay",
-    "bannerEyebrow": "Máy tính & Phụ kiện",
-    "bannerDiscount": "Giảm {percent}%",
-    "bannerText": "Cho tất cả sản phẩm điện tử",
-    "offerEndsIn": "Ưu đãi kết thúc:",
-    "endsOfChristmas": "HẾT GIÁNG SINH",
-    "tabs": {
-      "all": "Tất cả",
-      "smartPhone": "Điện thoại",
-      "laptop": "Laptop",
-      "headphone": "Tai nghe",
-      "tv": "TV"
-    }
+    "browseAll": "Xem tất cả sản phẩm"
   },
   "homeCategories": {
     "phones": "Điện thoại",
@@ -455,65 +386,84 @@
     "colQuantity": "Số lượng",
     "colSubtotal": "Thành tiền",
     "returnToShop": "Tiếp tục mua sắm",
-    "updateCart": "Cập nhật giỏ hàng",
+    "updateError": "Không thể cập nhật số lượng. Vui lòng thử lại.",
     "cartTotals": "Tổng giỏ hàng",
     "subtotal": "Tạm tính",
     "shipping": "Phí vận chuyển",
     "discount": "Giảm giá",
-    "tax": "Thuế",
     "total": "Tổng cộng",
     "free": "Miễn phí",
     "checkout": "Tiến hành thanh toán",
     "couponTitle": "Mã giảm giá",
     "couponPlaceholder": "Nhập mã giảm giá",
-    "applyCoupon": "Áp dụng"
+    "applyCoupon": "Áp dụng",
+    "shippingAtCheckout": "Tính khi thanh toán",
+    "couponChecking": "Đang kiểm tra...",
+    "couponSaved": "Đã giảm {amount}",
+    "couponFreeShipping": "Miễn phí vận chuyển",
+    "couponRemove": "Bỏ mã",
+    "couponError": "Không kiểm tra được mã. Vui lòng thử lại.",
+    "couponLogin": "Đăng nhập khi thanh toán để dùng mã giảm giá.",
+    "quantityOf": "Số lượng {name}",
+    "selectItem": "Chọn {name}",
+    "selectAll": "Chọn tất cả ({count})",
+    "selected": "Đã chọn",
+    "selectedCount": "{count}/{total} sản phẩm",
+    "selectToCheckout": "Chọn ít nhất một sản phẩm để thanh toán",
+    "onlyLeft": "Chỉ còn {stock} sản phẩm",
+    "outOfStock": "Đã hết hàng"
   },
   "checkout": {
     "title": "Thanh toán",
-    "optional": "(Không bắt buộc)",
     "default": "Mặc định",
-    "phone": "SĐT: {phone}",
-    "change": "Thay đổi",
     "loadingAddresses": "Đang tải địa chỉ...",
-    "selectAddress": "Chọn địa chỉ giao hàng",
-    "selectAddressTitle": "Chọn địa chỉ giao hàng",
-    "noAddresses": "Bạn chưa thêm địa chỉ nào.",
     "addAddress": "Thêm địa chỉ",
     "successTitle": "Đặt hàng thành công",
     "successText": "Cảm ơn bạn đã mua sắm tại Clicon. Chúng tôi sẽ thông báo ngay khi đơn hàng được giao đi.",
     "paymentWarning": "Không thể tự động xử lý thanh toán ({error}). Bạn có thể thanh toán lại từ trang đơn hàng.",
-    "goToDashboard": "Về trang tổng quan",
     "viewOrder": "Xem đơn hàng",
-    "billingInfo": "Thông tin thanh toán",
-    "userName": "Họ tên",
-    "firstName": "Tên",
-    "lastName": "Họ",
-    "company": "Tên công ty",
-    "email": "Email",
-    "phoneNumber": "Số điện thoại",
-    "shippingAddress": "Địa chỉ giao hàng",
+    "shippingAddress": "Thông tin nhận hàng",
     "paymentOption": "Phương thức thanh toán",
-    "additionalInfo": "Thông tin bổ sung",
     "orderNotes": "Ghi chú đơn hàng",
     "notesPlaceholder": "Ghi chú cho đơn hàng, ví dụ: lưu ý khi giao hàng",
-    "orderSummary": "Tóm tắt đơn hàng",
-    "qtyTimes": "{qty} x",
+    "orderSummary": "Đơn hàng",
     "redirecting": "Đang chuyển đến trang thanh toán...",
     "processing": "Đang xử lý...",
     "placeOrder": "Đặt hàng",
     "errors": {
-      "firstName": "Vui lòng nhập tên",
-      "lastName": "Vui lòng nhập họ",
-      "email": "Email không hợp lệ",
-      "phone": "Vui lòng nhập số điện thoại",
-      "address": "Vui lòng chọn địa chỉ giao hàng."
-    }
+      "address": "Vui lòng nhập và lưu địa chỉ giao hàng.",
+      "note": "Ghi chú tối đa {max} ký tự",
+      "stock": "Một số sản phẩm không đủ hàng. Vui lòng cập nhật giỏ hàng."
+    },
+    "edit": "Sửa",
+    "addressesError": "Không tải được địa chỉ giao hàng.",
+    "newAddressHint": "Bạn chưa có địa chỉ nào. Nhập thông tin người nhận để tiếp tục.",
+    "continueShopping": "Tiếp tục mua sắm",
+    "itemCount": "{count} sản phẩm",
+    "editCart": "Sửa giỏ hàng",
+    "sku": "SKU: {sku}",
+    "quantity": "SL: {qty}",
+    "outOfStock": "Sản phẩm đã hết hàng",
+    "onlyLeft": "Chỉ còn {stock} sản phẩm",
+    "shippingNeedsAddress": "Cần địa chỉ",
+    "calculating": "Đang tính...",
+    "shippingError": "Không tính được phí vận chuyển.",
+    "retry": "Thử lại",
+    "loginTitle": "Đăng nhập để đặt hàng",
+    "loginText": "Giỏ hàng của bạn sẽ được giữ nguyên sau khi đăng nhập.",
+    "login": "Đăng nhập",
+    "cartError": "Không tải được giỏ hàng.",
+    "orderNumber": "Mã đơn hàng",
+    "orderDate": "Ngày đặt",
+    "nothingSelectedTitle": "Chưa chọn sản phẩm nào",
+    "nothingSelectedText": "Quay lại giỏ hàng và chọn sản phẩm bạn muốn mua.",
+    "backToCart": "Về giỏ hàng"
   },
   "checkoutResult": {
     "successTitle": "Đã nhận thanh toán",
     "successText": "Chúng tôi đang xác nhận thanh toán của bạn — thường chỉ mất vài giây. Trạng thái đơn hàng sẽ tự động cập nhật khi hoàn tất.",
-    "cancelTitle": "Đã hủy thanh toán",
-    "cancelText": "Bạn chưa bị trừ tiền. Đơn hàng vẫn được lưu — bạn có thể thanh toán lại hoặc chọn phương thức khác bất cứ lúc nào.",
+    "cancelTitle": "Thanh toán chưa hoàn tất",
+    "cancelText": "Bạn chưa bị trừ tiền. Chúng tôi giữ đơn hàng trong thời gian ngắn để bạn thanh toán lại hoặc chọn phương thức khác.",
     "continueShopping": "Tiếp tục mua sắm",
     "viewOrder": "Xem đơn hàng",
     "retryPayment": "Thanh toán lại"
@@ -621,8 +571,13 @@
       "delivered": "Đơn hàng đã được giao. Cảm ơn bạn đã mua sắm!",
       "cancelled": "Đơn hàng đã bị hủy.",
       "partially_refunded": "Đơn hàng đã được hoàn tiền một phần.",
-      "refunded": "Đơn hàng đã được hoàn tiền."
-    }
+      "refunded": "Đơn hàng đã được hoàn tiền.",
+      "delivery_failed": "Giao hàng không thành công. Đơn vị vận chuyển sẽ giao lại hoặc trả hàng về kho.",
+      "returned_to_sender": "Đơn hàng không giao được và đã trả về kho.",
+      "completed": "Đơn hàng đã hoàn tất."
+    },
+    "activityLoading": "Đang tải hoạt động...",
+    "activityError": "Không tải được hoạt động đơn hàng."
   },
   "trackOrder": {
     "title": "Theo dõi đơn hàng",
@@ -631,19 +586,8 @@
     "orderId": "Mã đơn hàng",
     "orderIdPlaceholder": "Mã...",
     "orderIdHint": "Mã đơn hàng chúng tôi đã gửi tới email của bạn.",
-    "billingEmail": "Email thanh toán",
-    "emailPlaceholder": "Địa chỉ email",
-    "expectedArrival": "Dự kiến giao hàng",
     "notFound": "Không tìm thấy đơn hàng",
-    "back": "Quay lại theo dõi đơn hàng",
-    "activity": {
-      "delivered": "Đơn hàng đã được giao. Cảm ơn bạn đã mua sắm!",
-      "pickedUp": "Nhân viên giao hàng đã lấy đơn hàng của bạn.",
-      "lastMileHub": "Đơn hàng đã đến kho giao hàng cuối.",
-      "onTheWay": "Đơn hàng đang được chuyển đến kho giao hàng cuối.",
-      "verified": "Đơn hàng đã được xác minh thành công.",
-      "confirmed": "Đơn hàng đã được xác nhận."
-    }
+    "back": "Quay lại theo dõi đơn hàng"
   },
   "pdp": {
     "starRating": "{rating} sao",
@@ -662,6 +606,7 @@
     "percentOff": "GIẢM {percent}%",
     "variant": "Phiên bản:",
     "addToWishlist": "Thêm vào yêu thích",
+    "inWishlist": "Đã lưu vào yêu thích",
     "addToCompare": "Thêm vào so sánh",
     "share": "Chia sẻ:",
     "safeCheckout": "Đảm bảo thanh toán an toàn 100%",
@@ -783,11 +728,11 @@
     "turnOff": "Tắt lịch sử xem",
     "turnOn": "Bật lịch sử xem",
     "loadMore": "Xem thêm",
-    "badge": {
-      "sale": "giảm giá",
-      "hot": "hot",
-      "new": "mới"
-    }
+    "switchLabel": "Lưu lịch sử xem",
+    "paused": "Lịch sử xem đang tắt. Sản phẩm bạn xem sẽ không được lưu lại.",
+    "empty": "Bạn chưa xem sản phẩm nào trên thiết bị này.",
+    "browse": "Khám phá sản phẩm",
+    "loadError": "Không tải được một số sản phẩm đã xem. Vui lòng thử lại sau."
   },
   "about": {
     "title": "Về chúng tôi",

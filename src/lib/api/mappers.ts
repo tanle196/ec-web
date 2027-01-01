@@ -41,6 +41,7 @@ export function mapProductResponse(p: ProductResponseDto): Product {
 
 export interface CartLine {
   lineId: string;
+  variantId: string;
   img: string;
   name: string;
   seller: string;
@@ -48,16 +49,21 @@ export interface CartLine {
   price: number;
   was?: number;
   qty: number;
+  /** Stock left for the variant; undefined when unknown. */
+  stock?: number;
 }
 
 export function mapCartItem(item: CartItemResponseDto): CartLine {
   return {
     lineId: item.id,
+    variantId: item.variant_id,
     img: item.image?.url ?? PLACEHOLDER_IMG,
-    name: item.variant.name,
+    // Missing until the API that sends it is deployed
+    name: item.productName ?? item.variant.name,
     seller: "Marlo",
     variant: item.variant.name,
     price: item.variant.price,
     qty: item.quantity,
+    stock: item.variant.stock,
   };
 }

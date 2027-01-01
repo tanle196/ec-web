@@ -54,9 +54,94 @@ jobs:
       - name: Build (includes type check)
         run: npm run build
 
+  # Buys something through the built storefront, against ec-api's develop branch
+  e2e:
+    name: Buying flow (Playwright)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ec_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      HUSKY: 0
+      NEXT_TELEMETRY_DISABLED: 1
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: tanle196/ec-api
+          ref: develop
+          path: .ec-api
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - name: Start the API with sample data
+        working-directory: .ec-api
+        env:
+          NODE_ENV: local
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+          DB_NAME: ec_db
+          MAIL_USER: test@example.com
+          STORAGE_PROVIDER: local
+          VNPAY_TMN_CODE: E2ETEST1
+          VNPAY_HASH_SECRET: e2e-vnpay-secret
+          VNPAY_RETURN_URL: http://localhost:8000/payments/webhooks/vnpay/return
+          VNPAY_RESULT_URL: http://localhost:3000/checkout/result
+        run: |
+          cp .env.example .env.local
+          npm ci
+          npm run build
+          npm run migration:run
+          npm run seed
+          nohup node dist/main > api.log 2>&1 &
+          curl --silent --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://localhost:8000/
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build
+        run: npm run build
+
+      - name: Buy something
+        run: npm run e2e
+
+      - name: Keep the report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            .ec-api/api.log
+
   deploy:
     name: Deploy (${{ github.ref_name == 'main' && 'production' || 'staging' }})
-    needs: lint-build
+    needs: [lint-build, e2e]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     environment:

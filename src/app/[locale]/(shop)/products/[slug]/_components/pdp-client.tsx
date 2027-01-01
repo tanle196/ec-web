@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { ProductImage } from "@/components/commons/product-image";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -10,7 +10,9 @@ import { useProducts, useProductReviews } from "@/queries/products";
 import { mapProductListItem } from "@/lib/api/mappers";
 import { useAuth } from "@/hooks/use-auth";
 import { useGuestCart } from "@/hooks/use-guest-cart";
+import { useWishlist } from "@/hooks/use-wishlist";
 import type { ProductResponseDto, ProductVariantResponseDto } from "@/api/main";
+import { useBrowsingHistoryStore } from "@/stores/browsing-history-store";
 import { useTranslations } from "next-intl";
 import { useFormatters } from "@/hooks/use-formatters";
 
@@ -259,9 +261,14 @@ export function PdpClient({ product }: { product: ProductResponseDto }) {
 
   const addToCart = useAddToCart();
   const { isLoggedIn } = useAuth();
+  const wishlist = useWishlist();
+  const isSaved = wishlist.isSaved(product.id);
   const guestCart = useGuestCart();
   const reviewsQuery = useProductReviews(product.id);
   const relatedQuery = useProducts({ status: "published", limit: 9 });
+
+  const recordView = useBrowsingHistoryStore((s) => s.recordView);
+  useEffect(() => recordView(product.id), [product.id, recordView]);
 
   const allRelated = (relatedQuery.data?.data ?? [])
     .filter((p) => p.id !== product.id)
@@ -295,6 +302,7 @@ export function PdpClient({ product }: { product: ProductResponseDto }) {
           variantName: selectedVariant.name,
           price: selectedVariant.price,
           image: primaryImage,
+          stock: selectedVariant.stock,
         },
         qty,
       );
@@ -470,12 +478,16 @@ export function PdpClient({ product }: { product: ProductResponseDto }) {
 
           {/* Wishlist / Compare / Share */}
           <div className="mb-5 flex items-center gap-5 text-[13px] text-gray-500">
-            <button className="flex cursor-pointer items-center gap-1.5 transition-colors hover:text-primary">
+            <button
+              onClick={() => wishlist.toggle(product.id)}
+              aria-pressed={isSaved}
+              className={`flex cursor-pointer items-center gap-1.5 transition-colors hover:text-primary ${isSaved ? "text-primary" : ""}`}
+            >
               <svg
                 width="15"
                 height="15"
                 viewBox="0 0 24 24"
-                fill="none"
+                fill={isSaved ? "currentColor" : "none"}
                 stroke="currentColor"
                 strokeWidth="1.8"
                 strokeLinecap="round"
@@ -483,7 +495,7 @@ export function PdpClient({ product }: { product: ProductResponseDto }) {
               >
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
               </svg>
-              {t("addToWishlist")}
+              {isSaved ? t("inWishlist") : t("addToWishlist")}
             </button>
             <button className="flex cursor-pointer items-center gap-1.5 transition-colors hover:text-primary">
               <svg

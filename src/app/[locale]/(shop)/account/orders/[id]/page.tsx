@@ -6,157 +6,34 @@ import { PageBreadcrumb } from "@/components/commons/breadcrumb";
 import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
 import { Container } from "@/components/commons/container";
 import { OrderPaymentPanel } from "@/components/account/order-payment-panel";
+import {
+  OrderActivity,
+  OrderProgress,
+} from "@/components/account/order-tracking";
 import { OrderRefundPanel } from "@/components/account/order-refund-panel";
-import { useMyOrder, useOrderHistory, useCancelOrder } from "@/queries/orders";
+import { useMyOrder, useCancelOrder } from "@/queries/orders";
 import { useFormatters } from "@/hooks/use-formatters";
 import { useTranslations } from "next-intl";
-import type { AddressResponseDto } from "@/api/main";
+import { formatAddress } from "@/lib/address";
+import type { AddressResponseDto, OrderResponseDto } from "@/api/main";
 
-const STEPS: {
-  label: "placed" | "packaging" | "onTheRoad" | "delivered";
-  icon: React.ReactNode;
-}[] = [
-  {
-    label: "placed",
-    icon: (
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="16" y1="13" x2="8" y2="13" />
-        <line x1="16" y1="17" x2="8" y2="17" />
-      </svg>
-    ),
-  },
-  {
-    label: "packaging",
-    icon: (
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-        <line x1="12" y1="22.08" x2="12" y2="12" />
-      </svg>
-    ),
-  },
-  {
-    label: "onTheRoad",
-    icon: (
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        <rect x="1" y="3" width="15" height="13" rx="1" />
-        <path d="M16 8h4l3 5v3h-7V8z" />
-        <circle cx="5.5" cy="18.5" r="2.5" />
-        <circle cx="18.5" cy="18.5" r="2.5" />
-      </svg>
-    ),
-  },
-  {
-    label: "delivered",
-    icon: (
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-        <polyline points="9 22 9 12 15 12 15 22" />
-      </svg>
-    ),
-  },
-];
+type ShippingAddress = Pick<
+  AddressResponseDto,
+  | "fullName"
+  | "phone"
+  | "addressLine1"
+  | "addressLine2"
+  | "city"
+  | "province"
+  | "country"
+>;
 
-const STATUS_STEP: Record<string, number> = {
-  pending: 1,
-  confirmed: 1,
-  processing: 2,
-  shipped: 3,
-  delivered: 4,
-};
-
-const STATUS_MESSAGE_KEYS = [
-  "pending",
-  "confirmed",
-  "processing",
-  "shipped",
-  "delivered",
-  "cancelled",
-  "partially_refunded",
-  "refunded",
-] as const;
-
-type StatusMessageKey = (typeof STATUS_MESSAGE_KEYS)[number];
-
-function isStatusMessageKey(status: string): status is StatusMessageKey {
-  return (STATUS_MESSAGE_KEYS as readonly string[]).includes(status);
-}
-
-function ProgressDot({ done, active }: { done: boolean; active: boolean }) {
-  if (done || active) {
-    return (
-      <div className="flex h-6 w-6 flex-none items-center justify-center rounded-full border-2 border-primary-500 bg-primary-500">
-        {done && (
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="white"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden
-          >
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-        )}
-      </div>
-    );
-  }
+/** The address as it was when the order was placed; null on older orders. */
+function getShippingAddress(order: OrderResponseDto) {
+  // Returned by the API but missing from the generated SDK types
   return (
-    <div className="h-6 w-6 flex-none rounded-full border-2 border-gray-100 bg-white" />
-  );
-}
-
-function isAddress(value: unknown): value is AddressResponseDto {
-  return (
-    !!value &&
-    typeof value === "object" &&
-    "addressLine1" in value &&
-    "fullName" in value
+    (order as { shippingAddress?: ShippingAddress | null }).shippingAddress ??
+    null
   );
 }
 
@@ -165,18 +42,13 @@ export default function OrderDetailPage() {
   const orderId = typeof params.id === "string" ? params.id : "";
 
   const { data: order, isPending } = useMyOrder(orderId);
-  const { data: history } = useOrderHistory(orderId);
   const cancelOrder = useCancelOrder();
   const t = useTranslations("orderDetail");
   const tAccount = useTranslations("account");
   const tCommon = useTranslations("common");
   const tNav = useTranslations("accountNav");
   const tCart = useTranslations("cart");
-  const { usd: formatCurrency, dateTime: formatDate } = useFormatters();
-  const statusMessage = (status: string) =>
-    isStatusMessageKey(status)
-      ? t(`statusMessage.${status}`)
-      : t("statusChanged", { status });
+  const { price: formatCurrency, dateTime: formatDate } = useFormatters();
 
   if (isPending) {
     return (
@@ -198,14 +70,7 @@ export default function OrderDetailPage() {
     );
   }
 
-  const isCancelled = ["cancelled", "refunded", "partially_refunded"].includes(
-    order.status,
-  );
-  const currentStep = STATUS_STEP[order.status] ?? 1;
-  const progressPct = isCancelled
-    ? 0
-    : ((currentStep - 1) / (STEPS.length - 1)) * 100;
-  const address = isAddress(order.address_id) ? order.address_id : null;
+  const address = getShippingAddress(order);
   const canCancel = order.status === "pending" || order.status === "confirmed";
 
   return (
@@ -220,7 +85,7 @@ export default function OrderDetailPage() {
           ]}
         />
 
-        <div className="mt-2 flex items-start gap-18">
+        <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8 xl:gap-18">
           <DashboardSidebar />
 
           {/* Main content */}
@@ -261,9 +126,9 @@ export default function OrderDetailPage() {
 
             {/* Order card + progress + activity */}
             <div className="rounded-[4px] border border-gray-100 bg-white">
-              <div className="flex flex-col gap-6 p-6">
+              <div className="flex flex-col gap-6 p-4 sm:p-6">
                 {/* Order summary */}
-                <div className="flex items-center justify-between rounded-[4px] border border-[#f7e99e] bg-[#fdfae7] px-6 py-5">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#f7e99e] bg-[#fdfae7] p-4 sm:px-6 sm:py-5">
                   <div className="flex flex-col gap-1">
                     <p className="text-[20px] leading-7 font-normal text-gray-900">
                       {order.orderNumber}
@@ -281,124 +146,10 @@ export default function OrderDetailPage() {
                   </p>
                 </div>
 
-                {isCancelled ? (
-                  <p className="text-[14px] leading-5 font-medium text-danger-500">
-                    {statusMessage(order.status)}
-                  </p>
-                ) : (
-                  <>
-                    {/* Progress stepper */}
-                    <div className="flex flex-col gap-6">
-                      {/* Track bar */}
-                      <div
-                        className="relative flex items-center"
-                        style={{ height: 24 }}
-                      >
-                        <div className="absolute right-3 left-3 h-2 rounded-full bg-primary-100" />
-                        <div
-                          className="absolute left-3 h-2 rounded-full bg-primary-500 transition-all duration-500"
-                          style={{
-                            width: `calc(${progressPct}% * (100% - 24px) / 100)`,
-                          }}
-                        />
-                        {STEPS.map((_, i) => {
-                          const pct = i / (STEPS.length - 1);
-                          const stepNum = i + 1;
-                          return (
-                            <div
-                              key={i}
-                              className="absolute"
-                              style={{
-                                left: `calc(${pct * 100}% * (100% - 24px) / 100)`,
-                              }}
-                            >
-                              <ProgressDot
-                                done={currentStep > stepNum}
-                                active={currentStep === stepNum}
-                              />
-                            </div>
-                          );
-                        })}
-                      </div>
-
-                      {/* Step labels */}
-                      <div className="flex items-start">
-                        {STEPS.map((step, i) => {
-                          const stepNum = i + 1;
-                          const isActive = currentStep >= stepNum;
-                          return (
-                            <div
-                              key={i}
-                              className={`flex flex-1 flex-col items-center gap-3 ${!isActive ? "opacity-40" : ""}`}
-                            >
-                              <span
-                                className={
-                                  isActive
-                                    ? "text-primary-500"
-                                    : "text-gray-500"
-                                }
-                              >
-                                {step.icon}
-                              </span>
-                              <p className="text-center text-[14px] font-medium text-gray-900">
-                                {t(`steps.${step.label}`)}
-                              </p>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </>
-                )}
+                <OrderProgress status={order.status} />
               </div>
 
-              {/* Order Activity */}
-              <div className="flex flex-col gap-5 border-t border-gray-100 p-6">
-                <p className="text-[18px] font-medium text-gray-900">
-                  {t("activity")}
-                </p>
-                <div className="flex flex-col gap-4">
-                  {!history || history.length === 0 ? (
-                    <p className="text-[14px] text-gray-600">
-                      {t("noActivity")}
-                    </p>
-                  ) : (
-                    [...history]
-                      .sort(
-                        (a, b) =>
-                          new Date(b.createdAt).getTime() -
-                          new Date(a.createdAt).getTime(),
-                      )
-                      .map((item) => (
-                        <div key={item.id} className="flex items-start gap-4">
-                          <div className="flex-none rounded-xs border border-secondary-100 bg-secondary-50 p-3">
-                            <svg
-                              width="20"
-                              height="20"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="#2da5f3"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              aria-hidden
-                            >
-                              <polyline points="20 6 9 17 4 12" />
-                            </svg>
-                          </div>
-                          <div className="flex flex-col gap-1 text-[14px] leading-5">
-                            <p className="text-gray-900">
-                              {statusMessage(item.toStatus)}
-                            </p>
-                            <p className="text-gray-500">
-                              {formatDate(item.createdAt)}
-                            </p>
-                          </div>
-                        </div>
-                      ))
-                  )}
-                </div>
-              </div>
+              <OrderActivity orderId={order.id} />
             </div>
 
             {/* Payment */}
@@ -417,7 +168,7 @@ export default function OrderDetailPage() {
                 </span>
               </div>
               {/* Column headers */}
-              <div className="grid grid-cols-[1fr_100px_100px_100px] gap-4 border-b border-gray-100 bg-gray-50 px-6 py-[10px] text-[12px] font-medium text-gray-700 uppercase">
+              <div className="hidden grid-cols-[1fr_100px_100px_100px] gap-4 border-b border-gray-100 bg-gray-50 px-6 py-[10px] text-[12px] font-medium text-gray-700 uppercase md:grid">
                 <span>{tCart("colProducts")}</span>
                 <span>{tCart("colPrice")}</span>
                 <span>{tCart("colQuantity")}</span>
@@ -426,9 +177,9 @@ export default function OrderDetailPage() {
               {order.items.map((item) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-[1fr_100px_100px_100px] items-center gap-4 border-b border-gray-100 px-6 py-4 last:border-b-0"
+                  className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-gray-100 px-4 py-4 last:border-b-0 sm:px-6 md:grid md:grid-cols-[1fr_100px_100px_100px]"
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex w-full min-w-0 items-center gap-4">
                     <div className="h-14 w-14 flex-none rounded-[4px] border border-gray-100 bg-gray-50" />
                     <div className="flex flex-col gap-1">
                       <p className="line-clamp-2 text-[14px] leading-5 text-gray-900">
@@ -447,23 +198,23 @@ export default function OrderDetailPage() {
                   </span>
                 </div>
               ))}
-              <div className="flex flex-col items-end gap-2 px-6 py-4 text-[14px]">
+              <div className="flex flex-col items-end gap-2 px-4 py-4 text-[14px] sm:px-6">
                 <div className="flex gap-8">
                   <span className="text-gray-600">{tCart("subtotal")}</span>
-                  <span className="w-24 text-right text-gray-900">
+                  <span className="w-32 text-right text-gray-900">
                     {formatCurrency(order.subtotal)}
                   </span>
                 </div>
                 <div className="flex gap-8">
                   <span className="text-gray-600">{t("shippingFee")}</span>
-                  <span className="w-24 text-right text-gray-900">
+                  <span className="w-32 text-right text-gray-900">
                     {formatCurrency(order.shippingFee)}
                   </span>
                 </div>
                 {order.discount > 0 && (
                   <div className="flex gap-8">
                     <span className="text-gray-600">{tCart("discount")}</span>
-                    <span className="w-24 text-right text-danger-500">
+                    <span className="w-32 text-right text-danger-500">
                       -{formatCurrency(order.discount)}
                     </span>
                   </div>
@@ -472,7 +223,7 @@ export default function OrderDetailPage() {
                   <span className="font-semibold text-gray-900">
                     {tCart("total")}
                   </span>
-                  <span className="w-24 text-right font-semibold text-gray-900">
+                  <span className="w-32 text-right font-semibold text-gray-900">
                     {formatCurrency(order.total)}
                   </span>
                 </div>
@@ -480,24 +231,18 @@ export default function OrderDetailPage() {
             </div>
 
             {/* Address / Notes */}
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid gap-6 sm:grid-cols-2">
               {/* Delivery Address */}
               <div className="flex flex-col gap-3 rounded-[4px] border border-gray-100 bg-white p-6">
                 <p className="text-[14px] font-medium tracking-wide text-gray-900 uppercase">
                   {t("deliveryAddress")}
                 </p>
                 {address ? (
-                  <div className="flex flex-col gap-1 text-[14px] leading-5 text-gray-700">
+                  <div className="flex flex-col gap-1 text-[14px] leading-5 wrap-break-word text-gray-700">
                     <p className="font-medium text-gray-900">
                       {address.fullName}
                     </p>
-                    <p>
-                      {address.addressLine1}
-                      {address.addressLine2
-                        ? `, ${address.addressLine2}`
-                        : ""}, {address.city}, {address.province},{" "}
-                      {address.country}
-                    </p>
+                    <p>{formatAddress(address)}</p>
                     <p>{t("phoneNumber", { phone: address.phone })}</p>
                   </div>
                 ) : (

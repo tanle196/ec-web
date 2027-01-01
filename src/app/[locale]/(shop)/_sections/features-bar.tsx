@@ -29,12 +29,12 @@ export function FeaturesBar() {
   const t = useTranslations("home.features");
   return (
     <Container className="pb-6">
-      <div className="flex items-center justify-between rounded-md border border-gray-100 bg-white px-4">
+      <div className="grid rounded-md border border-gray-100 bg-white px-4 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between">
         {FEATURES.map(({ icon: Icon, title, subtitle }, i) => (
           <div key={title} className="flex items-center">
             {i > 0 && (
               <div
-                className="mx-4 h-14 w-px shrink-0 bg-gray-100"
+                className="mx-4 hidden h-14 w-px shrink-0 bg-gray-100 lg:block"
                 aria-hidden
               />
             )}

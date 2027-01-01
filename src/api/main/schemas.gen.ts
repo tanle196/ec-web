@@ -2773,6 +2773,9 @@ export const CartItemResponseDtoSchema = {
         variant_id: {
             type: 'string'
         },
+        productName: {
+            type: 'string'
+        },
         variant: {
             $ref: '#/components/schemas/CartItemVariantDto'
         },

@@ -208,7 +208,7 @@ export function DashboardSidebar() {
   };
 
   return (
-    <aside className="w-[264px] flex-none rounded-[4px] border border-gray-100 bg-white py-4 shadow-[0px_8px_20px_rgba(0,0,0,0.08)]">
+    <aside className="grid w-full flex-none grid-cols-2 rounded-[4px] border border-gray-100 bg-white py-2 shadow-[0px_8px_20px_rgba(0,0,0,0.08)] sm:grid-cols-4 lg:block lg:w-[264px] lg:py-4">
       {NAV_ITEMS.map((item) => {
         if (item.href === "/logout") {
           return (
@@ -216,7 +216,7 @@ export function DashboardSidebar() {
               key={item.href}
               type="button"
               onClick={handleLogout}
-              className="flex h-10 w-full items-center gap-4 px-6 text-left text-gray-600 transition-colors hover:bg-gray-50"
+              className="flex h-10 w-full items-center gap-3 px-4 text-left text-gray-600 transition-colors hover:bg-gray-50 lg:gap-4 lg:px-6"
             >
               <span className="flex-none">{item.icon}</span>
               <span className="text-[14px] leading-5 font-normal">
@@ -234,7 +234,7 @@ export function DashboardSidebar() {
           <Link
             key={item.href}
             href={item.href}
-            className={`flex h-10 w-full items-center gap-4 px-6 text-left transition-colors ${
+            className={`flex h-10 w-full items-center gap-3 px-4 text-left transition-colors lg:gap-4 lg:px-6 ${
               isActive
                 ? "bg-primary-500 text-white"
                 : "text-gray-600 hover:bg-gray-50"
