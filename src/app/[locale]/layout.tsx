@@ -5,14 +5,16 @@ import { ReactQueryProvider } from "@/lib/query/provider";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Public_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import "../globals.css";
 
-const publicSans = Public_Sans({
+// Latin and Vietnamese, in the repository so that builds do not depend on
+// Google Fonts being reachable.
+const publicSans = localFont({
+  src: "../fonts/public-sans.woff2",
   variable: "--font-public-sans",
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
 });
 
 export function generateStaticParams() {

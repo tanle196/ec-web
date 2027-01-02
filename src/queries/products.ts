@@ -9,6 +9,7 @@ import type {
   ProductsControllerFindAllData,
 } from "@/api/main";
 import { mainService } from "@/lib/api/client";
+import { isNotFound } from "@/lib/api/not-found";
 import {
   useBrowsingHistoryStore,
   type ViewedItem,
@@ -48,11 +49,6 @@ export function useProduct(id: string) {
 export interface ViewedProduct extends ViewedItem {
   /** Undefined while loading. */
   product?: ProductResponseDto;
-}
-
-/** The API answers 404 for deleted and unpublished products. */
-export function isNotFound(error: unknown) {
-  return (error as { response?: Response } | null)?.response?.status === 404;
 }
 
 /** The latest viewed products, with their current name, image and price. */
