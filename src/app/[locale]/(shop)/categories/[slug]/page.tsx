@@ -7,6 +7,7 @@ import {
 } from "@/api/main";
 import { mainService } from "@/lib/api/client";
 import { mapProductListItem } from "@/lib/api/mappers";
+import { nullIfNotFound } from "@/lib/api/not-found";
 import { CategoryHero } from "../_sections/category-hero";
 import { ProductRow } from "../_sections/product-row";
 import { TrustStrip } from "../_sections/trust-strip";
@@ -15,14 +16,10 @@ import type { Locale } from "@/i18n/routing";
 // No React `cache()` wrapper needed: the API client now runs on native fetch,
 // which Next.js already dedupes per render (same URL+options called from
 // generateMetadata and the page below hits the network once).
-async function fetchCategory(slug: string) {
-  try {
-    return await mainService.request(categoriesControllerFindBySlug)({
-      path: { slug },
-    });
-  } catch {
-    return null;
-  }
+function fetchCategory(slug: string) {
+  return nullIfNotFound(
+    mainService.request(categoriesControllerFindBySlug)({ path: { slug } }),
+  );
 }
 
 export async function generateMetadata({

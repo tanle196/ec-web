@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { productsControllerFindBySlug } from "@/api/main";
 import { mainService } from "@/lib/api/client";
+import { nullIfNotFound } from "@/lib/api/not-found";
 import { PdpClient } from "./_components/pdp-client";
 import { PageBreadcrumb } from "@/components/commons/breadcrumb";
 import { Container } from "@/components/commons/container";
@@ -11,14 +12,10 @@ import type { Locale } from "@/i18n/routing";
 // No React `cache()` wrapper needed: the API client now runs on native fetch,
 // which Next.js already dedupes per render (same URL+options called from
 // generateMetadata and the page below hits the network once).
-async function fetchProduct(slug: string) {
-  try {
-    return await mainService.request(productsControllerFindBySlug)({
-      path: { slug },
-    });
-  } catch {
-    return null;
-  }
+function fetchProduct(slug: string) {
+  return nullIfNotFound(
+    mainService.request(productsControllerFindBySlug)({ path: { slug } }),
+  );
 }
 
 export async function generateMetadata({

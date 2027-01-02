@@ -223,6 +223,12 @@
     "goHome": "Về trang chủ",
     "goBack": "Quay lại"
   },
+  "errorPage": {
+    "title": "Chưa tải được trang",
+    "description": "Hệ thống đang gặp sự cố tạm thời. Bạn thử lại sau ít phút nhé.",
+    "retry": "Thử lại",
+    "goHome": "Về trang chủ"
+  },
   "auth": {
     "signIn": "Đăng nhập",
     "signUp": "Đăng ký",
