@@ -54,6 +54,38 @@ jobs:
       - name: Build (includes type check)
         run: npm run build
 
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          # Must be kept out by .dockerignore
+          echo "LEAK_CHECK=1" > .env.local
+          docker build -t ec-web \
+            --build-arg NEXT_PUBLIC_API_URL=http://localhost:8000 \
+            --build-arg NEXT_PUBLIC_SITE_URL=http://localhost:3000 .
+
+      - name: Smoke test
+        run: |
+          docker run -d --name web -p 3000:3000 ec-web
+          curl --fail --silent --show-error --output /dev/null \
+            --retry 15 --retry-delay 1 --retry-all-errors http://localhost:3000/vi
+          curl --fail --silent --show-error --output /dev/null \
+            http://localhost:3000/images/robot.svg
+          # Resizing an image needs sharp and a writable cache
+          curl --fail --silent --show-error --output /dev/null \
+            "http://localhost:3000/_next/image?url=%2Fimages%2Fsupport.webp&w=640&q=75"
+          docker exec web ls .next/cache/images
+          if docker exec web sh -c 'ls -a | grep "^\.env"'; then
+            echo "The image contains .env files"
+            exit 1
+          fi
+          docker logs web
+
   # Buys something through the built storefront, against ec-api's develop branch
   e2e:
     name: Buying flow (Playwright)

@@ -1,0 +1,14 @@
+.git
+.github
+.husky
+.next
+node_modules
+design
+playwright-report
+test-results
+*.md
+*.tsbuildinfo
+.DS_Store
+Dockerfile
+.dockerignore
+.env*
