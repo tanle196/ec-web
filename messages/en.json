@@ -223,6 +223,12 @@
     "goHome": "Go to Home",
     "goBack": "Go Back"
   },
+  "errorPage": {
+    "title": "This page couldn't be loaded",
+    "description": "We're having a temporary problem. Please try again in a few minutes.",
+    "retry": "Try again",
+    "goHome": "Go to Home"
+  },
   "auth": {
     "signIn": "Sign In",
     "signUp": "Sign Up",
